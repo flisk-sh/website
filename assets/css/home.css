@@ -1443,9 +1443,9 @@ button.aw-gen-node:focus-visible,
 /* ---------------- Pricing ---------------- */
 .aw-pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  max-width: min(62rem, 100%);
+  max-width: min(72rem, 100%);
   margin: 0 auto;
 }
 
@@ -1528,6 +1528,16 @@ button.aw-gen-node:focus-visible,
   transform: translateY(-2px);
   color: #fff;
 }
+
+button.aw-price-cta { cursor: pointer; font-family: inherit; }
+button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
+.aw-trial-note { margin: 1rem 0 0; }
+.aw-trial-error { margin: 0.75rem 0 0; font-size: 0.82rem; color: #fca5a5; }
+.aw-trial-key { margin-top: 1rem; padding: 0.9rem; border: 1px solid rgba(34, 197, 94, 0.4); border-radius: var(--radius); background: rgba(34, 197, 94, 0.08); }
+.aw-trial-key-head { margin: 0 0 0.5rem; font-size: 0.82rem; font-weight: 600; color: #6EE7A0; }
+.aw-trial-key-value { display: block; margin-bottom: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; word-break: break-all; color: #fff; user-select: all; }
+.aw-trial-copy { padding: 0.4rem 0.8rem; border-radius: var(--radius); border: 1px solid rgba(34, 197, 94, 0.4); background: transparent; color: #fff; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.aw-trial-copy:hover { background: rgba(34, 197, 94, 0.2); }
 
 .aw-price-footnote {
   margin: 0.75rem 0 0;
