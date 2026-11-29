@@ -20,7 +20,6 @@ erp_services: 100          # exact count in flisk-erp-system
 erp_domains: 7             # finance, hr, inventory, sales, manufacturing, supply_chain, analytics
 erp_boot_seconds: 472      # clean GitHub runner, published CLI 1.3.72, images built from scratch, all 100 backends 2xx via Traefik
 erp_boot_minutes: "about 8" # erp_boot_seconds in prose
-erp_ci_run: "https://github.com/flisk-sh/flisk/actions/runs/36395860088"  # the run behind erp_boot_seconds
 
 # --- Demo facts (the boot-demo stack) ---
 demo_services: 14          # services in the demo stack shown in the terminal
@@ -33,6 +32,7 @@ machine: "16 GB M1 MacBook"   # daily driver the demo was captured on
 demo_command: "npx @flisk-sh/flisk demo" # the homepage's one action; same command as the CLI README
 save_update: "2.9 s"       # homepage terminal: one saved line in an imported one-service Compose app until the new response, one run, see docs/claims
 terminal_capture_version: "1.4.45" # CLI version the homepage terminal transcript was captured with (2026-11-09)
+cli_version: "1.4.45"      # Verified CLI version on npm
 compose_import_time: "49 s" # plain Compose app (Node API and Postgres) answering after flisk import, clean Ubuntu CI runner, one run, see docs/claims#compose-import
 
 # --- Calculator parameters (UI bounds + defaults) ---
@@ -199,7 +199,7 @@ brownfield_artifacts: "372-527" # brownfield_dirs multiplied by the current 12-1
 brownfield_healthy: "31/31" # resources healthy in that example
 
 # --- Agents (/agents/) ---
-mcp_tools: 21              # tools registered by `flisk mcp`: the `name:` entries in flisk-sh/flisk cli/src/mcp/tools.ts
+mcp_tools: 21              # tools registered by `flisk mcp`: the `name:` entries in flisk-sh/flisk-cli cli/src/mcp/tools.ts
 mcp_tools_more: 14         # mcp_tools minus the 7 tools shown on their own cards on /agents/
 
 # --- Installation commands ---
@@ -209,12 +209,10 @@ install_npx_project: "npx @flisk-sh/flisk project --yes"
 install_pnpm: "pnpm add -g @flisk-sh/flisk"
 install_bun: "bun add -g @flisk-sh/flisk"
 
-# --- Community (verified 2026-11-13) ---
-contributors_total: 90     # unique GitHub users with commits across the 75 non-fork flisk-sh repos (gh api repos/flisk-sh/<repo>/contributors), minus claude, actions-user, OpenCode and ShahadatTest; flisk-sh/flisk alone has 80
-contributors_30d: 74       # unique human authors of merged PRs across flisk-sh, 2026-10-14 to 2026-11-13 (gh search prs --owner flisk-sh --merged, bots and test accounts removed)
-prs_merged_30d: "2,710"    # merged PRs across flisk-sh in the same window (search/issues total_count per window, summed)
-releases_30d: 103          # flisk-sh/flisk GitHub releases published in the same window
-npm_downloads_30d: "33,691" # api.npmjs.org/downloads/point/last-month/@flisk-sh/flisk, 2026-10-14 to 2026-11-12
+# --- Community (verified 2026-11-22) ---
+contributors_total: 142    # unique GitHub users with commits across the non-fork flisk-sh repos, archived tdk-* included (gh api repos/flisk-sh/<repo>/contributors), minus bots, claude, actions-user, OpenCode and ShahadatTest
+contributors_30d: 119      # unique human authors of merged PRs across flisk-sh, 2026-10-23 to 2026-11-22 (gh search prs --owner flisk-sh --merged, queried one day at a time because search caps at 1,000 results; bots and test accounts removed)
+prs_merged_30d: "4,441"    # merged PRs across flisk-sh in the same window (search/issues total_count)
+releases_30d: 182          # GitHub releases published in the same window across every flisk-sh repo (flisk 72, run-my-agents 47, flisk-import 19, fliskos 8, gel 9, pages 8 and others). The binaries repo flisk-sh/releases mirrors flisk's tags, so it is left out to avoid counting twice
+npm_downloads_30d: "48,274" # api.npmjs.org/downloads/point/2026-10-23:2026-11-21/@flisk-sh/flisk
 
-# Helpdock (docs search) is paused until Dec 1 2026 (website#196). While true, the docs pages hide the Ask box and the search links.
-docs_search_paused: true

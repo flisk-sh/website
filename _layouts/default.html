@@ -49,7 +49,7 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ site.time | date: '%s' }}" />
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/aw-dark.css?v={{ site.time | date: '%s' }}" />
-  {% if page.url == '/' %}
+  {% if page.url == '/' or page.url contains '/features/' %}
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/home.css?v={{ site.time | date: '%s' }}" />
   {% endif %}
   
@@ -124,7 +124,7 @@
             "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }},
             "email": {{ site.email | jsonify }},
             "logo": {{ social_image_url | jsonify }},
-            "sameAs": ["https://github.com/flisk-sh/flisk", "https://www.npmjs.com/package/@flisk-sh/flisk"]
+            "sameAs": ["https://github.com/flisk-sh/flisk-cli", "https://www.npmjs.com/package/@flisk-sh/flisk"]
           },
           {
             "@type": "SoftwareApplication",
@@ -136,7 +136,7 @@
             "operatingSystem": "macOS, Linux, Windows (WSL2)",
             "license": "https://opensource.org/licenses/MIT",
             "downloadUrl": "https://www.npmjs.com/package/@flisk-sh/flisk",
-            "codeRepository": "https://github.com/flisk-sh/flisk",
+            "codeRepository": "https://github.com/flisk-sh/flisk-cli",
             "image": {{ social_image_url | jsonify }},
             "publisher": { "@id": {{ site.url | append: site.baseurl | append: '/#organization' | jsonify }} },
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -156,7 +156,7 @@
   {% endif %}
   
   <meta name="theme-color" content="#22C55E" />
-  <script src="https://flisk.si/assets/bar.js" defer></script>
+  <script src="https://flisk.si/assets/bar.js" data-product="Flisk CLI" data-icon="flisk-cli" data-accent="#22c55e" data-text="Run your whole app on your laptop with one command." defer></script>
 </head>
 {%- comment -%} Inner pages get the Warp-style layer in aw-dark.css; --kicker feeds the "# page / 01" section labels. {%- endcomment -%}
 {%- assign kicker = page.title | default: site.title | split: ' - ' | first | split: ' | ' | first | downcase | replace: "'", "’" | replace: '"', '' %}
@@ -171,11 +171,11 @@
 
   {% include footer.html %}
 
-  
+  {% include star-ask.html %}
+
   <!-- Custom scripts -->
   <script src="{{ site.baseurl }}/assets/js/main.js?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ site.baseurl }}/assets/js/aw-docs-toc.js?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ site.baseurl }}/assets/js/aw-docs-reveal.js?v={{ site.time | date: '%s' }}" defer></script>
-  <script src="{{ site.baseurl }}/assets/js/aw-docs-search.js?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

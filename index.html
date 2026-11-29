@@ -8,6 +8,17 @@ image: /assets/images/flisk-social-card.png?v=2
 
 <div class="aw">
 
+  <!-- ================= SECTION INDEX (letter keys jump) ================= -->
+  <nav class="aw-index" aria-label="Page sections" data-aw-index>
+    <div class="aw-index-links">
+      {%- assign index_items = "A|paths|Your app,L|agent-loop|Agent loop,H|how-it-works|How it works,G|generated|Files,T|proof|Proof,R|replaces|Replaces,N|new|New,F|faq|FAQ,P|pricing|Pricing" | split: "," %}
+      {%- for item in index_items %}
+      {%- assign part = item | split: "|" %}
+      <a href="#{{ part[1] }}" data-index-key="{{ part[0] }}" aria-keyshortcuts="{{ part[0] }}"><kbd aria-hidden="true">{{ part[0] }}</kbd>{{ part[2] }}</a>
+      {%- endfor %}
+    </div>
+  </nav>
+
   <!-- ================= HERO: one ask, then show it working ================= -->
   <section class="aw-hero" id="top">
     <div class="aw-hero-bg"></div>
@@ -37,7 +48,7 @@ image: /assets/images/flisk-social-card.png?v=2
       </div>
       <div class="aw-hero-side">
       {% include demo-box.html source="hero" %}
-      <p class="aw-hero-status">Free, MIT licensed, not a deploy tool. <a href="https://github.com/flisk-sh/flisk" target="_blank" rel="noopener" data-cta="hero_github">Source</a></p>
+      <p class="aw-hero-status">Free, MIT licensed, not a deploy tool. <a href="https://github.com/flisk-sh/flisk-cli" target="_blank" rel="noopener" data-cta="hero_github">Source</a></p>
       </div>
     </div>
 
@@ -56,7 +67,7 @@ image: /assets/images/flisk-social-card.png?v=2
             </span>
           </li>
           {%- endfor %}
-          <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
+          <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
         </ul>
         <p><strong class="aw-mono">{{ site.data.flisk.contributors_30d }}</strong> developers merged code into Flisk in the last 30 days. {{ site.data.flisk.contributors_total }} since the start.</p>
       </div>
@@ -263,12 +274,14 @@ flisk connect claude{% endcapture %}
 
   <!-- ================= START, CHECK, FIX: the headline's three verbs, each with its proof and its commands ================= -->
   <section class="aw-section aw-loop" id="agent-loop">
+    <div id="how-it-works" class="aw-anchor-target"></div>
     <div class="aw-wrap">
       <div class="aw-head">
         <h2>Start it. Check it. Fix it.</h2>
         <p>The same three jobs, from your terminal or from your agent.</p>
       </div>
 
+      <div class="aw-loop-wrap">
       {%- for row in site.data.loop.rows %}
       <article class="aw-loop-row{% if forloop.index == 2 %} is-flipped{% endif %}" data-tabs>
         <div class="aw-loop-copy">
@@ -290,87 +303,20 @@ flisk connect claude{% endcapture %}
         </div>
       </article>
       {%- endfor %}
+      </div>
     </div>
   </section>
 
-  <!-- ================= GENERATED FILES EXPLORER ================= -->
-  {%- assign gen = site.data.explorer %}
-  <section class="aw-section aw-gen" id="generated">
+  <!-- ================= GENERATED FILES (Teaser & Anchor) ================= -->
+  <section class="aw-section aw-gen-teaser" id="generated">
     <div class="aw-wrap">
-      <div class="aw-head">
+      <div class="aw-head aw-head-center">
         <p class="aw-gen-kicker"># generated <span>[from service.json]</span></p>
         <h2>Your local stack, generated from one file.</h2>
-        <p>One real service from the restaurant example. Pick a file, then hover the marked lines to see why each part is there.</p>
-      </div>
-
-      <div class="aw-gen-frame" data-gen>
-        <div class="aw-gen-tabs" role="tablist" aria-label="Generated file">
-          {%- for t in gen.tabs %}
-          <button type="button" role="tab" class="aw-gen-tab{% if forloop.first %} is-active{% endif %}" id="aw-gen-tab-{{ t.id }}" aria-controls="aw-gen-{{ t.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-keyshortcuts="{{ forloop.index }}"{% unless forloop.first %} tabindex="-1"{% endunless %}><kbd aria-hidden="true">{{ forloop.index }}</kbd>{{ t.tab }}</button>
-          {%- endfor %}
+        <p>One service.json generates Dockerfiles, Traefik routing, Vite config, and golden layers — open-standard, inspectable files in your repo with zero vendor lock-in.</p>
+        <div class="aw-teaser-action">
+          <a class="aw-btn aw-btn-ghost" href="{{ '/features/#generated' | relative_url }}">Explore the generated files explorer <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="aw-gen-descs">
-          {%- for t in gen.tabs %}
-          <p class="aw-gen-desc" data-gen-desc="{{ t.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ t.desc }}</p>
-          {%- endfor %}
-        </div>
-
-        <figure class="aw-gen-fig">
-          <figcaption class="aw-gen-fig-bar">
-            <span class="aw-gen-fig-icon" aria-hidden="true"><i class="bi bi-code"></i></span>
-            <span class="aw-gen-fig-title">[ fig. 1 / generated service files ]</span>
-            <span class="aw-gen-fig-icon" aria-hidden="true"><i class="bi bi-grid-3x3"></i></span>
-          </figcaption>
-
-          <div class="aw-gen-grid">
-            <nav class="aw-gen-tree" aria-label="Files in the example service">
-              <ul>
-                <li class="aw-gen-dir" data-gen-dir>
-                  <span class="aw-gen-node"><i class="bi bi-folder2" aria-hidden="true"></i>.autogenerated/</span>
-                  <ul>
-                    <li><button type="button" class="aw-gen-node" data-gen-target="compose"><i class="bi bi-file-earmark-code" aria-hidden="true"></i>docker-compose.app.autogenerated.yml</button></li>
-                  </ul>
-                </li>
-                <li class="aw-gen-dir" data-gen-dir>
-                  <span class="aw-gen-node"><i class="bi bi-folder2" aria-hidden="true"></i>reservation-api/</span>
-                  <ul>
-                    <li class="aw-gen-dir" data-gen-dir>
-                      <span class="aw-gen-node"><i class="bi bi-folder2" aria-hidden="true"></i>.autogenerated/</span>
-                      <ul>
-                        {%- for f in gen.api_generated %}
-                        {%- assign hit = gen.tabs | where: "file", f | first %}
-                        <li>{% if hit %}<button type="button" class="aw-gen-node" data-gen-target="{{ hit.id }}"><i class="bi bi-file-earmark-code" aria-hidden="true"></i>{{ f }}</button>{% else %}<span class="aw-gen-node is-muted"><i class="bi bi-file-earmark" aria-hidden="true"></i>{{ f }}</span>{% endif %}</li>
-                        {%- endfor %}
-                      </ul>
-                    </li>
-                    <li><span class="aw-gen-node is-muted"><i class="bi bi-folder2" aria-hidden="true"></i>src/</span></li>
-                    <li><button type="button" class="aw-gen-node" data-gen-target="manifest"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>service.json</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </nav>
-
-            <div class="aw-gen-panels">
-            {%- for t in gen.tabs %}
-            <div class="aw-gen-panel" role="tabpanel" id="aw-gen-{{ t.id }}" aria-labelledby="aw-gen-tab-{{ t.id }}"{% unless forloop.first %} hidden{% endunless %}>
-              <div class="aw-gen-file">
-                <span>{{ t.path | remove_first: "services/guest/" }}</span>
-                <a href="{{ gen.repo }}/blob/main/{{ t.path }}" target="_blank" rel="noopener">{{ t.lang }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (open the whole file on GitHub)</span></a>
-              </div>
-              <div class="aw-gen-code" data-lang="{{ t.lang }}">
-                {%- for l in t.lines %}
-                {%- assign n = forloop.index %}
-                {%- for note in t.notes %}{% if note.from == n %}<div class="aw-gen-block" tabindex="0" aria-describedby="aw-gen-{{ t.id }}-note-{{ forloop.index }}">{% endif %}{% endfor -%}
-                <span class="aw-gen-line"><code>{{ l | escape }}</code></span>
-                {%- for note in t.notes %}{% if note.to == n %}<span class="aw-gen-tip" role="note" id="aw-gen-{{ t.id }}-note-{{ forloop.index }}">{{ note.text }}</span></div>{% endif %}{% endfor %}
-                {%- endfor %}
-              </div>
-            </div>
-            {%- endfor %}
-            </div>
-          </div>
-        </figure>
       </div>
     </div>
   </section>
@@ -380,7 +326,7 @@ flisk connect claude{% endcapture %}
     <div class="aw-wrap aw-proof-split">
       <div class="aw-proof-copy">
         <h2>Numbers you can rerun.</h2>
-        <p class="aw-hero-proof">A plain Compose app (a Node API and Postgres) answered 49 s after <code>flisk import</code> on a clean Ubuntu CI runner, images pulled and built from scratch, install not counted. <a href="https://github.com/flisk-sh/flisk/actions/runs/40660606705" target="_blank" rel="noopener">Run</a> · <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Claim details</a>.</p>
+        <p class="aw-hero-proof">A plain Compose app (a Node API and Postgres) answered 49 s after <code>flisk import</code> on a clean Ubuntu CI runner, images pulled and built from scratch, install not counted. <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Claim details</a>.</p>
         <p class="aw-hero-status">Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.</p>
       </div>
       <aside class="aw-bench" aria-label="Flisk benchmark results" data-bench>
@@ -420,8 +366,8 @@ flisk connect claude{% endcapture %}
             <p>{{ b.note }}</p>
             <span class="aw-bench-links">
               <a href="{{ '/docs/claims/' | relative_url }}#benchmark-panel">Claim details</a>
-              <a href="https://github.com/flisk-sh/flisk/blob/main/{{ b.repro }}" target="_blank" rel="noopener">Reproduce ↗</a>
-              <a href="https://github.com/flisk-sh/flisk/blob/main/{{ b.source }}" target="_blank" rel="noopener">Raw data ↗</a>
+              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.repro }}" target="_blank" rel="noopener">Reproduce ↗</a>
+              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.source }}" target="_blank" rel="noopener">Raw data ↗</a>
             </span>
           </div>
         </div>
@@ -440,7 +386,7 @@ flisk connect claude{% endcapture %}
       <div class="aw-adopters-intro">
         <span class="aw-adopters-eyebrow aw-mono">Adopters</span>
         <h2>Who uses Flisk</h2>
-        <p>Teams that run <span class="aw-mono">flisk up</span> on their own code. Listed with their consent in <a href="https://github.com/flisk-sh/flisk/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">ADOPTERS.md</a>.</p>
+        <p>Teams that run <span class="aw-mono">flisk up</span> on their own code. Listed with their consent in <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">ADOPTERS.md</a>.</p>
         <div class="aw-adopters-count"><span class="aw-mono">5</span> teams listed</div>
       </div>
 
@@ -484,43 +430,16 @@ flisk connect claude{% endcapture %}
     </div>
   </section>
 
-  <!-- ================= RECENTLY SHIPPED (numbered list + panel, after warp.dev's SDLC section) ================= -->
-  {%- assign wn = site.data.whats_new %}
-  <section class="aw-section aw-new" id="new">
+  <!-- ================= RECENTLY SHIPPED (Teaser & Anchor) ================= -->
+  <section class="aw-section aw-new-teaser" id="new">
     <div class="aw-wrap">
-      <div class="aw-head">
+      <div class="aw-head aw-head-center">
         <p class="aw-new-kicker"># recently shipped</p>
-        <h2>Recently shipped</h2>
-        {%- assign wn_next = wn.items | where: "status", "next" %}
-        <p>Recent additions, available on npm.{% if wn_next.size > 0 %} Items marked next are merged and ship in the next release.{% endif %} <a href="https://github.com/flisk-sh/flisk/releases" target="_blank" rel="noopener">See every release</a>.</p>
-      </div>
-
-      <div class="aw-new-grid" data-new>
-        <div class="aw-new-list" role="tablist" aria-label="Recently shipped" aria-orientation="vertical">
-          {%- for it in wn.items %}
-          <button type="button" role="tab" class="aw-new-row{% if forloop.first %} is-active{% endif %}" id="aw-new-tab-{{ forloop.index }}" aria-controls="aw-new-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
-            <span class="aw-new-n">0{{ forloop.index }}</span>
-            <span class="aw-new-text"><strong>{{ it.title }}</strong><small>{{ it.short }}</small></span>
-          </button>
-          {%- endfor %}
-        </div>
-
-        <div class="aw-new-panels">
-          {%- for it in wn.items %}
-          <div class="aw-new-panel" role="tabpanel" id="aw-new-{{ forloop.index }}" aria-labelledby="aw-new-tab-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
-            <p class="aw-new-status{% if it.status == 'released' %} is-released{% endif %}">{% if it.status == 'released' %}on npm{% else %}merged / next release{% endif %}</p>
-            <h3>{{ it.title }}</h3>
-            <p class="aw-new-body">{{ it.body | escape }}</p>
-            {%- if it.code %}
-            <pre class="aw-new-code" data-tint-lang="json">{% assign code_lines = it.code | newline_to_br | split: "<br />" %}{% for l in code_lines %}<span class="aw-gen-line"><code>{{ l | strip_newlines | escape }}</code></span>{% endfor %}</pre>
-            {%- endif %}
-            <p class="aw-new-try"><span aria-hidden="true">$</span> <code>{{ it.try }}</code></p>
-            <p class="aw-new-links">
-              {%- for pr in it.prs %}<a href="https://github.com/flisk-sh/flisk/pull/{{ pr }}" target="_blank" rel="noopener">#{{ pr }} <span aria-hidden="true">↗</span></a>{% endfor %}
-              {%- if it.doc %}<a href="{{ it.doc }}" target="_blank" rel="noopener">guide <span aria-hidden="true">↗</span></a>{% endif %}
-            </p>
-          </div>
-          {%- endfor %}
+        <h2>Continuous releases on npm.</h2>
+        {%- assign wn = site.data.whats_new %}
+        <p>Recent additions and upcoming releases, all public on GitHub and npm.{% if wn.items.size > 0 %} Latest: <strong>{{ wn.items[0].title }}</strong>.{% endif %}</p>
+        <div class="aw-teaser-action">
+          <a class="aw-btn aw-btn-ghost" href="{{ '/features/#new' | relative_url }}">See all recently shipped features <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -559,10 +478,10 @@ flisk connect claude{% endcapture %}
       <ul class="aw-limits-list">
         <li><strong>Not a deploy tool.</strong> It runs your app on your machine. Production stays on Helm or whatever you use now. <a href="{{ '/docs/claims/' | relative_url }}">Claims and evidence</a></li>
         <li><strong>Plain processes do not reload on save.</strong> A service run as a local process needs a stop and start to pick up a change. Container stacks live-update. <a href="{{ '/docs/quickstart/' | relative_url }}">Quickstart</a></li>
-        <li><strong>Container images are pinned by version tag, not digest.</strong> The golden image pull checks no signature. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/security.md#images" target="_blank" rel="noopener">Security notes</a></li>
-        <li><strong>The signature covers the checksums, not each binary.</strong> There is no SBOM yet. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/security.md#releases" target="_blank" rel="noopener">How to verify a release</a></li>
-        <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
-        <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
+        <li><strong>Container images are pinned by version tag, not digest.</strong> The golden image pull checks no signature. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#images" target="_blank" rel="noopener">Security notes</a></li>
+        <li><strong>The signature covers the checksums, not each binary.</strong> There is no SBOM yet. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#releases" target="_blank" rel="noopener">How to verify a release</a></li>
+        <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
+        <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
       </ul>
     </div>
   </section>
@@ -590,7 +509,7 @@ flisk connect claude{% endcapture %}
         </details>
         <details class="aw-faq-item">
           <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Is {{ site.data.flisk.scale_plain }} services locally realistic?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="{{ site.data.flisk.erp_ci_run }}" target="_blank" rel="noopener">the run</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers keep rebuilds near-instant. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}, and it performs superbly; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
+          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">the fixture</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers keep rebuilds near-instant. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}, and it performs superbly; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
         </details>
       </div>
     </div>
@@ -598,6 +517,7 @@ flisk connect claude{% endcapture %}
 
   <!-- ================= PRICING (Action) ================= -->
   <section class="aw-section" id="pricing" style="background: #0e0e14;">
+    <div id="replaces" class="aw-anchor-target"></div>
     <div class="aw-wrap">
       <div class="aw-head aw-head-center">
         <h2>Priced against what it replaces</h2>
@@ -630,8 +550,31 @@ flisk connect claude{% endcapture %}
             <li>Priority support, next business day</li>
             <li>Onboarding session for your stack</li>
           </ul>
-          <a class="aw-price-cta" href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_premium">Request a license →</a>
-          <p class="aw-price-footnote">Need SSO, air-gapped, or an SLA? Pick Enterprise in the license request below — custom pricing.</p>
+          <p class="aw-price-footnote aw-trial-note">14 days free. No card. No automatic charge. Sign in with GitHub to get your key.</p>
+          <button type="button" class="aw-price-cta aw-trial-btn" id="trial-btn" data-cta="pricing_trial">Start 14-day Premium trial</button>
+          <p class="aw-trial-error" id="trial-error" role="alert" hidden></p>
+          <div class="aw-trial-key" id="trial-key-panel" hidden>
+            <p class="aw-trial-key-head">Your Premium key <span id="trial-expires"></span></p>
+            <code class="aw-trial-key-value" id="trial-key"></code>
+            <button type="button" class="aw-trial-copy" id="trial-copy">Copy the export line</button>
+            <p class="aw-price-footnote">Run this once in your shell, then <span class="aw-mono">flisk up</span>. Keep the key private: it unlocks the paid extras for your team.</p>
+          </div>
+          <p class="aw-price-footnote">Already know you want to pay? <a href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_premium">Request a paid license</a>.</p>
+        </div>
+
+        <div class="aw-price-card">
+          <div class="aw-price-name">Enterprise</div>
+          <div class="aw-price-value">Custom</div>
+          <p class="aw-price-desc">For orgs that need SSO, an air gap or an SLA.</p>
+          <ul class="aw-price-list">
+            <li>Everything in Premium</li>
+            <li>Unlimited project IDs per license key</li>
+            <li>SSO, audit logs and air-gapped install</li>
+            <li>Custom terms and an SLA</li>
+            <li>A direct support line</li>
+          </ul>
+          <a class="aw-price-cta" href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_enterprise">Contact us →</a>
+          <p class="aw-price-footnote">Pick Enterprise in the license request below and we reply with a quote.</p>
         </div>
       </div>
 
@@ -778,6 +721,71 @@ if (document.getElementById('roi-devs')) calcRoi();
    Free needs no license key; the quickstart is the path for free users.
    mailto is only a last-resort fallback if the worker itself is unreachable. */
 var REQUEST_LICENSE_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/request-license';
+
+/* Premium trial key. The button sends the visitor to login.flisk.si (GitHub sign-in). They come back with a
+   60-second signed ?flisk_token=. We strip it from the address at once, post it to the worker, and show the key.
+   One trial per GitHub account; asking again while it runs shows the same key. */
+var TRIAL_KEY_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/trial-key';
+var LOGIN_START_URL = 'https://login.flisk.si/start?return=';
+
+function trialEls() {
+  return {
+    btn: document.getElementById('trial-btn'), err: document.getElementById('trial-error'),
+    panel: document.getElementById('trial-key-panel'), key: document.getElementById('trial-key'),
+    expires: document.getElementById('trial-expires'), copy: document.getElementById('trial-copy')
+  };
+}
+
+function trialFail(message) {
+  var el = trialEls();
+  el.err.textContent = message;
+  el.err.hidden = false;
+  el.btn.disabled = false;
+  el.btn.textContent = 'Start 14-day Premium trial';
+}
+
+async function redeemTrialToken(token) {
+  var el = trialEls();
+  el.btn.disabled = true;
+  el.btn.textContent = 'Getting your key…';
+  try {
+    var res = await fetch(TRIAL_KEY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    });
+    var body = await res.json().catch(function () { return {}; });
+    if (!res.ok || !body.key) {
+      trialFail(body.error || 'Could not issue a key right now. Request a paid license below, or try again shortly.');
+      return;
+    }
+    el.key.textContent = body.key;
+    el.expires.textContent = body.expires ? '(works until ' + body.expires + ')' : '';
+    el.panel.hidden = false;
+    el.btn.hidden = true;
+    el.copy.onclick = function () {
+      var line = 'export FLISK_LICENSE_KEY=' + body.key;
+      if (navigator.clipboard) navigator.clipboard.writeText(line).then(function () { el.copy.textContent = 'Copied'; });
+    };
+  } catch (err) {
+    trialFail('Could not reach the key service. Try again shortly.');
+  }
+}
+
+(function initTrial() {
+  var el = trialEls();
+  if (!el.btn) return;
+  el.btn.addEventListener('click', function () {
+    window.location.href = LOGIN_START_URL + encodeURIComponent(window.location.origin + '/#pricing');
+  });
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('flisk_token');
+  if (!token) return;
+  params.delete('flisk_token');
+  var rest = params.toString();
+  history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+  redeemTrialToken(token);
+})();
 
 async function handleLicenseSubmit(event) {
   event.preventDefault();
@@ -930,11 +938,8 @@ if (!REDUCED_MOTION && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
 
   /* Hero entrance */
-  gsap.from('.aw-hero-pill', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out' });
   /* The h1 is the LCP element: keep it visible from the first paint instead of fading it in. */
   gsap.from('.aw-hero-sub', { y: 40, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.35 });
-  gsap.from('.aw-hero .aw-install', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.45 });
-  gsap.from('.aw-hero-ctas', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.55 });
   gsap.from('.aw-try', { x: 40, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.4 });
   gsap.to('.aw-hero-bg', {
     scale: 1, ease: 'none',
