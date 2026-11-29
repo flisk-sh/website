@@ -100,7 +100,7 @@ try {
     Write-Host "Flisk installed to $(Join-Path $installDir 'flisk.exe') ($versionOutput)."
     Write-Host 'Close this terminal and open a new one, then run flisk --version.'
     Write-Host 'For AI agents, configure your MCP client to launch flisk mcp over local stdio:'
-    Write-Host '  https://github.com/flisk-sh/flisk/blob/main/docs/agent-tooling/README.md'
+    Write-Host '  https://github.com/flisk-sh/flisk-cli/blob/main/docs/agent-tooling/README.md'
 } catch {
     Write-Error $_
     exit 1

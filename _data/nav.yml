@@ -51,7 +51,7 @@ enterprise:
   - label: Security
     links:
       - { name: "security contact", desc: "report a vulnerability", href: /.well-known/security.txt, icon: site/security-contact }
-      - { name: "mit license", desc: "the core is open source", href: "https://github.com/flisk-sh/flisk/blob/main/LICENSE", icon: site/mit-license }
+      - { name: "mit license", desc: "the core is open source", href: "https://github.com/flisk-sh/flisk-cli/blob/main/LICENSE", icon: site/mit-license }
 
 resources:
   - label: Learn

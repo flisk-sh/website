@@ -1,5 +1,5 @@
 # Homepage "Recently shipped" section. Each entry is written from the merged PR
-# description in flisk-sh/flisk (or docs/run-without-docker.md for 01).
+# description in flisk-sh/flisk-cli (or docs/run-without-docker.md for 01).
 # status: "released" = on npm; "next" = merged to main, not yet released.
 # Verified 2026-11-09: npm @flisk-sh/flisk is 1.4.45 (published 2026-11-08) and every item below merged before it.
 items:
@@ -17,7 +17,7 @@ items:
         "healthCheckPath": "/health"
       }
     prs: [2518, 2520]
-    doc: "https://github.com/flisk-sh/flisk/blob/main/docs/run-without-docker.md"
+    doc: "https://github.com/flisk-sh/flisk-cli/blob/main/docs/run-without-docker.md"
   - title: "Your agent knows Flisk from the first prompt"
     short: "New projects come with Flisk skills and an AGENTS.md."
     status: released

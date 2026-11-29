@@ -4,7 +4,7 @@ name: Founding badge offer
 # The comment and the job are shared by every public flisk-sh repo: the job is
 # flisk-sh/.github/.github/workflows/founding-badge-offer.yml and the wording is
 # flisk-sh/.github/messages/claim-badge.md. Edit those, not this file. This file only
-# decides when it runs. flisk-sh/flisk posts the same steps inside its own thank-you.
+# decides when it runs. flisk-sh/flisk-cli posts the same steps inside its own thank-you.
 #
 # pull_request_target runs from the base branch with a write token. The shared job never
 # checks out or runs PR code; it reads the PR only as data.
@@ -18,7 +18,7 @@ permissions: {}
 jobs:
   offer:
     name: Offer the numbered badge
-    # Skips the people the Discord bot refuses (scripts/discord-founding-role.mjs in flisk-sh/flisk).
+    # Skips the people the Discord bot refuses (scripts/discord-founding-role.mjs in flisk-sh/flisk-cli).
     # Private org members can arrive as CONTRIBUTOR, so they are named as well.
     if: >-
       github.event.pull_request.merged == true &&

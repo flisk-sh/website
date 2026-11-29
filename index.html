@@ -67,7 +67,7 @@ image: /assets/images/flisk-social-card.png?v=2
             </span>
           </li>
           {%- endfor %}
-          <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
+          <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
         </ul>
         <p><strong class="aw-mono">{{ site.data.flisk.contributors_30d }}</strong> developers merged code into Flisk in the last 30 days. {{ site.data.flisk.contributors_total }} since the start.</p>
       </div>
@@ -326,7 +326,7 @@ flisk connect claude{% endcapture %}
     <div class="aw-wrap aw-proof-split">
       <div class="aw-proof-copy">
         <h2>Numbers you can rerun.</h2>
-        <p class="aw-hero-proof">A plain Compose app (a Node API and Postgres) answered 49 s after <code>flisk import</code> on a clean Ubuntu CI runner, images pulled and built from scratch, install not counted. <a href="https://github.com/flisk-sh/flisk/actions/runs/40660606705" target="_blank" rel="noopener">Run</a> · <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Claim details</a>.</p>
+        <p class="aw-hero-proof">A plain Compose app (a Node API and Postgres) answered 49 s after <code>flisk import</code> on a clean Ubuntu CI runner, images pulled and built from scratch, install not counted. <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Claim details</a>.</p>
         <p class="aw-hero-status">Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.</p>
       </div>
       <aside class="aw-bench" aria-label="Flisk benchmark results" data-bench>
@@ -366,8 +366,8 @@ flisk connect claude{% endcapture %}
             <p>{{ b.note }}</p>
             <span class="aw-bench-links">
               <a href="{{ '/docs/claims/' | relative_url }}#benchmark-panel">Claim details</a>
-              <a href="https://github.com/flisk-sh/flisk/blob/main/{{ b.repro }}" target="_blank" rel="noopener">Reproduce ↗</a>
-              <a href="https://github.com/flisk-sh/flisk/blob/main/{{ b.source }}" target="_blank" rel="noopener">Raw data ↗</a>
+              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.repro }}" target="_blank" rel="noopener">Reproduce ↗</a>
+              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.source }}" target="_blank" rel="noopener">Raw data ↗</a>
             </span>
           </div>
         </div>
@@ -386,7 +386,7 @@ flisk connect claude{% endcapture %}
       <div class="aw-adopters-intro">
         <span class="aw-adopters-eyebrow aw-mono">Adopters</span>
         <h2>Who uses Flisk</h2>
-        <p>Teams that run <span class="aw-mono">flisk up</span> on their own code. Listed with their consent in <a href="https://github.com/flisk-sh/flisk/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">ADOPTERS.md</a>.</p>
+        <p>Teams that run <span class="aw-mono">flisk up</span> on their own code. Listed with their consent in <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">ADOPTERS.md</a>.</p>
         <div class="aw-adopters-count"><span class="aw-mono">5</span> teams listed</div>
       </div>
 
@@ -478,10 +478,10 @@ flisk connect claude{% endcapture %}
       <ul class="aw-limits-list">
         <li><strong>Not a deploy tool.</strong> It runs your app on your machine. Production stays on Helm or whatever you use now. <a href="{{ '/docs/claims/' | relative_url }}">Claims and evidence</a></li>
         <li><strong>Plain processes do not reload on save.</strong> A service run as a local process needs a stop and start to pick up a change. Container stacks live-update. <a href="{{ '/docs/quickstart/' | relative_url }}">Quickstart</a></li>
-        <li><strong>Container images are pinned by version tag, not digest.</strong> The golden image pull checks no signature. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/security.md#images" target="_blank" rel="noopener">Security notes</a></li>
-        <li><strong>The signature covers the checksums, not each binary.</strong> There is no SBOM yet. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/security.md#releases" target="_blank" rel="noopener">How to verify a release</a></li>
-        <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
-        <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
+        <li><strong>Container images are pinned by version tag, not digest.</strong> The golden image pull checks no signature. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#images" target="_blank" rel="noopener">Security notes</a></li>
+        <li><strong>The signature covers the checksums, not each binary.</strong> There is no SBOM yet. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#releases" target="_blank" rel="noopener">How to verify a release</a></li>
+        <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
+        <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
       </ul>
     </div>
   </section>
@@ -505,7 +505,7 @@ flisk connect claude{% endcapture %}
         </details>
         <details class="aw-faq-item">
           <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Is {{ site.data.flisk.scale_plain }} services locally realistic?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="{{ site.data.flisk.erp_ci_run }}" target="_blank" rel="noopener">the run</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers keep rebuilds near-instant. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}, and it performs superbly; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
+          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">the fixture</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers keep rebuilds near-instant. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}, and it performs superbly; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
         </details>
       </div>
     </div>

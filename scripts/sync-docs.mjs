@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Flisk Landscape contributors
 // SPDX-License-Identifier: MIT
-// Builds the docs pages whose text lives in the Flisk CLI repository (flisk-sh/flisk, docs/*.md), so the site does
+// Builds the docs pages whose text lives in the Flisk CLI repository (flisk-sh/flisk-cli, docs/*.md), so the site does
 // not send readers to GitHub for them and the text is not kept by hand in two places. Edit the text at the source;
 // this script, and a weekly job that opens the pull request, bring the pages in line.
 //   node scripts/sync-docs.mjs               write the pages
@@ -9,8 +9,8 @@ import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const RAW = "https://raw.githubusercontent.com/flisk-sh/flisk/main/docs/";
-export const BLOB = "https://github.com/flisk-sh/flisk/blob/main/docs/";
+export const RAW = "https://raw.githubusercontent.com/flisk-sh/flisk-cli/main/docs/";
+export const BLOB = "https://github.com/flisk-sh/flisk-cli/blob/main/docs/";
 
 export const PAGES = [
   {
