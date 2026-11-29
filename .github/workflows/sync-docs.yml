@@ -38,9 +38,9 @@ jobs:
           # The checkout keeps no credentials (persist-credentials: false), so push with the job token.
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
           git checkout -B "$branch"
-          git commit -s -am "docs: sync CLI commands and Troubleshooting from flisk-sh/flisk"
+          git commit -s -am "docs: sync CLI commands and Troubleshooting from flisk-sh/flisk-cli"
           git push --force origin "$branch"
           gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
-            --title "docs: sync CLI commands and Troubleshooting from flisk-sh/flisk" \
+            --title "docs: sync CLI commands and Troubleshooting from flisk-sh/flisk-cli" \
             --body "docs/cheat-sheet.md or docs/troubleshooting.md changed in flisk-sh/flisk. Do not edit the pages here: change the source." \
-            || gh pr edit "$branch" --body "Refreshed from flisk-sh/flisk docs."
+            || gh pr edit "$branch" --body "Refreshed from flisk-sh/flisk-cli docs."

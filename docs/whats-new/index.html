@@ -23,12 +23,11 @@ description: "Recent additions to the Flisk CLI, each with the command to try it
         </div>
         <p class="aw-docs-foot">
           {%- if it.status != 'released' %}Merged, ships in the next release. {% endif -%}
-          {%- for pr in it.prs %}<a href="https://github.com/flisk-sh/flisk/pull/{{ pr }}" target="_blank" rel="noopener">Change #{{ pr }} <span aria-hidden="true">↗</span></a>{% unless forloop.last %}, {% endunless %}{% endfor %}
-          {%- if it.doc %}{% if it.prs %}, {% endif %}<a href="{{ it.doc }}" target="_blank" rel="noopener">Guide <span aria-hidden="true">↗</span></a>{% endif %}
+          {%- if it.doc %}<a href="{{ it.doc }}" target="_blank" rel="noopener">Guide <span aria-hidden="true">↗</span></a>{% endif %}
         </p>
         {%- endfor %}
 
-        <p class="aw-docs-foot">Every release, with its notes, is on <a href="https://github.com/flisk-sh/flisk/releases" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>.</p>
+        <p class="aw-docs-foot">Releases and their notes are on <a href="https://github.com/flisk-sh/flisk-cli/releases" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>.</p>
       </div>
     </div>
   </section>

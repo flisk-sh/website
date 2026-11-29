@@ -13,6 +13,8 @@
     "release-integrity": "block",
     "tests-with-change": "block"
   },
+  "status": "active",
+  "owner": "@odykyi",
   "north_star": {
     "metric": "pixels scrolled on a phone before the first button",
     "baseline": "flisk.sh before 2026-11-17, first button at 1935px",

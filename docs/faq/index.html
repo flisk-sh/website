@@ -28,7 +28,7 @@ description: "Short answers to the questions people ask first about Flisk: Kuber
           </details>
           <details class="aw-faq-item">
             <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Do I need Docker?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-            <div class="aw-faq-a">Only for container stacks. Docker is optional: a service with a <code>command</code> in its <code>service.json</code> starts as a local process. Read <a href="https://github.com/flisk-sh/flisk/blob/main/docs/run-without-docker.md" target="_blank" rel="noopener">Run without Docker <span aria-hidden="true">↗</span></a> for what that covers. If Docker is not running, <code>flisk demo</code> falls back to a two-service app as local processes.</div>
+            <div class="aw-faq-a">Only for container stacks. Docker is optional: a service with a <code>command</code> in its <code>service.json</code> starts as a local process. Read <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/run-without-docker.md" target="_blank" rel="noopener">Run without Docker <span aria-hidden="true">↗</span></a> for what that covers. If Docker is not running, <code>flisk demo</code> falls back to a two-service app as local processes.</div>
           </details>
           <details class="aw-faq-item">
             <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>How do I add Flisk to an existing repo?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
@@ -64,7 +64,7 @@ description: "Short answers to the questions people ask first about Flisk: Kuber
           </details>
           <details class="aw-faq-item">
             <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>How do I use Flisk in CI?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-            <div class="aw-faq-a">Copy the workflow in <a href="https://github.com/flisk-sh/flisk/blob/main/docs/ci.md" target="_blank" rel="noopener">Running Flisk in CI <span aria-hidden="true">↗</span></a>. Its light job runs <code>flisk project --yes</code>, <code>flisk doctor --no-ping</code> and <code>flisk config verify</code> to check the committed files without starting a container. Its heavier job runs <code>flisk up</code> and waits for each service's <code>/health</code>.</div>
+            <div class="aw-faq-a">Copy the workflow in <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/ci.md" target="_blank" rel="noopener">Running Flisk in CI <span aria-hidden="true">↗</span></a>. Its light job runs <code>flisk project --yes</code>, <code>flisk doctor --no-ping</code> and <code>flisk config verify</code> to check the committed files without starting a container. Its heavier job runs <code>flisk up</code> and waits for each service's <code>/health</code>.</div>
           </details>
           <details class="aw-faq-item">
             <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>What is the difference between flisk doctor and flisk config verify?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
@@ -84,7 +84,7 @@ description: "Short answers to the questions people ask first about Flisk: Kuber
           </details>
         </div>
 
-        <p class="aw-docs-foot">Not here? Ask in the search bar on the <a href="{{ '/docs/' | relative_url }}">docs home</a>, or <a href="https://github.com/flisk-sh/flisk/issues" target="_blank" rel="noopener">open an issue <span aria-hidden="true">↗</span></a>.</p>
+        <p class="aw-docs-foot">Not here? Ask in the search bar on the <a href="{{ '/docs/' | relative_url }}">docs home</a>, or <a href="https://github.com/flisk-sh/flisk-cli/issues" target="_blank" rel="noopener">open an issue <span aria-hidden="true">↗</span></a>.</p>
       </div>
     </div>
   </section>

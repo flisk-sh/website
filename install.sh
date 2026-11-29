@@ -148,7 +148,7 @@ main() {
   esac
   echo "Next: flisk doctor"
   echo "For AI agents, configure your MCP client to launch flisk mcp over local stdio:"
-  echo "  https://github.com/flisk-sh/flisk/blob/main/docs/agent-tooling/README.md"
+  echo "  https://github.com/flisk-sh/flisk-cli/blob/main/docs/agent-tooling/README.md"
 }
 
 main "$@"

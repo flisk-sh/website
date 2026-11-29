@@ -33,10 +33,10 @@ ${filler}
 `;
 
 test("links into the Flisk repository become absolute, and our own pages stay on the site", () => {
-  assert.equal(resolveLink("wsl2.md"), "https://github.com/flisk-sh/flisk/blob/main/docs/wsl2.md");
-  assert.equal(resolveLink("../cli/src/commands/up.ts"), "https://github.com/flisk-sh/flisk/blob/main/cli/src/commands/up.ts");
-  assert.equal(resolveLink("recipes/"), "https://github.com/flisk-sh/flisk/tree/main/docs/recipes/");
-  assert.equal(resolveLink("byo.md#one-shot-jobs"), "https://github.com/flisk-sh/flisk/blob/main/docs/byo.md#one-shot-jobs");
+  assert.equal(resolveLink("wsl2.md"), "https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md");
+  assert.equal(resolveLink("../cli/src/commands/up.ts"), "https://github.com/flisk-sh/flisk-cli/blob/main/cli/src/commands/up.ts");
+  assert.equal(resolveLink("recipes/"), "https://github.com/flisk-sh/flisk-cli/tree/main/docs/recipes/");
+  assert.equal(resolveLink("byo.md#one-shot-jobs"), "https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md#one-shot-jobs");
   assert.equal(resolveLink("troubleshooting.md#ports"), "/docs/troubleshooting/#ports");
   assert.equal(resolveLink("cheat-sheet.md"), "/docs/cli/");
   assert.equal(resolveLink("#ports"), "#ports");
@@ -45,7 +45,7 @@ test("links into the Flisk repository become absolute, and our own pages stay on
 
 test("the site copy has no title, jump list, version label, emoji, mermaid or GitHub alert", () => {
   const out = toSiteMarkdown(SOURCE);
-  assert.ok(out.startsWith("> **Note:** Needs Docker ([setup](https://github.com/flisk-sh/flisk/blob/main/docs/wsl2.md))."));
+  assert.ok(out.startsWith("> **Note:** Needs Docker ([setup](https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md))."));
   assert.ok(out.includes("\n## First five minutes\n"));
   assert.ok(out.includes("[troubleshooting](/docs/troubleshooting/#ports)"));
   for (const gone of ["# ⚡", "v1.3.125", "Jump to", "short version", "mermaid", "[!NOTE]", "🚀", "·"]) {
