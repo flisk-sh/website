@@ -16,11 +16,11 @@ test("compare/index.html covers Overmind, PM2, Encore, Supabase CLI, and Aspire 
   assert.ok(html.includes(".NET Aspire"), ".NET Aspire missing from compare/index.html");
 
   // Verify dated source links
-  assert.ok(html.includes("https://github.com/DarthSim/overmind"), "Overmind link missing");
-  assert.ok(html.includes("https://pm2.keymetrics.io/docs/"), "PM2 link missing");
-  assert.ok(html.includes("https://encore.dev/docs"), "Encore link missing");
-  assert.ok(html.includes("https://supabase.com/docs/guides/local-development/cli/getting-started"), "Supabase link missing");
-  assert.ok(html.includes("https://learn.microsoft.com/en-us/dotnet/aspire/"), "Aspire link missing");
+  assert.match(html, /href="https:\/\/github\.com\/DarthSim\/overmind/, "Overmind link missing");
+  assert.match(html, /href="https:\/\/pm2\.keymetrics\.io\/docs\//, "PM2 link missing");
+  assert.match(html, /href="https:\/\/encore\.dev\/docs/, "Encore link missing");
+  assert.match(html, /href="https:\/\/supabase\.com\/docs\/guides\/local\-development\/cli\/getting\-started/, "Supabase link missing");
+  assert.match(html, /href="https:\/\/learn\.microsoft\.com\/en\-us\/dotnet\/aspire\//, "Aspire link missing");
 
   // Verify Supabase public alpha disclaimer
   assert.match(
