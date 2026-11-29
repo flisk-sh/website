@@ -376,15 +376,16 @@ Switch to that version with your version manager, or change "toolchain" in the s
 - **Defined in:** [`doctor-runtime.ts`](https://github.com/flisk-sh/flisk-cli/blob/main/cli/src/utils/doctor-runtime.ts).
 - **Checked:** reproduced (the doctor message only).
 
-### `Unknown service.json field ...: unknown field is preserved`
+### `Unknown service.json field ...`
 
 ```text
-⚠️  <project>/services/shop/orders-api/service.json.healthCheck: unknown field is preserved
+⚠️  <project>/services/shop/orders-api/service.json.customerMetadata: unknown field "customerMetadata" ignored by Flisk, kept in the file
+⚠️  <project>/services/main/api/service.json.comand: unknown field "comand"; did you mean "command"?
 ```
 
-- **Cause:** `service.json` has a key Flisk does not know. Flisk leaves it in place. The scratch case added `"healthCheck": "/health"` by hand; doctor still exited 0.
-- **Fix:** none required. Remove the field, or fix its spelling, if you expected it to do something. [Pilot Flisk on a real repository](https://github.com/flisk-sh/flisk-cli/blob/main/docs/adopt-flisk.md#2-pilot-in-one-afternoon) records that on Flisk 1.3.86 a freshly scaffolded service produced this for `healthCheck`; a service scaffolded by the version used for this page did not.
-- **Defined in:** [`service-manifest.ts`](https://github.com/flisk-sh/flisk-cli/blob/main/cli/src/utils/service-manifest.ts). The warning's wording was `Unknown service.json field: ...` in the earlier capture and is `<path>.<field>: unknown field is preserved` now.
+- **Cause:** `service.json` has a key Flisk does not know. The key stays in the file but Flisk ignores it, so a misspelled field like `comand` quietly loses its effect (a service without `command` stops being a local process). A key within a small edit distance of a real field also gets a `did you mean` suggestion.
+- **Fix:** when the suggestion is the field you meant, rename the key. Otherwise none is required: remove the field, or leave it, if you expected it to do nothing. [Pilot Flisk on a real repository](https://github.com/flisk-sh/flisk-cli/blob/main/docs/adopt-flisk.md#2-pilot-in-one-afternoon) records that on Flisk 1.3.86 a freshly scaffolded service produced this warning for `healthCheck`; a service scaffolded by the version used for this page did not.
+- **Defined in:** [`service-manifest.ts`](https://github.com/flisk-sh/flisk-cli/blob/main/cli/src/utils/service-manifest.ts). The warning's wording was `Unknown service.json field: ...` in the earlier capture, then `<path>.<field>: unknown field is preserved`.
 - **Checked:** reproduced.
 
 ### `Valid service.json files`
@@ -573,7 +574,7 @@ A 502, 503 or 504 prints `Traefik found the route but the container isn't answer
 
 In older versions, `flisk up shop` started Tilt with `--focus=shop` but `flisk down` ran `tilt down` without it, so the stack's own containers were never removed, and a live `tilt up` could re-create a container right after it was removed. Newer versions make `flisk down` pass every discovered stack and stop this project's own `tilt up` first, and they add `flisk down --prune-networks`. Networks created by `init-networks` are kept after `flisk down` unless you pass it.
 
-- **Fix:** use a version that includes #585, then `flisk down`. On an older version, `docker ps` shows what is left; stop only containers whose names start with your project's.
+- **Fix:** upgrade Flisk, then `flisk down`. On an older version, `docker ps` shows what is left; stop only containers whose names start with your project's.
 - **Checked:** read from the PR description and merged change, not reproduced.
 
 ### `docker images` lists every service twice (`:dev` and `:tilt-<hash>`), and old builds fill the disk

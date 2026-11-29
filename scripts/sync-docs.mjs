@@ -43,12 +43,14 @@ export function resolveLink(href) {
 }
 
 // The source is written for GitHub. This drops what the site's layout already gives (title, jump list), what its
-// design rules ban (emoji, version labels) and what Jekyll cannot draw (mermaid, GitHub alerts).
+// design rules ban (emoji, version labels) and what Jekyll cannot draw (mermaid, GitHub alerts). It also renames the
+// <dir> placeholder: <dir> is a deprecated HTML element, so SonarCloud reads every copy as a reliability bug.
 export function toSiteMarkdown(source) {
   let text = source.replace(/\r\n/g, "\n");
   text = text.replace(/^# .*\n+/, "");
   text = text.replace(/^> .*\bv\d+\.\d+\.\d+\b.*\n+/, "");
   text = text.replace(/^(\*\*Jump to:\*\*|On this page:|Want the short version\?).*\n+/gm, "");
+  text = text.replace(/<dir>/g, "<folder>");
   text = text.replace(/```mermaid\n[\s\S]*?\n```\n+/g, "");
   text = text.replace(/^> \[!(\w+)\]\n> /gm, (_, kind) => `> **${ALERTS[kind] || "Note"}:** `);
   text = text.replace(/^(#{2,6}) (.*)$/gm, (_, hashes, title) => `${hashes} ${title.replace(/[\p{Extended_Pictographic}️]/gu, "").trim()}`);
