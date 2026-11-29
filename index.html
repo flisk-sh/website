@@ -546,8 +546,31 @@ flisk connect claude{% endcapture %}
             <li>Priority support, next business day</li>
             <li>Onboarding session for your stack</li>
           </ul>
-          <a class="aw-price-cta" href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_premium">Request a license →</a>
-          <p class="aw-price-footnote">Need SSO, air-gapped, or an SLA? Pick Enterprise in the license request below — custom pricing.</p>
+          <p class="aw-price-footnote aw-trial-note">14 days free. No card. No automatic charge. Sign in with GitHub to get your key.</p>
+          <button type="button" class="aw-price-cta aw-trial-btn" id="trial-btn" data-cta="pricing_trial">Start 14-day Premium trial</button>
+          <p class="aw-trial-error" id="trial-error" role="alert" hidden></p>
+          <div class="aw-trial-key" id="trial-key-panel" hidden>
+            <p class="aw-trial-key-head">Your Premium key <span id="trial-expires"></span></p>
+            <code class="aw-trial-key-value" id="trial-key"></code>
+            <button type="button" class="aw-trial-copy" id="trial-copy">Copy the export line</button>
+            <p class="aw-price-footnote">Run this once in your shell, then <span class="aw-mono">flisk up</span>. Keep the key private: it unlocks the paid extras for your team.</p>
+          </div>
+          <p class="aw-price-footnote">Already know you want to pay? <a href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_premium">Request a paid license</a>.</p>
+        </div>
+
+        <div class="aw-price-card">
+          <div class="aw-price-name">Enterprise</div>
+          <div class="aw-price-value">Custom</div>
+          <p class="aw-price-desc">For orgs that need SSO, an air gap or an SLA.</p>
+          <ul class="aw-price-list">
+            <li>Everything in Premium</li>
+            <li>Unlimited project IDs per license key</li>
+            <li>SSO, audit logs and air-gapped install</li>
+            <li>Custom terms and an SLA</li>
+            <li>A direct support line</li>
+          </ul>
+          <a class="aw-price-cta" href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_enterprise">Contact us →</a>
+          <p class="aw-price-footnote">Pick Enterprise in the license request below and we reply with a quote.</p>
         </div>
       </div>
 
@@ -694,6 +717,71 @@ if (document.getElementById('roi-devs')) calcRoi();
    Free needs no license key; the quickstart is the path for free users.
    mailto is only a last-resort fallback if the worker itself is unreachable. */
 var REQUEST_LICENSE_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/request-license';
+
+/* Premium trial key. The button sends the visitor to login.flisk.si (GitHub sign-in). They come back with a
+   60-second signed ?flisk_token=. We strip it from the address at once, post it to the worker, and show the key.
+   One trial per GitHub account; asking again while it runs shows the same key. */
+var TRIAL_KEY_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/trial-key';
+var LOGIN_START_URL = 'https://login.flisk.si/start?return=';
+
+function trialEls() {
+  return {
+    btn: document.getElementById('trial-btn'), err: document.getElementById('trial-error'),
+    panel: document.getElementById('trial-key-panel'), key: document.getElementById('trial-key'),
+    expires: document.getElementById('trial-expires'), copy: document.getElementById('trial-copy')
+  };
+}
+
+function trialFail(message) {
+  var el = trialEls();
+  el.err.textContent = message;
+  el.err.hidden = false;
+  el.btn.disabled = false;
+  el.btn.textContent = 'Start 14-day Premium trial';
+}
+
+async function redeemTrialToken(token) {
+  var el = trialEls();
+  el.btn.disabled = true;
+  el.btn.textContent = 'Getting your key…';
+  try {
+    var res = await fetch(TRIAL_KEY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    });
+    var body = await res.json().catch(function () { return {}; });
+    if (!res.ok || !body.key) {
+      trialFail(body.error || 'Could not issue a key right now. Request a paid license below, or try again shortly.');
+      return;
+    }
+    el.key.textContent = body.key;
+    el.expires.textContent = body.expires ? '(works until ' + body.expires + ')' : '';
+    el.panel.hidden = false;
+    el.btn.hidden = true;
+    el.copy.onclick = function () {
+      var line = 'export FLISK_LICENSE_KEY=' + body.key;
+      if (navigator.clipboard) navigator.clipboard.writeText(line).then(function () { el.copy.textContent = 'Copied'; });
+    };
+  } catch (err) {
+    trialFail('Could not reach the key service. Try again shortly.');
+  }
+}
+
+(function initTrial() {
+  var el = trialEls();
+  if (!el.btn) return;
+  el.btn.addEventListener('click', function () {
+    window.location.href = LOGIN_START_URL + encodeURIComponent(window.location.origin + '/#pricing');
+  });
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('flisk_token');
+  if (!token) return;
+  params.delete('flisk_token');
+  var rest = params.toString();
+  history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+  redeemTrialToken(token);
+})();
 
 async function handleLicenseSubmit(event) {
   event.preventDefault();
