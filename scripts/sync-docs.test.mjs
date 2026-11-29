@@ -105,3 +105,11 @@ test("sync leaves the existing pages unchanged when a later source is invalid", 
     assert.equal(readFileSync(join(root, page.out), "utf8"), `previous ${page.source}`);
   }
 });
+
+test("toSiteMarkdown renames the deprecated <dir> placeholder so static analysis does not flag it", () => {
+  const out = toSiteMarkdown("## Flags\n\n| `--path <dir>` | Folder |\n\nUse `--out <dir>` and `<resource>`.\n");
+  assert.ok(!out.includes("<dir>"));
+  assert.match(out, /--path <folder>/);
+  assert.match(out, /--out <folder>/);
+  assert.match(out, /<resource>/);
+});
