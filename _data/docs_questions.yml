@@ -1,4 +1,4 @@
-# Questions in the Ask bar on /docs/. Keep in step with "questions" in flisk-sh/flisk docs/.helpdock.json.
+# Questions in the Ask bar on /docs/. Keep in step with "questions" in flisk-sh/flisk-cli docs/.helpdock.json.
 start:
   - "Do we need Kubernetes to run Flisk?"
   - "How do I add Flisk to an existing repo?"

@@ -67,7 +67,7 @@ image: /assets/images/flisk-social-card.png?v=2
             </span>
           </li>
           {%- endfor %}
-          <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
+          <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
         </ul>
         <p><strong class="aw-mono">{{ site.data.flisk.contributors_30d }}</strong> developers merged code into Flisk in the last 30 days. {{ site.data.flisk.contributors_total }} since the start.</p>
       </div>
@@ -326,7 +326,7 @@ flisk connect claude{% endcapture %}
     <div class="aw-wrap aw-proof-split">
       <div class="aw-proof-copy">
         <h2>Numbers you can rerun.</h2>
-        <p class="aw-hero-proof">A plain Compose app (a Node API and Postgres) answered 49 s after <code>flisk import</code> on a clean Ubuntu CI runner, images pulled and built from scratch, install not counted. <a href="https://github.com/flisk-sh/flisk/actions/runs/40660606705" target="_blank" rel="noopener">Run</a> · <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Claim details</a>.</p>
+        <p class="aw-hero-proof">A plain Compose app (a Node API and Postgres) answered 49 s after <code>flisk import</code> on a clean Ubuntu CI runner, images pulled and built from scratch, install not counted. <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Claim details</a>.</p>
         <p class="aw-hero-status">Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.</p>
       </div>
       <aside class="aw-bench" aria-label="Flisk benchmark results" data-bench>
@@ -366,8 +366,8 @@ flisk connect claude{% endcapture %}
             <p>{{ b.note }}</p>
             <span class="aw-bench-links">
               <a href="{{ '/docs/claims/' | relative_url }}#benchmark-panel">Claim details</a>
-              <a href="https://github.com/flisk-sh/flisk/blob/main/{{ b.repro }}" target="_blank" rel="noopener">Reproduce ↗</a>
-              <a href="https://github.com/flisk-sh/flisk/blob/main/{{ b.source }}" target="_blank" rel="noopener">Raw data ↗</a>
+              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.repro }}" target="_blank" rel="noopener">Reproduce ↗</a>
+              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.source }}" target="_blank" rel="noopener">Raw data ↗</a>
             </span>
           </div>
         </div>
@@ -386,7 +386,7 @@ flisk connect claude{% endcapture %}
       <div class="aw-adopters-intro">
         <span class="aw-adopters-eyebrow aw-mono">Adopters</span>
         <h2>Who uses Flisk</h2>
-        <p>Teams that run <span class="aw-mono">flisk up</span> on their own code. Listed with their consent in <a href="https://github.com/flisk-sh/flisk/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">ADOPTERS.md</a>.</p>
+        <p>Teams that run <span class="aw-mono">flisk up</span> on their own code. Listed with their consent in <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">ADOPTERS.md</a>.</p>
         <div class="aw-adopters-count"><span class="aw-mono">5</span> teams listed</div>
       </div>
 
@@ -478,10 +478,10 @@ flisk connect claude{% endcapture %}
       <ul class="aw-limits-list">
         <li><strong>Not a deploy tool.</strong> It runs your app on your machine. Production stays on Helm or whatever you use now. <a href="{{ '/docs/claims/' | relative_url }}">Claims and evidence</a></li>
         <li><strong>Plain processes do not reload on save.</strong> A service run as a local process needs a stop and start to pick up a change. Container stacks live-update. <a href="{{ '/docs/quickstart/' | relative_url }}">Quickstart</a></li>
-        <li><strong>Container images are pinned by version tag, not digest.</strong> The golden image pull checks no signature. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/security.md#images" target="_blank" rel="noopener">Security notes</a></li>
-        <li><strong>The signature covers the checksums, not each binary.</strong> There is no SBOM yet. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/security.md#releases" target="_blank" rel="noopener">How to verify a release</a></li>
-        <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
-        <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
+        <li><strong>Container images are pinned by version tag, not digest.</strong> The golden image pull checks no signature. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#images" target="_blank" rel="noopener">Security notes</a></li>
+        <li><strong>The signature covers the checksums, not each binary.</strong> There is no SBOM yet. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#releases" target="_blank" rel="noopener">How to verify a release</a></li>
+        <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
+        <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
       </ul>
     </div>
   </section>
@@ -505,7 +505,7 @@ flisk connect claude{% endcapture %}
         </details>
         <details class="aw-faq-item">
           <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Is {{ site.data.flisk.scale_plain }} services locally realistic?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="{{ site.data.flisk.erp_ci_run }}" target="_blank" rel="noopener">the run</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers keep rebuilds near-instant. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}, and it performs superbly; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
+          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">the fixture</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers keep rebuilds near-instant. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}, and it performs superbly; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
         </details>
       </div>
     </div>
@@ -546,8 +546,31 @@ flisk connect claude{% endcapture %}
             <li>Priority support, next business day</li>
             <li>Onboarding session for your stack</li>
           </ul>
-          <a class="aw-price-cta" href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_premium">Request a license →</a>
-          <p class="aw-price-footnote">Need SSO, air-gapped, or an SLA? Pick Enterprise in the license request below — custom pricing.</p>
+          <p class="aw-price-footnote aw-trial-note">14 days free. No card. No automatic charge. Sign in with GitHub to get your key.</p>
+          <button type="button" class="aw-price-cta aw-trial-btn" id="trial-btn" data-cta="pricing_trial">Start 14-day Premium trial</button>
+          <p class="aw-trial-error" id="trial-error" role="alert" hidden></p>
+          <div class="aw-trial-key" id="trial-key-panel" hidden>
+            <p class="aw-trial-key-head">Your Premium key <span id="trial-expires"></span></p>
+            <code class="aw-trial-key-value" id="trial-key"></code>
+            <button type="button" class="aw-trial-copy" id="trial-copy">Copy the export line</button>
+            <p class="aw-price-footnote">Run this once in your shell, then <span class="aw-mono">flisk up</span>. Keep the key private: it unlocks the paid extras for your team.</p>
+          </div>
+          <p class="aw-price-footnote">Already know you want to pay? <a href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_premium">Request a paid license</a>.</p>
+        </div>
+
+        <div class="aw-price-card">
+          <div class="aw-price-name">Enterprise</div>
+          <div class="aw-price-value">Custom</div>
+          <p class="aw-price-desc">For orgs that need SSO, an air gap or an SLA.</p>
+          <ul class="aw-price-list">
+            <li>Everything in Premium</li>
+            <li>Unlimited project IDs per license key</li>
+            <li>SSO, audit logs and air-gapped install</li>
+            <li>Custom terms and an SLA</li>
+            <li>A direct support line</li>
+          </ul>
+          <a class="aw-price-cta" href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_enterprise">Contact us →</a>
+          <p class="aw-price-footnote">Pick Enterprise in the license request below and we reply with a quote.</p>
         </div>
       </div>
 
@@ -694,6 +717,71 @@ if (document.getElementById('roi-devs')) calcRoi();
    Free needs no license key; the quickstart is the path for free users.
    mailto is only a last-resort fallback if the worker itself is unreachable. */
 var REQUEST_LICENSE_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/request-license';
+
+/* Premium trial key. The button sends the visitor to login.flisk.si (GitHub sign-in). They come back with a
+   60-second signed ?flisk_token=. We strip it from the address at once, post it to the worker, and show the key.
+   One trial per GitHub account; asking again while it runs shows the same key. */
+var TRIAL_KEY_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/trial-key';
+var LOGIN_START_URL = 'https://login.flisk.si/start?return=';
+
+function trialEls() {
+  return {
+    btn: document.getElementById('trial-btn'), err: document.getElementById('trial-error'),
+    panel: document.getElementById('trial-key-panel'), key: document.getElementById('trial-key'),
+    expires: document.getElementById('trial-expires'), copy: document.getElementById('trial-copy')
+  };
+}
+
+function trialFail(message) {
+  var el = trialEls();
+  el.err.textContent = message;
+  el.err.hidden = false;
+  el.btn.disabled = false;
+  el.btn.textContent = 'Start 14-day Premium trial';
+}
+
+async function redeemTrialToken(token) {
+  var el = trialEls();
+  el.btn.disabled = true;
+  el.btn.textContent = 'Getting your key…';
+  try {
+    var res = await fetch(TRIAL_KEY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    });
+    var body = await res.json().catch(function () { return {}; });
+    if (!res.ok || !body.key) {
+      trialFail(body.error || 'Could not issue a key right now. Request a paid license below, or try again shortly.');
+      return;
+    }
+    el.key.textContent = body.key;
+    el.expires.textContent = body.expires ? '(works until ' + body.expires + ')' : '';
+    el.panel.hidden = false;
+    el.btn.hidden = true;
+    el.copy.onclick = function () {
+      var line = 'export FLISK_LICENSE_KEY=' + body.key;
+      if (navigator.clipboard) navigator.clipboard.writeText(line).then(function () { el.copy.textContent = 'Copied'; });
+    };
+  } catch (err) {
+    trialFail('Could not reach the key service. Try again shortly.');
+  }
+}
+
+(function initTrial() {
+  var el = trialEls();
+  if (!el.btn) return;
+  el.btn.addEventListener('click', function () {
+    window.location.href = LOGIN_START_URL + encodeURIComponent(window.location.origin + '/#pricing');
+  });
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('flisk_token');
+  if (!token) return;
+  params.delete('flisk_token');
+  var rest = params.toString();
+  history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+  redeemTrialToken(token);
+})();
 
 async function handleLicenseSubmit(event) {
   event.preventDefault();
@@ -846,11 +934,8 @@ if (!REDUCED_MOTION && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
 
   /* Hero entrance */
-  gsap.from('.aw-hero-pill', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out' });
   /* The h1 is the LCP element: keep it visible from the first paint instead of fading it in. */
   gsap.from('.aw-hero-sub', { y: 40, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.35 });
-  gsap.from('.aw-hero .aw-install', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.45 });
-  gsap.from('.aw-hero-ctas', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.55 });
   gsap.from('.aw-try', { x: 40, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.4 });
   gsap.to('.aw-hero-bg', {
     scale: 1, ease: 'none',

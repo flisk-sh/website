@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// Wording the claims registry (flisk-sh/flisk docs/claims.md) forbids anywhere on the site.
+// Wording the claims registry (flisk-sh/flisk-cli docs/claims.md) forbids anywhere on the site.
 export const FORBIDDEN_PHRASES = [
   [/under\s+(?:5|five)\s*(?:seconds?|secs?|s)\b/i, 'under 5 seconds (derived from the 4.6s warm-start number)'],
   [/stacks?\s+in\s+(?:3|three)\s+seconds/i, 'stack in 3 seconds'],

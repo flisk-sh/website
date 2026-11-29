@@ -63,4 +63,4 @@ If we cannot show it in one 60-second recording, we do not put it in a headline.
 
 ## Places to keep in step
 
-`index.html` (title, description, headline, subline), `_config.yml` (tagline, description), `_includes/footer.html`, `agents/index.html` (headline), `llms.txt` and `llms-full.txt` (lead line), and the GitHub repository description and topics of `flisk-sh/flisk`.
+`index.html` (title, description, headline, subline), `_config.yml` (tagline, description), `_includes/footer.html`, `agents/index.html` (headline), `llms.txt` and `llms-full.txt` (lead line), and the GitHub repository description and topics of `flisk-sh/flisk-cli`.

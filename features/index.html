@@ -247,7 +247,7 @@ description: "What Flisk CLI generates from one service.json: Dockerfiles, Traef
         <p class="aw-new-kicker"># recently shipped</p>
         <h2>Recently shipped</h2>
         {%- assign wn_next = wn.items | where: "status", "next" %}
-        <p>Recent additions, available on npm.{% if wn_next.size > 0 %} Items marked next are merged and ship in the next release.{% endif %} <a href="https://github.com/flisk-sh/flisk/releases" target="_blank" rel="noopener">See every release</a>.</p>
+        <p>Recent additions, available on npm.{% if wn_next.size > 0 %} Items marked next are merged and ship in the next release.{% endif %} <a href="https://github.com/flisk-sh/flisk-cli/releases" target="_blank" rel="noopener">See every release</a>.</p>
       </div>
 
       <div class="aw-new-grid" data-new>
@@ -271,7 +271,6 @@ description: "What Flisk CLI generates from one service.json: Dockerfiles, Traef
             {%- endif %}
             <p class="aw-new-try"><span aria-hidden="true">$</span> <code>{{ it.try }}</code></p>
             <p class="aw-new-links">
-              {%- for pr in it.prs %}<a href="https://github.com/flisk-sh/flisk/pull/{{ pr }}" target="_blank" rel="noopener">#{{ pr }} <span aria-hidden="true">↗</span></a>{% endfor %}
               {%- if it.doc %}<a href="{{ it.doc }}" target="_blank" rel="noopener">guide <span aria-hidden="true">↗</span></a>{% endif %}
             </p>
           </div>

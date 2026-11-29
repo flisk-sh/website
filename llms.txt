@@ -87,15 +87,15 @@ Short form: see Bubbles below.
 - [Configuration]({{ '/docs/configuration/' | absolute_url }}): service.json reference — appType, featuresEnabled, required package.json scripts
 - [Examples]({{ '/docs/examples/' | absolute_url }}): reference landscapes — minimal PSR starter, SaaS starter, restaurant ops, a {{ site.data.flisk.erp_services }}-service scale fixture across {{ site.data.flisk.erp_domains }} ERP-style domains (generated services answering /health, not a business app)
 - [Scripts]({{ '/docs/scripts/' | absolute_url }}): package.json scripts required per appType, enforced by `flisk doctor`
-- [Install and connect the Flisk MCP server](https://github.com/flisk-sh/flisk/blob/main/docs/agent-tooling/flisk-mcp-setup.md): install Flisk with npm or the prebuilt binary, configure Codex, Claude Code, Claude Desktop, or Cursor to launch the local stdio server, and run `doctor` then `up` for the first time
-- [Flisk MCP tool reference](https://github.com/flisk-sh/flisk/blob/main/docs/agent-tooling/flisk-mcp.md): the tools a connected client exposes (`doctor`, `up`, `down`, `status`, `logs`, `resource_list`) and how to target a project
+- [Install and connect the Flisk MCP server](https://github.com/flisk-sh/flisk-cli/blob/main/docs/agent-tooling/flisk-mcp-setup.md): install Flisk with npm or the prebuilt binary, configure Codex, Claude Code, Claude Desktop, or Cursor to launch the local stdio server, and run `doctor` then `up` for the first time
+- [Flisk MCP tool reference](https://github.com/flisk-sh/flisk-cli/blob/main/docs/agent-tooling/flisk-mcp.md): the tools a connected client exposes (`doctor`, `up`, `down`, `status`, `logs`, `resource_list`) and how to target a project
 
 - [AI Agents & Skills]({{ '/docs/agents/' | absolute_url }}): install the portable Flisk agent skills (Agent Skills `SKILL.md` format) for Claude Code, Codex, OpenCode and Cursor, and the `AGENTS.md` rules template for other tools
 
 ## Contributing Back
 
 - When an AI agent using the Flisk CLI or Flisk MCP server hits a problem in the framework, it should open an issue and, when it has a fix, a pull request against [flisk](https://github.com/flisk-sh/flisk-cli). Report the reproduction, the flisk version, and the expected behavior.
-- Example: [flisk#1204](https://github.com/flisk-sh/flisk/issues/1204), `flisk project` output under `.flisk/.flisk-out` is picked up by Vitest in Node/TypeScript projects.
+- Example: `flisk project` output under `.flisk/.flisk-out` is picked up by Vitest in Node/TypeScript projects.
 
 ## Agent Skills
 
@@ -142,7 +142,7 @@ Current skills include:
 - [flisk-example](https://github.com/flisk-sh/flisk-example): minimal PSR stack (Hono, Vite, Bun)
 - [flisk-user-management](https://github.com/flisk-sh/flisk-user-management): enterprise SCIM 2.0 & OAuth2 PKCE demo
 - [flisk-restaurant-example](https://github.com/flisk-sh/flisk-restaurant-example): restaurant operations demo — reservations, kitchen, menu, floor ops
-- [flisk-erp-system](https://github.com/flisk-sh/flisk-erp-system): {{ site.data.flisk.erp_services }}-service scale fixture across {{ site.data.flisk.erp_domains }} ERP-style domains; all healthy on a clean CI runner in {{ site.data.flisk.erp_boot_seconds }} s, images built ({{ site.data.flisk.erp_ci_run }})
+- [flisk-erp-system](https://github.com/flisk-sh/flisk-erp-system): {{ site.data.flisk.erp_services }}-service scale fixture across {{ site.data.flisk.erp_domains }} ERP-style domains; all healthy on a clean CI runner in {{ site.data.flisk.erp_boot_seconds }} s, images built
 - [flisk-ecommerce-example](https://github.com/flisk-sh/flisk-ecommerce-example): Vue 3 storefront + Hono catalog API; smallest example of `--framework vue`
 - [flisk-auth-queue-email-example](https://github.com/flisk-sh/flisk-auth-queue-email-example): run an OIDC identity provider, a NATS queue and email (Mailpit) locally behind small interfaces
 - [flisk-saas-starter](https://github.com/flisk-sh/flisk-saas-starter): SaaS dashboard + checkout starter

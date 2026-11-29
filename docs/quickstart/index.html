@@ -127,7 +127,7 @@ flisk resource web --type frontend --framework vue --stack shop   <span class="c
 
         <details class="aw-docs-details" id="windows-setup">
           <summary>Windows</summary>
-          <p>Best way: use Ubuntu in WSL2 and follow the three steps above. Here is the <a href="https://github.com/flisk-sh/flisk/blob/main/docs/wsl2.md">WSL2 Ubuntu setup</a>.</p>
+          <p>Best way: use Ubuntu in WSL2 and follow the three steps above. Here is the <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">WSL2 Ubuntu setup</a>.</p>
           <p>Plain Windows (AMD64) can install Flisk and run <code>flisk demo</code>. It cannot start a Docker app. Install from PowerShell:</p>
           <div class="aw-codeblock">
             <div class="aw-codeblock-head"><i></i><i></i><i></i><span>PowerShell</span></div>
@@ -153,7 +153,7 @@ flisk doctor</pre>
           <summary>Download the files by hand</summary>
           <p>Download the program, its engine files and the checksums yourself. The program looks for a <code>flisk-cli/</code> folder next to it.</p>
           <h3>Windows AMD64</h3>
-          <p>The latest release includes the Windows CLI and the PowerShell installer verifies its checksum. On native Windows, <code>flisk demo</code> and projects whose services each declare a <code>command</code> run as local processes. For a Docker stack, native Windows supports CLI inspection only (<code>flisk --version</code>, <code>flisk runtime --check-assets</code>, <code>flisk doctor</code>); to start one, follow the <a href="https://github.com/flisk-sh/flisk/blob/main/docs/wsl2.md">WSL2 Ubuntu setup</a>.</p>
+          <p>The latest release includes the Windows CLI and the PowerShell installer verifies its checksum. On native Windows, <code>flisk demo</code> and projects whose services each declare a <code>command</code> run as local processes. For a Docker stack, native Windows supports CLI inspection only (<code>flisk --version</code>, <code>flisk runtime --check-assets</code>, <code>flisk doctor</code>); to start one, follow the <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">WSL2 Ubuntu setup</a>.</p>
           <div class="aw-codeblock">
             <div class="aw-codeblock-head"><i></i><i></i><i></i><span>PowerShell</span></div>
             <pre>irm https://flisk.sh/install.ps1 | iex</pre>

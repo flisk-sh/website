@@ -1,4 +1,4 @@
-# Homepage "Start it. Check it. Fix it." section. Every command here exists in the CLI (cli/src/commands in flisk-sh/flisk).
+# Homepage "Start it. Check it. Fix it." section. Every command here exists in the CLI (cli/src/commands in flisk-sh/flisk-cli).
 # Keep the limits honest (POSITIONING.md, Known gaps): resource restart needs Docker and Tilt, and plain processes do not reload on save.
 # %COMPOSE_IMPORT_TIME% is filled from _data/flisk.yml, where the number and its source live.
 rows:
