@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
   {% assign article = nil %}
   {% if page.url contains '/blog/articles/' %}
@@ -155,6 +155,14 @@
     <meta name="twitter:image" content="{{ social_image_url }}" />
   {% endif %}
   
+  {%- comment -%} Chinese translation: pages that have one set zh_url (English page) or en_url (Chinese page). English stays the default, x-default. {%- endcomment -%}
+  {%- if page.zh_url or page.en_url %}
+  {%- assign alt_en = page.en_url | default: page.url %}
+  {%- assign alt_zh = page.zh_url | default: page.url %}
+  <link rel="alternate" hreflang="en" href="{{ alt_en | absolute_url }}" />
+  <link rel="alternate" hreflang="zh" href="{{ alt_zh | absolute_url }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ alt_en | absolute_url }}" />
+  {%- endif %}
   <meta name="theme-color" content="#22C55E" />
   <script src="https://flisk.si/assets/bar.js" data-product="Flisk CLI" data-icon="flisk-cli" data-accent="#22c55e" data-text="Run your whole app on your laptop with one command." defer></script>
 </head>

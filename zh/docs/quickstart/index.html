@@ -1,0 +1,77 @@
+---
+layout: default
+lang: zh-Hans
+en_url: /docs/quickstart/
+title: 快速开始 - Flisk CLI
+description: "安装 Flisk，用 flisk doctor 检查你的电脑，再用 flisk up 启动一个现成的应用。每一步都说明要运行什么、应该看到什么。"
+---
+
+<div class="aw">
+  <section class="aw-section aw-docs-section">
+    <div class="aw-wrap aw-docs">
+      <div class="aw-docs-body aw-docs-body--tight">
+        <h1>快速开始</h1>
+        <p class="aw-lead">安装 Flisk，并启动一个现成的应用：一个带 API、Postgres 数据库、后台任务和网站的订单跟踪器。</p>
+        <p>你需要正在运行的 <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">Docker</a> 和已安装的 <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt</a>。支持 macOS、Linux 和 WSL2 中的 Ubuntu。Windows 请见<a href="#windows-setup">Windows</a>。没有 Docker？试试<a href="#just-look">一行命令演示</a>。</p>
+        <p class="aw-docs-foot">本页为机器翻译，欢迎母语读者指正。其他文档页面目前仅提供<a href="{{ '/docs/' | relative_url }}">英文版</a>。</p>
+
+        <h2 id="install">1. 安装 Flisk</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>curl -fsSL https://flisk.sh/install.sh | sh
+flisk --version</pre>
+        </div>
+        <p><strong>你应该看到：</strong>一个版本号。如果看到 <code>command not found</code>，请转到<a href="#if-it-fails">如果失败</a>。</p>
+        <p>也可以让 AI 智能体代为安装：把这一行粘贴到 AI 编程工具的对话中：<code>Please install Flisk and configure its local MCP server for this agent: {{ '/llms.txt' | absolute_url }}</code>。其他安装方式（npm、pnpm、bun）见<a href="{{ '/docs/quickstart/' | relative_url }}#install">英文版</a>。</p>
+
+        <h2 id="check">2. 检查你的电脑</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>flisk doctor</pre>
+        </div>
+        <p><strong>你应该看到：</strong>一份检查列表，最后一行以 <code>Doctor passed</code> 开头。黄色行是提示，不是错误。如果某项检查失败，doctor 会告诉你需要安装或启动什么。</p>
+
+        <h2 id="run">3. 启动应用</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>git clone https://github.com/flisk-sh/flisk-example
+cd flisk-example
+flisk up</pre>
+        </div>
+        <p><strong>你应该看到：</strong>Flisk 会说明每一步在做什么，然后打印网站和 API 的链接。打开其中一个，并让 <code>flisk up</code> 保持运行。找不到链接？在第二个终端运行 <code>flisk networks</code>。要停止所有服务，运行 <code>flisk down</code>。</p>
+
+        <h2 id="if-it-fails">如果失败</h2>
+        <div class="aw-docs-table-wrap">
+          <table class="aw-docs-table">
+            <thead><tr><th scope="col">你看到</th><th scope="col">这样做</th></tr></thead>
+            <tbody>
+              <tr><td><code>flisk: command not found</code></td><td>安装程序打印了一行 <code>export PATH=…</code>。运行它，然后打开一个新终端。</td></tr>
+              <tr><td><code>Docker (or a compatible container runtime) is not running</code></td><td>启动 Docker Desktop，或运行 <code>colima start</code>，在 Linux 上运行 <code>sudo systemctl start docker</code>。用 <code>docker ps</code> 检查。</td></tr>
+              <tr><td><code>Tilt CLI is not installed</code></td><td>在 macOS 上运行 <code>brew install tilt</code>。在 Linux 上请按 <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt 安装页面</a>操作。用 <code>tilt version</code> 检查。</td></tr>
+              <tr><td><code>Ports Flisk needs are taken</code></td><td>另一个程序占用了该端口。见<a href="{{ '/docs/troubleshooting/' | relative_url }}#ports">端口</a>（英文）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>其他问题？运行 <code>flisk doctor</code>，然后在<a href="{{ '/docs/troubleshooting/' | relative_url }}">故障排除</a>（英文）中查找对应的消息。</p>
+
+        <h2 id="more">需要时再看</h2>
+        <h3 id="just-look">没有 Docker？运行一行命令演示</h3>
+        <p>需要 Node.js {{ site.data.flisk.prereq_node }}。无需安装任何东西。它会启动一个小应用（一个网站和一个 API），并在浏览器中打开。</p>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>npx @flisk-sh/flisk demo</pre>
+        </div>
+
+        <h3 id="windows-setup">Windows</h3>
+        <p>最佳方式：使用 WSL2 中的 Ubuntu，并按上面三步操作。这是 <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">WSL2 Ubuntu 设置</a>。普通 Windows（AMD64）可以安装 Flisk 并运行 <code>flisk demo</code>，但不能启动 Docker 应用。在 PowerShell 中安装：</p>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>PowerShell</span></div>
+          <pre>irm https://flisk.sh/install.ps1 | iex</pre>
+        </div>
+        <p>关闭 PowerShell 并打开新窗口，然后检查：<code>flisk --version</code>、<code>flisk runtime --check-assets</code>、<code>flisk doctor</code>。在普通 Windows 上，<code>flisk doctor</code> 会提示启动 Docker 应用需要 WSL2 Ubuntu，这是正常的。没有 Windows ARM64 版本。</p>
+
+        <p id="next"><strong>下一步：</strong><a href="{{ '/docs/examples/' | relative_url }}">复制另一个现成的应用</a>，<a href="{{ '/docs/configuration/' | relative_url }}">查看 <code>service.json</code> 中的所有设置</a>，或<a href="{{ '/docs/cli/' | relative_url }}">在一页中查看所有命令</a>（均为英文）。</p>
+      </div>
+    </div>
+  </section>
+</div>
