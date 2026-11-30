@@ -1,0 +1,55 @@
+---
+layout: default
+lang: zh-Hans
+en_url: /
+title: "Flisk：一条命令在本机运行你的整个应用"
+description: 一条命令在本机运行整个多服务应用。通过 MCP 服务器，Claude Code、Cursor 和 Codex 可以启动它、读取日志并修复问题。免费，MIT 许可。
+image: /assets/images/flisk-social-card.png?v=2
+---
+
+<div class="aw">
+  <section class="aw-section aw-docs-section">
+    <div class="aw-wrap aw-docs">
+      <div class="aw-docs-body aw-docs-body--tight">
+        <h1>一条命令，在你的笔记本上运行整个应用。</h1>
+        <p class="aw-lead">Flisk 根据你的 Compose 文件启动每一个服务和数据库。你的 AI 智能体读取日志，并修复出错的地方。</p>
+        <p>
+          <a class="aw-btn aw-btn-solid" href="{{ '/zh/docs/quickstart/' | relative_url }}" data-cta="zh_hero_quickstart">快速开始</a>
+          <a class="aw-btn" href="{{ '/sandbox/' | relative_url }}" data-cta="zh_hero_sandbox">无需安装，直接看它运行</a>
+        </p>
+        <p>免费，MIT 许可，不是部署工具。<a href="https://github.com/flisk-sh/flisk-cli" target="_blank" rel="noopener" data-cta="zh_hero_github">源代码</a></p>
+        <p class="aw-docs-foot">本页为机器翻译，欢迎母语读者指正。其余页面目前仅提供英文版。</p>
+
+        <h2 id="how">它如何工作</h2>
+        <ol>
+          <li>你保存一个文件。</li>
+          <li>Flisk 重新构建它。</li>
+          <li>你在自己的笔记本上看到最新效果。</li>
+          <li>你的 AI 智能体读取错误并修复它们。</li>
+        </ol>
+
+        <h2 id="start">三步开始</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>curl -fsSL https://flisk.sh/install.sh | sh
+flisk doctor
+git clone https://github.com/flisk-sh/flisk-example
+cd flisk-example
+flisk up</pre>
+        </div>
+        <p>需要正在运行的 <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">Docker</a> 和已安装的 <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt</a>。支持 macOS、Linux 以及 WSL2 中的 Ubuntu。完整步骤见<a href="{{ '/zh/docs/quickstart/' | relative_url }}">快速开始</a>。</p>
+
+        <h2 id="agents">与你的 AI 智能体配合</h2>
+        <p>Flisk 提供 MCP 服务器，让 Claude Code、Cursor 和 Codex 等 AI 编程智能体可以检查本机状态、启动整个应用、查询日志、诊断运行时故障并修复出问题的服务。详见<a href="{{ '/agents/' | relative_url }}">智能体页面</a>（英文）。</p>
+
+        <h2 id="limits">Flisk 不做什么</h2>
+        <ul>
+          <li><strong>不是部署工具。</strong>它在你的机器上运行应用。生产环境仍然使用 Helm 或你现在使用的工具。</li>
+          <li>以本地进程方式运行的服务在保存后不会自动重载，需要停止再启动；容器栈支持实时更新。</li>
+          <li>没有外部安全审计，没有付费支持，维护者为两人。</li>
+        </ul>
+        <p>完整、详细的说明见<a href="{{ '/' | relative_url }}">英文首页</a>。</p>
+      </div>
+    </div>
+  </section>
+</div>
