@@ -80,6 +80,20 @@ image: /assets/images/flisk-social-card.png?v=2
           <li style="--logo-bg: #9c5b90; --logo-fit: cover; --logo-pos: 50% 36%"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="MakeOffer" width="28" height="28"></a></li>
           <li style="--logo-bg: #331c1c; --logo-fit: contain"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="Red Moon Digital" width="54" height="28"></a></li>
         </ul>
+        <p class="aw-trust-employers">Trusted by engineers from</p>
+        <div class="aw-employers-carousel" aria-label="Engineers from Bloomberg, Microsoft and Oracle">
+          <ul class="aw-employers-track">
+            <li>Bloomberg</li><li>Microsoft</li><li>Oracle</li>
+            <li aria-hidden="true">Bloomberg</li><li aria-hidden="true">Microsoft</li><li aria-hidden="true">Oracle</li>
+          </ul>
+        </div>
+        <style>
+          .aw-employers-carousel{overflow:hidden;max-width:420px;margin-top:6px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+          .aw-employers-track{display:flex;gap:32px;list-style:none;margin:0;padding:0;width:max-content;animation:aw-emp 14s linear infinite}
+          .aw-employers-track li{font-weight:600;font-size:18px;opacity:.85;white-space:nowrap}
+          @keyframes aw-emp{to{transform:translateX(-50%)}}
+          @media (prefers-reduced-motion:reduce){.aw-employers-track{animation:none}}
+        </style>
       </div>
       <ul class="aw-trust-stats" aria-label="Last 30 days">
         <li><strong class="aw-mono">{{ site.data.flisk.prs_merged_30d }}</strong><span>pull requests merged</span></li>
