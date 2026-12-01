@@ -80,20 +80,6 @@ image: /assets/images/flisk-social-card.png?v=2
           <li style="--logo-bg: #9c5b90; --logo-fit: cover; --logo-pos: 50% 36%"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="MakeOffer" width="28" height="28"></a></li>
           <li style="--logo-bg: #331c1c; --logo-fit: contain"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="Red Moon Digital" width="54" height="28"></a></li>
         </ul>
-        <p class="aw-trust-employers">Trusted by engineers from</p>
-        <div class="aw-employers-carousel" aria-label="Engineers from Bloomberg, Microsoft and Oracle">
-          <ul class="aw-employers-track">
-            <li>Bloomberg</li><li>Microsoft</li><li>Oracle</li>
-            <li aria-hidden="true">Bloomberg</li><li aria-hidden="true">Microsoft</li><li aria-hidden="true">Oracle</li>
-          </ul>
-        </div>
-        <style>
-          .aw-employers-carousel{overflow:hidden;max-width:420px;margin-top:6px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-          .aw-employers-track{display:flex;gap:32px;list-style:none;margin:0;padding:0;width:max-content;animation:aw-emp 14s linear infinite}
-          .aw-employers-track li{font-weight:600;font-size:18px;opacity:.85;white-space:nowrap}
-          @keyframes aw-emp{to{transform:translateX(-50%)}}
-          @media (prefers-reduced-motion:reduce){.aw-employers-track{animation:none}}
-        </style>
       </div>
       <ul class="aw-trust-stats" aria-label="Last 30 days">
         <li><strong class="aw-mono">{{ site.data.flisk.prs_merged_30d }}</strong><span>pull requests merged</span></li>
@@ -236,6 +222,29 @@ image: /assets/images/flisk-social-card.png?v=2
       </aside>
       </div>
     </div>
+    <div class="aw-employers-bar" aria-label="Trusted by engineers from Bloomberg, Microsoft and Oracle">
+      <span class="aw-employers-label">Trusted by engineers from</span>
+      <div class="aw-employers-carousel">
+        <ul class="aw-employers-track">
+          <li>Bloomberg</li><li>Microsoft</li><li>Oracle</li><li>Bloomberg</li><li>Microsoft</li><li>Oracle</li>
+          <li aria-hidden="true">Bloomberg</li><li aria-hidden="true">Microsoft</li><li aria-hidden="true">Oracle</li><li aria-hidden="true">Bloomberg</li><li aria-hidden="true">Microsoft</li><li aria-hidden="true">Oracle</li>
+        </ul>
+      </div>
+    </div>
+    <style>
+      .aw-employers-bar{position:fixed;transition:opacity .25s;left:0;bottom:0;width:100%;height:100px;z-index:3;display:flex;align-items:center;gap:28px;padding:0 24px;box-sizing:border-box;background:rgba(10,10,14,.72);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.08)}
+      .aw-employers-label{flex:none;font-size:14px;opacity:.7;white-space:nowrap}
+      .aw-employers-carousel{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+      .aw-employers-track{display:flex;gap:64px;list-style:none;margin:0;padding:0;width:max-content;animation:aw-emp 30s linear infinite}
+      .aw-employers-track li{font-weight:700;font-size:26px;opacity:.85;white-space:nowrap}
+      @keyframes aw-emp{to{transform:translateX(-50%)}}
+      @media (prefers-reduced-motion:reduce){.aw-employers-track{animation:none}}
+      @media (max-width:600px){.aw-employers-label{display:none}}
+      .aw-employers-bar.is-hidden{opacity:0;pointer-events:none}
+    </style>
+    <script>
+      (function(){var b=document.querySelector(".aw-employers-bar"),h=document.getElementById("top");function f(){var r=h.getBoundingClientRect();b.classList.toggle("is-hidden",r.bottom<innerHeight*1.0+100&&r.bottom<=innerHeight)}addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()})();
+    </script>
   </section>
 
   <!-- ================= PATHS: from the demo to the visitor's own app ================= -->
