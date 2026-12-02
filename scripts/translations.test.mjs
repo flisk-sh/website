@@ -53,3 +53,22 @@ test('navigation shows a language switch per language and never redirects', () =
   }
   assert.doesNotMatch(read('_layouts/default.html') + nav, /navigator\.language/);
 });
+
+test('every page shows the language switch: translations where they exist, language homes otherwise', () => {
+  const nav = read('_includes/navigation.html');
+  assert.match(nav, /<details class="aw-nav-more aw-nav-lang">/);
+  assert.match(nav, /nav_en = page\.en_url \| default: page\.url/);
+  for (const { code, lang, label } of languages) {
+    // a page without a translation falls back to that language's home page, and the current page marks itself
+    assert.ok(nav.includes(`nav_${code} = page.${code}_url | default: '/${code}/'`), `${code} falls back to its home page`);
+    assert.ok(nav.includes(`hreflang="${code}" lang="${lang}"`), `${code} link`);
+    assert.ok(nav.includes(`>${label}</a>`), label);
+  }
+  // pages that are English only have no twin, so they must not claim one in hreflang
+  const agents = read('agents/index.html');
+  for (const { code } of languages) assert.doesNotMatch(agents, new RegExp(`^${code}_url:`, 'm'));
+  assert.doesNotMatch(read('_layouts/default.html'), /default: '\/(zh|de|fr)\/'/);
+  const css = read('assets/css/style.css');
+  assert.match(css, /\.aw-nav-menu-lang/);
+  assert.match(css, /max-width: 1280px\) \{ \.aw-nav-discord-count \{ display: none/, 'the Discord count must not wrap and crowd the bar');
+});

@@ -64,10 +64,22 @@
         <span class="aw-nav-live" aria-hidden="true"></span>
         <span class="aw-nav-star-count aw-nav-discord-count" data-discord-count hidden></span>
       </a>
-      {%- if page.zh_url %}<a href="{{ page.zh_url | relative_url }}" class="aw-nav-text" hreflang="zh" lang="zh-Hans" data-cta="nav_lang_zh">中文</a>{% endif %}
-      {%- if page.de_url %}<a href="{{ page.de_url | relative_url }}" class="aw-nav-text" hreflang="de" lang="de" data-cta="nav_lang_de">Deutsch</a>{% endif %}
-      {%- if page.fr_url %}<a href="{{ page.fr_url | relative_url }}" class="aw-nav-text" hreflang="fr" lang="fr" data-cta="nav_lang_fr">Français</a>{% endif %}
-      {%- if page.en_url %}<a href="{{ page.en_url | relative_url }}" class="aw-nav-text" hreflang="en" lang="en" data-cta="nav_lang_en">English</a>{% endif %}
+      {%- comment -%} Language switch, on every page. A page with a translation links to it, a page without one links to that language's home page (no hreflang is emitted for those, they are not translations), and the current language is marked. English stays the default. {%- endcomment -%}
+      {%- assign cur = page.lang | default: 'en' %}
+      {%- if cur == 'zh-Hans' %}{% assign cur = 'zh' %}{% endif %}
+      {%- assign nav_en = page.en_url | default: page.url %}
+      {%- if cur == 'zh' %}{% assign nav_zh = page.url %}{% else %}{% assign nav_zh = page.zh_url | default: '/zh/' %}{% endif %}
+      {%- if cur == 'de' %}{% assign nav_de = page.url %}{% else %}{% assign nav_de = page.de_url | default: '/de/' %}{% endif %}
+      {%- if cur == 'fr' %}{% assign nav_fr = page.url %}{% else %}{% assign nav_fr = page.fr_url | default: '/fr/' %}{% endif %}
+      <details class="aw-nav-more aw-nav-lang">
+        <summary aria-label="Language"><i class="bi bi-globe2" aria-hidden="true"></i> {{ cur | upcase }} <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+        <div class="aw-nav-menu aw-nav-menu-lang">
+          <a href="{{ nav_en | relative_url }}" hreflang="en" lang="en" data-cta="nav_lang_en"{% if cur == 'en' %} aria-current="true"{% endif %}>English</a>
+          <a href="{{ nav_zh | relative_url }}" hreflang="zh" lang="zh-Hans" data-cta="nav_lang_zh"{% if cur == 'zh' %} aria-current="true"{% endif %}>中文</a>
+          <a href="{{ nav_de | relative_url }}" hreflang="de" lang="de" data-cta="nav_lang_de"{% if cur == 'de' %} aria-current="true"{% endif %}>Deutsch</a>
+          <a href="{{ nav_fr | relative_url }}" hreflang="fr" lang="fr" data-cta="nav_lang_fr"{% if cur == 'fr' %} aria-current="true"{% endif %}>Français</a>
+        </div>
+      </details>
       <a href="{{ '/docs/' | relative_url }}" class="aw-nav-text">Docs</a>
       <a href="https://github.com/sponsors/flisk-sh" class="aw-nav-text aw-nav-sponsor" target="_blank" rel="noopener" data-cta="nav_sponsor"><i class="bi bi-heart" aria-hidden="true"></i> Sponsor</a>
       <a href="{{ '/#waitlist' | relative_url }}" class="aw-nav-cta aw-nav-cta-sales" title="Request an Enterprise or Premium license">Contact sales</a>
