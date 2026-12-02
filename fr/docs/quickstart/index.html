@@ -1,0 +1,79 @@
+---
+layout: default
+lang: fr
+en_url: /docs/quickstart/
+zh_url: /zh/docs/quickstart/
+de_url: /de/docs/quickstart/
+title: Démarrage rapide - Flisk CLI
+description: "Installez Flisk, vérifiez votre ordinateur avec flisk doctor, puis lancez une application prête à l’emploi avec flisk up. Chaque étape indique ce qu’il faut exécuter et ce que vous devez voir."
+---
+
+<div class="aw">
+  <section class="aw-section aw-docs-section">
+    <div class="aw-wrap aw-docs">
+      <div class="aw-docs-body aw-docs-body--tight">
+        <h1>Démarrage rapide</h1>
+        <p class="aw-lead">Installez Flisk et lancez une application prête à l’emploi : un suivi de commandes avec une API, une base Postgres, une tâche de fond et un site web.</p>
+        <p>Il vous faut <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">Docker</a> en cours d’exécution et <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt</a> installé. macOS, Linux et Ubuntu sous WSL2 sont pris en charge. Sous Windows, voir <a href="#windows-setup">Windows</a>. Pas de Docker ? Essayez la <a href="#just-look">démo en une commande</a>.</p>
+        <p class="aw-docs-foot">Cette page est traduite automatiquement. Les corrections de locuteurs natifs sont les bienvenues. Les autres pages de la documentation ne sont pour l’instant disponibles qu’en <a href="{{ '/docs/' | relative_url }}">anglais</a>.</p>
+
+        <h2 id="install">1. Installer Flisk</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>curl -fsSL https://flisk.sh/install.sh | sh
+flisk --version</pre>
+        </div>
+        <p><strong>Vous devriez voir :</strong> un numéro de version. Si vous voyez <code>command not found</code>, passez à <a href="#if-it-fails">En cas d’échec</a>.</p>
+        <p>Vous pouvez aussi laisser un agent IA l’installer : collez cette ligne dans la conversation de votre outil de code IA : <code>Please install Flisk and configure its local MCP server for this agent: {{ '/llms.txt' | absolute_url }}</code>. Les autres méthodes d’installation (npm, pnpm, bun) sont dans la <a href="{{ '/docs/quickstart/' | relative_url }}#install">version anglaise</a>.</p>
+
+        <h2 id="check">2. Vérifier votre ordinateur</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>flisk doctor</pre>
+        </div>
+        <p><strong>Vous devriez voir :</strong> une liste de vérifications dont la dernière ligne commence par <code>Doctor passed</code>. Les lignes jaunes sont des conseils, pas des erreurs. Si une vérification échoue, doctor indique ce qu’il faut installer ou démarrer.</p>
+
+        <h2 id="run">3. Lancer l’application</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>git clone https://github.com/flisk-sh/flisk-example
+cd flisk-example
+flisk up</pre>
+        </div>
+        <p><strong>Vous devriez voir :</strong> Flisk explique chaque étape, puis affiche les liens vers le site web et l’API. Ouvrez l’un d’eux et laissez <code>flisk up</code> tourner. Vous ne trouvez pas les liens ? Exécutez <code>flisk networks</code> dans un second terminal. Pour tout arrêter, exécutez <code>flisk down</code>.</p>
+
+        <h2 id="if-it-fails">En cas d’échec</h2>
+        <div class="aw-docs-table-wrap">
+          <table class="aw-docs-table">
+            <thead><tr><th scope="col">Vous voyez</th><th scope="col">Faites ceci</th></tr></thead>
+            <tbody>
+              <tr><td><code>flisk: command not found</code></td><td>L’installateur a affiché une ligne <code>export PATH=…</code>. Exécutez-la, puis ouvrez un nouveau terminal.</td></tr>
+              <tr><td><code>Docker (or a compatible container runtime) is not running</code></td><td>Démarrez Docker Desktop, ou exécutez <code>colima start</code>, ou sous Linux <code>sudo systemctl start docker</code>. Vérifiez avec <code>docker ps</code>.</td></tr>
+              <tr><td><code>Tilt CLI is not installed</code></td><td>Sous macOS, exécutez <code>brew install tilt</code>. Sous Linux, suivez la <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">page d’installation de Tilt</a>. Vérifiez avec <code>tilt version</code>.</td></tr>
+              <tr><td><code>Ports Flisk needs are taken</code></td><td>Un autre programme utilise le port. Voir <a href="{{ '/docs/troubleshooting/' | relative_url }}#ports">Ports</a> (en anglais).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Autre chose ? Exécutez <code>flisk doctor</code>, puis cherchez le message dans le <a href="{{ '/docs/troubleshooting/' | relative_url }}">dépannage</a> (en anglais).</p>
+
+        <h2 id="more">Au besoin</h2>
+        <h3 id="just-look">Pas de Docker ? La démo en une commande</h3>
+        <p>Nécessite Node.js {{ site.data.flisk.prereq_node }}. Rien à installer. Elle lance une petite application (un site web et une API) et l’ouvre dans votre navigateur.</p>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>npx @flisk-sh/flisk demo</pre>
+        </div>
+
+        <h3 id="windows-setup">Windows</h3>
+        <p>Le mieux : Ubuntu sous WSL2, puis les trois étapes ci-dessus. Voici la <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">configuration WSL2 Ubuntu</a>. Sous Windows classique (AMD64), vous pouvez installer Flisk et exécuter <code>flisk demo</code>, mais pas lancer d’applications Docker. Installation dans PowerShell :</p>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>PowerShell</span></div>
+          <pre>irm https://flisk.sh/install.ps1 | iex</pre>
+        </div>
+        <p>Fermez PowerShell, ouvrez une nouvelle fenêtre, puis vérifiez : <code>flisk --version</code>, <code>flisk runtime --check-assets</code>, <code>flisk doctor</code>. Sous Windows classique, <code>flisk doctor</code> indique que les applications Docker nécessitent WSL2 Ubuntu, c’est normal. Il n’existe pas de version Windows ARM64.</p>
+
+        <p id="next"><strong>Ensuite :</strong> <a href="{{ '/docs/examples/' | relative_url }}">copier une autre application prête à l’emploi</a>, <a href="{{ '/docs/configuration/' | relative_url }}">voir tous les réglages de <code>service.json</code></a> ou <a href="{{ '/docs/cli/' | relative_url }}">toutes les commandes sur une page</a> (tout en anglais).</p>
+      </div>
+    </div>
+  </section>
+</div>

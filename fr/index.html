@@ -1,0 +1,57 @@
+---
+layout: default
+lang: fr
+en_url: /
+zh_url: /zh/
+de_url: /de/
+title: "Flisk : toute votre application en local, en une commande"
+description: Lancez toute votre application multi-services en local avec une seule commande. Un serveur MCP permet à Claude Code, Cursor et Codex de la démarrer, de lire ses logs et de la réparer. Gratuit, MIT.
+image: /assets/images/flisk-social-card.png?v=2
+---
+
+<div class="aw">
+  <section class="aw-section aw-docs-section">
+    <div class="aw-wrap aw-docs">
+      <div class="aw-docs-body aw-docs-body--tight">
+        <h1>Une commande, et toute votre application tourne sur votre portable.</h1>
+        <p class="aw-lead">Flisk démarre chaque service et chaque base de données de votre fichier Compose. Votre agent IA lit les logs et répare ce qui casse.</p>
+        <p>
+          <a class="aw-btn aw-btn-solid" href="{{ '/fr/docs/quickstart/' | relative_url }}" data-cta="fr_hero_quickstart">Démarrage rapide</a>
+          <a class="aw-btn" href="{{ '/sandbox/' | relative_url }}" data-cta="fr_hero_sandbox">Voir sans installer</a>
+        </p>
+        <p>Gratuit, licence MIT, pas un outil de déploiement. <a href="https://github.com/flisk-sh/flisk-cli" target="_blank" rel="noopener" data-cta="fr_hero_github">Code source</a></p>
+        <p class="aw-docs-foot">Cette page est traduite automatiquement. Les corrections de locuteurs natifs sont les bienvenues. Les autres pages ne sont pour l’instant disponibles qu’en anglais.</p>
+
+        <h2 id="how">Comment ça marche</h2>
+        <ol>
+          <li>Vous enregistrez un fichier.</li>
+          <li>Flisk la reconstruit.</li>
+          <li>Vous voyez le changement sur votre portable.</li>
+          <li>Votre agent IA lit les erreurs et les corrige.</li>
+        </ol>
+
+        <h2 id="start">Démarrer en trois étapes</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>curl -fsSL https://flisk.sh/install.sh | sh
+flisk doctor
+git clone https://github.com/flisk-sh/flisk-example
+cd flisk-example
+flisk up</pre>
+        </div>
+        <p>Il vous faut <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">Docker</a> en cours d’exécution et <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt</a> installé. macOS, Linux et Ubuntu sous WSL2 sont pris en charge. Toutes les étapes sont dans le <a href="{{ '/fr/docs/quickstart/' | relative_url }}">démarrage rapide</a>.</p>
+
+        <h2 id="agents">Avec votre agent IA</h2>
+        <p>Flisk fournit un serveur MCP. Les agents de code IA comme Claude Code, Cursor et Codex peuvent ainsi vérifier votre machine, démarrer toute l’application, interroger les logs, diagnostiquer les erreurs d’exécution et réparer le service défaillant. Plus de détails sur la <a href="{{ '/agents/' | relative_url }}">page des agents</a> (en anglais).</p>
+
+        <h2 id="limits">Ce que Flisk ne fait pas</h2>
+        <ul>
+          <li><strong>Pas un outil de déploiement.</strong> Il exécute l’application sur votre machine. En production, vous gardez Helm ou l’outil que vous utilisez déjà.</li>
+          <li>Les services exécutés comme processus locaux ne se rechargent pas automatiquement à l’enregistrement : arrêtez-les et relancez-les. Les piles de conteneurs se mettent à jour en direct.</li>
+          <li>Pas d’audit de sécurité externe, pas de support payant, deux mainteneurs.</li>
+        </ul>
+        <p>La description complète et détaillée se trouve sur la <a href="{{ '/' | relative_url }}">page d’accueil en anglais</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>
