@@ -155,19 +155,24 @@
     <meta name="twitter:image" content="{{ social_image_url }}" />
   {% endif %}
   
-  {%- comment -%} Translations: an English page lists its twins with zh_url / de_url; a translated page sets lang and en_url (and may list sibling twins). English stays the default, x-default. {%- endcomment -%}
-  {%- if page.zh_url or page.de_url or page.en_url %}
+  {%- comment -%} Translations: an English page lists its twins with zh_url / de_url / fr_url; a translated page sets lang and en_url and lists its sibling twins. English stays the default, x-default. {%- endcomment -%}
+  {%- if page.zh_url or page.de_url or page.fr_url or page.en_url %}
   {%- assign alt_en = page.en_url | default: page.url %}
   {%- assign alt_zh = page.zh_url %}
   {%- assign alt_de = page.de_url %}
+  {%- assign alt_fr = page.fr_url %}
   {%- if page.lang == 'zh-Hans' %}{% assign alt_zh = page.url %}{% endif %}
   {%- if page.lang == 'de' %}{% assign alt_de = page.url %}{% endif %}
+  {%- if page.lang == 'fr' %}{% assign alt_fr = page.url %}{% endif %}
   <link rel="alternate" hreflang="en" href="{{ alt_en | absolute_url }}" />
   {%- if alt_zh %}
   <link rel="alternate" hreflang="zh" href="{{ alt_zh | absolute_url }}" />
   {%- endif %}
   {%- if alt_de %}
   <link rel="alternate" hreflang="de" href="{{ alt_de | absolute_url }}" />
+  {%- endif %}
+  {%- if alt_fr %}
+  <link rel="alternate" hreflang="fr" href="{{ alt_fr | absolute_url }}" />
   {%- endif %}
   <link rel="alternate" hreflang="x-default" href="{{ alt_en | absolute_url }}" />
   {%- endif %}

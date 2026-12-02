@@ -10,6 +10,7 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const languages = [
   { code: 'zh', lang: 'zh-Hans', label: '中文', machineNote: /机器翻译/ },
   { code: 'de', lang: 'de', label: 'Deutsch', machineNote: /maschinell übersetzt/ },
+  { code: 'fr', lang: 'fr', label: 'Français', machineNote: /traduite automatiquement/ },
 ];
 const pages = [
   ['index.html', '/'],
