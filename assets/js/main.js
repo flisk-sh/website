@@ -188,6 +188,14 @@ function initCopyButtons() {
         if (label) label.textContent = 'Copy';
       }, 1800);
     });
+
+    // Visitors click the command text itself (dead clicks in the heatmap): copy on click too.
+    if (box) box.querySelectorAll('code').forEach((code) => {
+      code.style.cursor = 'copy';
+      code.addEventListener('click', () => {
+        if (!window.getSelection || window.getSelection().toString() === '') button.click();
+      });
+    });
   });
 }
 
