@@ -658,7 +658,11 @@ html {
 /* Each menu link: a flisk-emoji tile or a glyph, then the name and one line on what it does */
 /* Language switch: a small dropdown on every page, so the header is the same everywhere and stays narrow. */
 .aw-nav-lang { position: relative; }
-.aw-nav-lang > summary { white-space: nowrap; }
+/* The pill: globe and the current language, no chevron. */
+.aw-nav-lang > summary { white-space: nowrap; gap: 0.5rem; padding: 0.3rem 0.85rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 0.78rem; }
+.aw-nav-lang > summary i { font-size: 0.95rem; transition: none; }
+.aw-nav-lang[open] > summary i { transform: none; }
+.aw-nav-lang > summary:hover, .aw-nav-lang[open] > summary { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.32); }
 .aw-nav-menu-lang { left: auto; right: 0; top: calc(100% + 0.25rem); width: 11rem; padding: 0.4rem 0.9rem 0.5rem; }
 .aw-nav-menu-lang a { padding: 0.4rem 0; }
 .aw-nav-menu-lang a[aria-current] { color: #6EE7A0; }
@@ -790,7 +794,7 @@ html {
 
 /* In the burger layout the language switch stays in the bar, beside the burger, and keeps its own small panel. */
 @media (max-width: 1040px) {
-  .aw-nav-actions .aw-nav-lang > summary { justify-content: flex-start; width: auto; padding: 0.25rem 0.5rem; border-bottom: 0; border-radius: var(--radius); }
+  .aw-nav-actions .aw-nav-lang > summary { justify-content: flex-start; width: auto; padding: 0.3rem 0.85rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; }
   .aw-nav-actions .aw-nav-menu-lang { position: absolute; width: 11rem; background: #0d0d13; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); padding: 0.4rem 0.9rem 0.5rem; }
 }
 
