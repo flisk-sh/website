@@ -656,6 +656,16 @@ html {
 .aw-nav-menu a small { display: block; color: rgba(236, 236, 241, 0.4); font-size: 0.7rem; }
 
 /* Each menu link: a flisk-emoji tile or a glyph, then the name and one line on what it does */
+/* Language switch: a small dropdown on every page, so the header is the same everywhere and stays narrow. */
+.aw-nav-lang { position: relative; }
+.aw-nav-lang > summary { white-space: nowrap; }
+.aw-nav-menu-lang { left: auto; right: 0; top: calc(100% + 0.25rem); width: 11rem; padding: 0.4rem 0.9rem 0.5rem; }
+.aw-nav-menu-lang a { padding: 0.4rem 0; }
+.aw-nav-menu-lang a[aria-current] { color: #6EE7A0; }
+.aw-nav-menu-lang a[aria-current]::after { content: " \2713"; }
+/* The Discord count wrapped onto three lines and pushed the right-hand buttons off the bar; below 1280px the dot alone says it is live. */
+@media (max-width: 1280px) { .aw-nav-discord-count { display: none !important; } }
+
 .aw-nav-menu-products { left: 0; right: 0; width: auto; max-width: 66rem; margin: 0 auto; }
 .aw-nav-menu a.aw-nav-item { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.4rem 0.35rem; margin: 0 -0.35rem; border-radius: var(--radius); }
 .aw-nav-menu a.aw-nav-item:hover { background: rgba(255, 255, 255, 0.04); }
@@ -776,6 +786,12 @@ html {
   .aw-nav-menu-cols { padding: 0.5rem 0.25rem 0.75rem; }
 
   .aw-nav-mobile-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; }
+}
+
+/* In the burger layout the language switch stays in the bar, beside the burger, and keeps its own small panel. */
+@media (max-width: 1040px) {
+  .aw-nav-actions .aw-nav-lang > summary { justify-content: flex-start; width: auto; padding: 0.25rem 0.5rem; border-bottom: 0; border-radius: var(--radius); }
+  .aw-nav-actions .aw-nav-menu-lang { position: absolute; width: 11rem; background: #0d0d13; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); padding: 0.4rem 0.9rem 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
