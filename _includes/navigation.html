@@ -65,6 +65,7 @@
         <span class="aw-nav-star-count aw-nav-discord-count" data-discord-count hidden></span>
       </a>
       {%- if page.zh_url %}<a href="{{ page.zh_url | relative_url }}" class="aw-nav-text" hreflang="zh" lang="zh-Hans" data-cta="nav_lang_zh">中文</a>{% endif %}
+      {%- if page.de_url %}<a href="{{ page.de_url | relative_url }}" class="aw-nav-text" hreflang="de" lang="de" data-cta="nav_lang_de">Deutsch</a>{% endif %}
       {%- if page.en_url %}<a href="{{ page.en_url | relative_url }}" class="aw-nav-text" hreflang="en" lang="en" data-cta="nav_lang_en">English</a>{% endif %}
       <a href="{{ '/docs/' | relative_url }}" class="aw-nav-text">Docs</a>
       <a href="https://github.com/sponsors/flisk-sh" class="aw-nav-text aw-nav-sponsor" target="_blank" rel="noopener" data-cta="nav_sponsor"><i class="bi bi-heart" aria-hidden="true"></i> Sponsor</a>
