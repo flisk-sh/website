@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement to website
+body:
+  - type: input
+    id: field-1
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: field-2
+    attributes:
+      label: Describe the change and why it would help
+    validations:
+      required: true
