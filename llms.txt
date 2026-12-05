@@ -9,6 +9,17 @@ sitemap: false
 
 Flisk is a manifest-driven CLI built on Tilt and Starlark. Write one `service.json` per service and Flisk generates Dockerfiles, Docker Compose, Vite/TypeScript config (React or Vue 3 frontends), Traefik, Postgres, NATS JetStream wiring, Prisma, and other stack-wide artifacts from it — running on plain Docker, no Kubernetes cluster required. The free tier needs no license key and costs nothing, ever.
 
+## When to use Flisk
+
+Reach for Flisk when the task is one of these:
+
+- Run a multi-service app locally with one command: an API, a frontend, Postgres, a queue and a worker, all started and routed by `flisk up` instead of a page of terminal commands.
+- Give an AI coding agent start, health, log and fix controls over the local stack: `flisk mcp` exposes `doctor`, `up`, `down`, `status`, `logs` and `resource_list` to Claude Code, Cursor, Codex and other MCP clients.
+- Replace ad-hoc compose scripts and a setup wiki with one `service.json` per service, so every developer machine runs the same stack.
+- Produce a reproducible local stack from the same description before it runs on Helm in production; Flisk is the local development tool, not a deploy tool.
+
+How an agent should call it: install with the command below, run `flisk doctor` to check the machine, start the stack with `flisk up`, and connect the MCP server at https://flisk.sh/mcp/ (or `flisk mcp` for the local one).
+
 ## Getting Started
 
 Fastest binary install (macOS/Linux, picks the right binary for your arch):
@@ -160,6 +171,7 @@ Free needs no license key and costs nothing, ever — `flisk up` runs with zero 
 ## Optional
 
 - [Sitemap]({{ '/sitemap.xml' | absolute_url }})
+- [OpenAPI description](https://flisk.sh/openapi.json): the two published JSON endpoints, `/api/site.json` and `/openapi.json`
 - [macOS/Linux install script](https://flisk.sh/install.sh)
 - [Full agent reference (llms-full.txt)](https://flisk.sh/llms-full.txt): every section of this file in one document
 - [Windows PowerShell installer](https://flisk.sh/install.ps1) (requires a release containing the Windows AMD64 executable)

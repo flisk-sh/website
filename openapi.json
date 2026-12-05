@@ -1,0 +1,198 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flisk site API",
+    "version": "1.0.0",
+    "description": "The two published JSON endpoints on https://flisk.sh: site metadata and this OpenAPI description. Both are static files on GitHub Pages; there are no other endpoints.",
+    "contact": {
+      "name": "Flisk",
+      "url": "https://flisk.sh/contact/",
+      "email": "hello@flisk.sh"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://flisk.sh"
+    }
+  ],
+  "paths": {
+    "/api/site.json": {
+      "get": {
+        "operationId": "getSiteInfo",
+        "summary": "Site metadata",
+        "description": "Return the name, product, description, canonical URLs and MCP servers for flisk.sh as a single JSON object.",
+        "responses": {
+          "200": {
+            "description": "Site metadata for flisk.sh.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteInfo"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No API route at this path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "OpenAPI description",
+        "description": "Return this OpenAPI 3.1 document, which describes every published endpoint on flisk.sh.",
+        "responses": {
+          "200": {
+            "description": "This OpenAPI 3.1 document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "An OpenAPI 3.1 document."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No API route at this path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SiteInfo": {
+        "type": "object",
+        "description": "Metadata about the flisk.sh site and product.",
+        "required": [
+          "name",
+          "product",
+          "description",
+          "url",
+          "docs",
+          "llms",
+          "openapi",
+          "mcp"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Short site name."
+          },
+          "product": {
+            "type": "string",
+            "description": "Name of the product the site documents."
+          },
+          "description": {
+            "type": "string",
+            "description": "One-paragraph description of the product."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Canonical site URL."
+          },
+          "docs": {
+            "type": "string",
+            "format": "uri",
+            "description": "Documentation entry point."
+          },
+          "llms": {
+            "type": "string",
+            "format": "uri",
+            "description": "Plain-text index written for AI agents."
+          },
+          "openapi": {
+            "type": "string",
+            "format": "uri",
+            "description": "This OpenAPI description."
+          },
+          "mcp": {
+            "type": "object",
+            "description": "Model Context Protocol servers published for flisk.sh.",
+            "required": [
+              "servers"
+            ],
+            "properties": {
+              "catalog": {
+                "type": "string",
+                "format": "uri",
+                "description": "AI catalog that lists the published MCP server cards."
+              },
+              "servers": {
+                "type": "array",
+                "description": "Remote MCP endpoints.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "url"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Human-readable server name."
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "Streamable HTTP endpoint of the MCP server."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "hint"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "hint": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

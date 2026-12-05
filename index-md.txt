@@ -1,0 +1,46 @@
+---
+layout: null
+permalink: /index.md
+sitemap: false
+title: "Flisk CLI"
+description: "Run your whole multi-service app on your laptop with one command. An MCP server lets Claude Code, Cursor and Codex start it, read its logs and fix it. Free, MIT."
+---
+
+# Flisk CLI
+
+Run your whole app on your laptop with one command. Flisk starts every service and database of a multi-service app on your machine from a Compose file or plain commands, and an MCP server gives Claude Code, Cursor and Codex the controls to start it, read its health and logs, and fix what breaks. Free, MIT licensed, no account, and not a deploy tool.
+
+## Quickstart
+
+Install the CLI (macOS and Linux, picks the binary for your architecture):
+
+```sh
+curl -fsSL https://flisk.sh/install.sh | sh
+```
+
+Check the machine, then start the stack:
+
+```sh
+flisk doctor
+flisk up
+```
+
+`flisk doctor` checks Docker, the project configuration and the package scripts Flisk needs. `flisk up` builds and starts every service and opens the routed local URLs. The CLI is also installable with npm, pnpm or bun; see the [quickstart](https://flisk.sh/docs/quickstart/) for every option, including Windows.
+
+## What it does
+
+- Starts a multi-service app locally with one command, from a `docker-compose.yml` via `flisk import` or one `service.json` per service.
+- Rebuilds and live-updates services as you save files, on plain Docker, with Tilt watching the stack.
+- Generates Dockerfiles, Docker Compose, Vite/TypeScript config, Traefik routes, Postgres, NATS JetStream wiring, Prisma and other stack-wide artifacts from `service.json`.
+- Gives an AI coding agent a local MCP server (`flisk mcp`) with `doctor`, `up`, `down`, `status`, `logs` and `resource_list` tools, plus remote MCP servers for building an app and checking a README.
+- Runs the same stack on every developer machine; production stays on Helm. Flisk is not a deploy tool.
+- Keeps every generated file open-standard Docker, TypeScript or Starlark under the MIT license, so there is no lock-in.
+
+## Links
+
+- Documentation: https://flisk.sh/docs/
+- Agent index: https://flisk.sh/llms.txt
+- MCP servers: https://flisk.sh/mcp/
+- OpenAPI description: https://flisk.sh/openapi.json
+- Source code: https://github.com/flisk-sh/flisk-cli
+- Site metadata: https://flisk.sh/api/site.json
