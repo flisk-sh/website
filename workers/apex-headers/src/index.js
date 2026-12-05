@@ -52,7 +52,8 @@ export default {
     } else if (res.status === 404 && markdown) {
       out = replacedResponse(res, 404, markdownNotFound(pathname, host), "text/markdown; charset=utf-8", isHead);
     } else if (markdown && MARKDOWN_PAGES.has(pathname) && res.ok) {
-      const mdRes = await fetch(new URL("/index.md", request.url));
+      // ?flisk-md keeps the subrequest out of any cached 404 for the bare path; bump it if /index.md changes shape.
+      const mdRes = await fetch(new URL("/index.md?flisk-md=1", request.url));
       if (mdRes.ok) {
         out = replacedResponse(res, res.status, await mdRes.text(), "text/markdown; charset=utf-8", isHead);
       } else {

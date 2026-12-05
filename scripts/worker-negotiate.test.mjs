@@ -72,7 +72,7 @@ test("the 404 bodies explain the error and link the docs, llms.txt and sitemap",
 
 test("markdown 200 on / serves the Markdown mirror with the origin status", async () => {
   const restore = installFetch((url) => {
-    if (url.endsWith("/index.md")) {
+    if (new URL(url).pathname.endsWith("/index.md")) {
       return new Response("# Flisk CLI\n\nRun your whole app with one command.\n", {
         status: 200,
         headers: { "Content-Type": "text/markdown; charset=utf-8" },
