@@ -30,6 +30,13 @@ fi
 step "Build site"
 bundle exec jekyll build
 
+# The Worker serves this Markdown page to clients that send Accept: text/markdown. The source is
+# index-md.txt because Jekyll would kramdown-convert a source named index.md; the permalink below
+# keeps the public address at /index.md.
+step "Check the built Markdown mirror of the home page"
+test -s _site/index.md
+grep -q '^# Flisk CLI' _site/index.md
+
 step "Check canonical and Open Graph metadata for every sitemap page"
 node scripts/check-seo.mjs
 

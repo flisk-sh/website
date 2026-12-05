@@ -1,0 +1,34 @@
+{
+  "name": "Flisk",
+  "product": "Flisk CLI",
+  "description": "Flisk CLI runs your multi-service app on your laptop from a Compose file or plain commands, and gives AI coding agents an MCP server to start it, read its health and logs, and fix what breaks.",
+  "url": "https://flisk.sh",
+  "docs": "https://flisk.sh/docs/",
+  "llms": "https://flisk.sh/llms.txt",
+  "openapi": "https://flisk.sh/openapi.json",
+  "mcp": {
+    "catalog": "https://flisk.sh/.well-known/ai-catalog.json",
+    "servers": [
+      {
+        "name": "Build Me an App",
+        "url": "https://mcp.flisk.sh/mcp"
+      },
+      {
+        "name": "Citable",
+        "url": "https://citable.flisk.si/mcp"
+      },
+      {
+        "name": "Pages",
+        "url": "https://pages.flisk.si/mcp"
+      },
+      {
+        "name": "README Score",
+        "url": "https://readme.flisk.si/mcp"
+      },
+      {
+        "name": "Flisk Demo",
+        "url": "https://demo.flisk.si/mcp"
+      }
+    ]
+  }
+}
