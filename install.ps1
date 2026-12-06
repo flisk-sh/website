@@ -23,11 +23,12 @@ $installDir = if ($env:FLISK_INSTALL_DIR) {
 }
 $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ('flisk-install-' + [guid]::NewGuid().ToString('N'))
 $exeName = 'flisk-windows-amd64.exe'
+$engineArchiveName = 'flisk-cli-engine.tar.gz'
 
 try {
     New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
     $exeDownload = Join-Path $tempDir $exeName
-    $engineArchive = Join-Path $tempDir 'flisk-cli-engine.tar.gz'
+    $engineArchive = Join-Path $tempDir $engineArchiveName
     $checksumsPath = Join-Path $tempDir 'checksums.txt'
 
     try {
@@ -35,7 +36,7 @@ try {
     } catch {
         throw 'The latest Flisk release does not include flisk-windows-amd64.exe yet. Wait for a Windows-enabled release, then rerun this installer.'
     }
-    Invoke-WebRequest -UseBasicParsing "$baseUrl/flisk-cli-engine.tar.gz" -OutFile $engineArchive
+    Invoke-WebRequest -UseBasicParsing "$baseUrl/$engineArchiveName" -OutFile $engineArchive
     Invoke-WebRequest -UseBasicParsing "$baseUrl/checksums.txt" -OutFile $checksumsPath
 
     # Every download must match its checksums.txt line; a missing line is refused.
@@ -51,11 +52,12 @@ try {
         }
     }
     Assert-Checksum $exeDownload $exeName
-    Assert-Checksum $engineArchive 'flisk-cli-engine.tar.gz'
+    Assert-Checksum $engineArchive $engineArchiveName
 
     New-Item -ItemType Directory -Force -Path $installDir | Out-Null
     $engineDir = Join-Path $installDir 'flisk-cli'
-    $extractDir = Join-Path $tempDir 'engine'
+    $extractName = 'engine'
+    $extractDir = Join-Path $tempDir $extractName
     New-Item -ItemType Directory -Force -Path $extractDir | Out-Null
 
     $tar = Get-Command tar.exe -ErrorAction SilentlyContinue
@@ -63,24 +65,31 @@ try {
         throw 'tar.exe is required to unpack the Flisk engine. Install a supported Windows version with tar.exe and retry.'
     }
 
-    & $tar.Source -xzf $engineArchive -C $extractDir --strip-components=1
-    if ($LASTEXITCODE -ne 0) {
-        # Older Windows tar.exe may not support --strip-components. Extract normally,
-        # then flatten a single top-level directory if the archive has one.
-        Get-ChildItem -Force $extractDir | Remove-Item -Recurse -Force
-        & $tar.Source -xzf $engineArchive -C $extractDir
+    # GNU tar interprets the colon in a drive-qualified archive path as a remote host.
+    # Relative operands also let Git for Windows tar resolve the extraction directory.
+    Push-Location -LiteralPath $tempDir
+    try {
+        & $tar.Source -xzf $engineArchiveName -C $extractName --strip-components=1
         if ($LASTEXITCODE -ne 0) {
-            throw 'Could not extract flisk-cli-engine.tar.gz with tar.exe.'
+            # Older Windows tar.exe may not support --strip-components. Extract normally,
+            # then flatten a single top-level directory if the archive has one.
+            Get-ChildItem -Force $extractDir | Remove-Item -Recurse -Force
+            & $tar.Source -xzf $engineArchiveName -C $extractName
+            if ($LASTEXITCODE -ne 0) {
+                throw "Could not extract $engineArchiveName with $($tar.Source) (exit code $LASTEXITCODE)."
+            }
+            $children = @(Get-ChildItem -Force $extractDir)
+            if ($children.Count -eq 1 -and $children[0].PSIsContainer) {
+                $topDir = $children[0].FullName
+                $flattenDir = Join-Path $tempDir 'engine-flat'
+                New-Item -ItemType Directory -Force -Path $flattenDir | Out-Null
+                Get-ChildItem -Force $topDir | Move-Item -Destination $flattenDir
+                Remove-Item -Recurse -Force $extractDir
+                Move-Item -Path $flattenDir -Destination $extractDir
+            }
         }
-        $children = @(Get-ChildItem -Force $extractDir)
-        if ($children.Count -eq 1 -and $children[0].PSIsContainer) {
-            $topDir = $children[0].FullName
-            $flattenDir = Join-Path $tempDir 'engine-flat'
-            New-Item -ItemType Directory -Force -Path $flattenDir | Out-Null
-            Get-ChildItem -Force $topDir | Move-Item -Destination $flattenDir
-            Remove-Item -Recurse -Force $extractDir
-            Move-Item -Path $flattenDir -Destination $extractDir
-        }
+    } finally {
+        Pop-Location
     }
 
     if (Test-Path $engineDir) {
