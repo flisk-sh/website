@@ -119,6 +119,19 @@ The built output lands in `_site/`. A clean build (exit code 0, no warnings you 
 
 > **Note:** There is no `package.json` in this repository, so `npm run build` does not apply. The correct build command is `bundle exec jekyll build`.
 
+### Regenerate the Bootstrap styles and icons
+
+Run `bash scripts/purge-bootstrap.sh` after adding Bootstrap layout or component classes. When you add or remove a `bi-*` icon in a page or browser script, build the site and regenerate its local icon subset:
+
+```bash
+bundle exec jekyll build
+node scripts/bootstrap-icons.mjs --generate
+bundle exec jekyll build
+node scripts/bootstrap-icons.mjs --check
+```
+
+Regeneration uses Python with `fonttools[woff]==4.48.1` and `brotli==1.2.0`. Set `BOOTSTRAP_ICON_PYTHON` if your Python command differs from `python3`. The generator verifies the pinned Bootstrap Icons 1.11.2 inputs. Commit the updated CSS and WOFF2 together. The normal site checks read the committed assets without Python or a CDN request.
+
 ### Ruby tests
 
 The Ruby tests live in `test/`. `scripts/check.sh` runs both. `licensing_copy_test.rb` reads files from `_site/`, so run it after the Jekyll build:
