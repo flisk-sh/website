@@ -47,9 +47,6 @@ groups:
       - name: Flisk Tools
         url: https://tools.flisk.si/
         text: Run small web and GitHub tools on your own GitHub, free.
-      - name: Helpdock
-        url: https://helpdock.flisk.si
-        text: Your docs as a help center that answers with sources.
       - name: Flisk Skills
         url: https://github.com/flisk-sh/flisk-skills
         text: Agent skills that teach your agent the Flisk manifest.
