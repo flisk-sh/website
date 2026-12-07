@@ -35,4 +35,10 @@ class AnalyticsSnippetTest < Minitest::Test
     assert_equal 1, source.scan("localStorage").size
     assert_equal ["f_no"], source.scan(/\bW\.(\w+)/).flatten.uniq
   end
+
+  def test_tracker_reads_clicks_inside_shadow_dom
+    js = File.read(File.expand_path("../a.js", __dir__))
+    assert_equal 2, js.scan("composedPath()[0]").size
+    refute_includes js, "e.target &&"
+  end
 end
