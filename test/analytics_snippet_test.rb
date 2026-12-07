@@ -5,7 +5,7 @@ require "minitest/autorun"
 ROOT = File.expand_path("..", __dir__) unless defined?(ROOT)
 
 # a.js is a copy of public/a.js in flisk-sh/analytics, where its behaviour is tested. These checks keep the promises
-# the copy here makes to visitors: no cookies or storage, clicks sent only without Do Not Track or Global Privacy Control,
+# the copy here makes to visitors: no cookies, localStorage only for the opt-out a visitor chooses, clicks sent only without Do Not Track or Global Privacy Control,
 # and a form field labelled by its kind, never by what is typed in it.
 class AnalyticsSnippetTest < Minitest::Test
   def source
@@ -31,6 +31,8 @@ class AnalyticsSnippetTest < Minitest::Test
   def test_never_reads_what_is_typed_or_sets_a_cookie
     refute_match(/\.value\b/, source)
     refute_match(/document\.cookie/, source)
-    refute_match(/localStorage/, source)
+    # The one use: the flag a visitor sets with #flisk-ignore and clears with #flisk-count.
+    assert_equal 1, source.scan("localStorage").size
+    assert_equal ["f_no"], source.scan(/\bW\.(\w+)/).flatten.uniq
   end
 end
