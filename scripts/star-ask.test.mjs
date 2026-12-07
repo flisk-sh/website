@@ -54,19 +54,15 @@ test("copying selected command text shows the card, copying prose does not", () 
   assert.equal(page.card.hidden, false);
 });
 
-test("scrolling well down shows the card, a short scroll does not", () => {
+test("scrolling, even to the bottom, does not show the card", () => {
   const page = load();
-  page.window.scrollY = 900;
+  page.window.scrollY = 4200;
   page.fire("scroll");
   assert.equal(page.card.hidden, true);
-  page.window.scrollY = 2600;
-  page.fire("scroll");
-  assert.equal(page.card.hidden, false);
 });
 
 test("a visitor already asked never sees it again", () => {
   const page = load({ asked: true });
-  page.window.scrollY = 4200;
-  page.fire("scroll");
+  page.fire("click", { target: page.element(["[data-copy-text]"]) });
   assert.equal(page.card.hidden, true);
 });

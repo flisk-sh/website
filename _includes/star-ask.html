@@ -1,4 +1,4 @@
-<!-- One-time GitHub star card: shown after the visitor copies a command or scrolls well down, once per browser (localStorage). -->
+<!-- One-time GitHub star card: shown only after the visitor copies a command, once per browser (localStorage). -->
 <style>
 .star-ask{position:fixed;right:16px;bottom:16px;z-index:9000;width:min(440px,calc(100vw - 32px));background:#383838;color:#f1f1f1;border:1px solid #4d4d4d;border-radius:var(--radius);box-shadow:0 16px 40px rgba(0,0,0,.35);padding:22px 24px 24px;font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;animation:star-ask-in .35s ease-out}
 .star-ask[hidden]{display:none}
@@ -45,7 +45,7 @@
   card.addEventListener('click', function (ev) {
     if (ev.target.closest('[data-star-close]')) close();
   });
-  // Ask only after the visitor got something from the page: copied a command, or scrolled well down.
+  // Ask only after the visitor got something from the page: copied a command. Scrolling is just reading.
   var shown = false;
   function show() {
     if (shown) return;
@@ -60,9 +60,5 @@
     var node = selection && selection.anchorNode && selection.anchorNode.parentElement;
     if (node && node.closest('pre,code')) show();
   });
-  window.addEventListener('scroll', function () {
-    var range = document.documentElement.scrollHeight - window.innerHeight;
-    if (window.scrollY >= window.innerHeight && window.scrollY >= range * 0.6) show();
-  }, { passive: true });
 })();
 </script>
