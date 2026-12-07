@@ -30,6 +30,9 @@ fi
 step "Build site"
 bundle exec jekyll build
 
+step "Check the local Bootstrap Icons subset"
+node scripts/bootstrap-icons.mjs --check
+
 # The Worker serves this Markdown page to clients that send Accept: text/markdown. The source is
 # index-md.txt because Jekyll would kramdown-convert a source named index.md; the permalink below
 # keeps the public address at /index.md.
