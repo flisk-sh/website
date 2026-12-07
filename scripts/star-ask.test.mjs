@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const include = readFileSync(new URL("../_includes/star-ask.html", import.meta.url), "utf8");
-const script = include.match(/<script>([\s\S]*)<\/script>/)[1];
+const script = include.slice(include.indexOf("<script>") + "<script>".length, include.lastIndexOf("</script>"));
 
 // Runs the include's script against a 5000px page in an 800px window.
 function load({ asked = false } = {}) {
