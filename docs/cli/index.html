@@ -400,7 +400,8 @@ Outside a project folder and without `--project`, `flisk down` stops the Flisk p
 
 ### `flisk logs`
 
-A bounded snapshot of recent logs. It does not follow new output; for live logs, use the Tilt UI.
+A bounded snapshot of recent logs. Use `flisk ui` or the Tilt UI for interactive logs.
+In scripts, pass the previous JSON response's `data.nextCursor` to `--after` to read new lines.
 
 ```bash
 flisk logs
@@ -416,6 +417,7 @@ flisk logs --since 5m --json
 | `--unhealthy` | Only services that are failing or still starting |
 | `--tail <n>` | Most recent lines (default 200) |
 | `--since <duration>` | Only logs newer than this, using each event's recorded time, for example `30s`, `5m`, `1h` |
+| `--after <cursor>` | New lines after `data.nextCursor` from a previous JSON snapshot |
 | `--port <n>` | Tilt UI port (default `TILT_PORT` or 10350) |
 | `--json` | One JSON object |
 
@@ -574,7 +576,7 @@ flisk os --scan-root ~/code           # also look for Flisk projects under ~/cod
 | `--scan-root <folder>` | Also look for Flisk projects under this folder; repeat it for more |
 | `--json` | Print one JSON envelope once FliskOS is up, with its URL (which carries an access token); FliskOS keeps running |
 
-`FliskOS.app` takes none of these options: `--no-open` and `--json` fail with `FLISKOS_COMMAND_REQUIRED` before the app opens, while the other flags are named in the report as ignored. The command stays in the foreground and exits with the exit code of `fliskos`.
+`FliskOS.app` takes none of these options: passing `--no-open`, `--port`, `--project` or `--scan-root` with only the app installed fails with `FLISKOS_OPTION_UNSUPPORTED` (and `--json` alone fails with `FLISKOS_COMMAND_REQUIRED`) before the app opens, so no window is launched. The command stays in the foreground and exits with the exit code of `fliskos`.
 
 ### `flisk mcp`
 
@@ -656,29 +658,17 @@ flisk distribute status --init --dry-run
 ```text
 Dry run - would write distribution.json (nothing written):
   add app: api
-  add channel: api/claude-directory
-  add channel: api/claude-plugin
   add channel: api/toolradar
   add channel: api/product-hunt
-  add channel: api/mcp-registry
-  add channel: api/glama
-  add channel: api/smithery
-  add channel: api/mcp-so
-  add channel: api/pulsemcp
-  add channel: api/cursor-directory
-  add channel: api/skills-sh
-  add channel: api/apify
   add channel: api/docker-hub
-  add channel: api/github-actions
   add channel: api/npm
-  add channel: api/openai
   add channel: api/awesome-lists
 ```
 
 A real `flisk distribute kit api --json` from that project looks like this:
 
 ```json
-{"schemaVersion":1,"data":{"resource":"api","outDir":"distribution/api","didExist":false,"writtenFiles":["distribution/api/.claude-plugin/plugin.json","distribution/api/listing.md"],"plannedFiles":[],"warnings":["No tagline: add \"tagline\" for api in distribution.json.","No description: add \"description\" for api in distribution.json.","No owner: add \"owner\" to distribution.json for the plugin author."]},"errors":[]}
+{"schemaVersion":1,"data":{"resource":"api","outDir":"distribution/api","didExist":false,"writtenFiles":["distribution/api/listing.md"],"plannedFiles":[],"warnings":["No tagline: add \"tagline\" for api in distribution.json.","No description: add \"description\" for api in distribution.json.","Skipped .claude-plugin/plugin.json: api exposes no MCP server, skill or tool."]},"errors":[]}
 ```
 
 Exit codes: 0 when the requested read or write succeeds (including `--dry-run` and `--json`); 1 for a command failure such as no Flisk project, an unknown resource, a missing `distribution.json` or an existing kit without `--force`; 2 for invalid arguments such as `--merge` without `--init` or both `--merge` and `--reset`. With `--json`, failures print a versioned envelope with an `errors` array and keep the same exit code.
@@ -777,7 +767,7 @@ flisk version --json
 
 | Flag | Effect |
 | --- | --- |
-| `-v`, `--verbose` | Print `<version> (<build commit>)` instead of the bare version. The commit comes from the bundled build info, or from `FLISK_BUILD_COMMIT` / the CI `GITHUB_SHA`; it is `unknown` when no build info is available. |
+| `-v`, `--verbose` | Print `<version> (<build commit>)` instead of the bare version. The commit comes from the bundled build info, or from `FLISK_BUILD_COMMIT` / the CI `GITHUB_SHA`; when no build info is available (source build), it prints the bare version. |
 | `--json` | Print one versioned JSON envelope with `data.version` and `data.commit` and no human-readable prefix. When both flags are given, `--json` wins. |
 | `-h`, `--help` | Show the command help and exit. |
 
@@ -803,7 +793,7 @@ Commands with `--json`: `projects`, `resources`, `stacks`, `status`, `up`, `down
 | 1 | Blocking finding or command failure |
 | 2 | Invalid arguments or an unexpected internal error |
 
-stdout holds one JSON document; diagnostics go to stderr. See [machine-readable CLI](https://github.com/flisk-sh/flisk-cli/blob/main/docs/reference/machine-readable-cli.md).
+stdout holds one JSON document (one line per call); diagnostics go to stderr. See [machine-readable CLI](https://github.com/flisk-sh/flisk-cli/blob/main/docs/reference/machine-readable-cli.md).
 
 ## Environment variables
 

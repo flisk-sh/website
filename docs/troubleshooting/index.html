@@ -102,7 +102,7 @@ With `"minFliskVersion": "abc"` in `.flisk/project.json`:
 
 ```text
 .flisk/project.json minFliskVersion "abc" is not a version like "1.3.80"
-Set minFliskVersion to a MAJOR.MINOR.PATCH string, for example "1.3.80".
+Set minFliskVersion to MAJOR.MINOR.PATCH (for example "1.3.80"), without a prefix, prerelease, or build metadata. Remove the field if there is no minimum.
 ```
 
 - **Cause:** the repository pins a minimum CLI version and yours is older, or the pin is not `MAJOR.MINOR.PATCH`. Both stop `flisk up` with exit code 1, before Docker or Tilt are touched.
