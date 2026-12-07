@@ -19,8 +19,3 @@
   url: https://readme.flisk.si/mcp
   what: Score a README out of 100 and get a fix for each miss.
   prompts: improve_my_readme
-- id: flisk-docs
-  name: Flisk docs
-  url: https://helpdock.flisk.sh/mcp
-  what: Search the Flisk docs from your agent.
-  prompts: ""
