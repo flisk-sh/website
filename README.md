@@ -81,6 +81,8 @@ website/
 ├── docs/               # Documentation pages
 ├── features/           # Features page
 ├── compare/            # Comparison page
+├── sandbox/            # Public interactive browser Flisk CLI sandbox
+├── waiting/            # Public "Waiting for MVP?" setup-cost calculator
 ├── index.html          # Homepage
 ├── _config.yml         # Jekyll configuration
 ├── Gemfile             # Ruby dependencies
