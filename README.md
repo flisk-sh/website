@@ -43,6 +43,8 @@ scripts/check.sh
 
 This is the command CI runs: all Node tests (claims, corner radius, llms sync, docs Ask AI search), the Ruby tests, the Jekyll build and the built-page checks. Set `SKIP_SYNC_CHECK=1` when you are offline.
 
+In particular, `scripts/check-claims.mjs` verifies that rendered pages do not use phrasing forbidden by the claims registry (`flisk-sh/flisk-cli` `docs/claims.md`, e.g., `"under 5 seconds"`, `"stack in 3 seconds"`, `"weeks of integration"`, `"ERP system"`, `"weeks of salary"`), does not pair `"cold boot"` / `"from zero"` with the 14-service / 4.6s warm-start number, and keeps `@grok bubbles` instructions in `llms.txt` and `llms-full.txt` valid.
+
 No Ruby on your machine? Build or serve the site in a `ruby:3.3` container:
 
 ```bash
