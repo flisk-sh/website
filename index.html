@@ -14,7 +14,7 @@ image: /assets/images/flisk-social-card.png?v=2
   <!-- ================= SECTION INDEX (letter keys jump) ================= -->
   <nav class="aw-index" aria-label="Page sections" data-aw-index>
     <div class="aw-index-links">
-      {%- assign index_items = "A|paths|Your app,L|agent-loop|Agent loop,H|how-it-works|How it works,G|generated|Files,T|proof|Proof,R|replaces|Replaces,N|new|New,F|faq|FAQ,P|pricing|Pricing" | split: "," %}
+      {%- assign index_items = "A|paths|Your app,L|agent-loop|Agent loop,H|how-it-works|How it works,R|replaces|Replaces,F|faq|FAQ,P|pricing|Pricing" | split: "," %}
       {%- for item in index_items %}
       {%- assign part = item | split: "|" %}
       <a href="#{{ part[1] }}" data-index-key="{{ part[0] }}" aria-keyshortcuts="{{ part[0] }}"><kbd aria-hidden="true">{{ part[0] }}</kbd>{{ part[2] }}</a>
@@ -39,14 +39,14 @@ image: /assets/images/flisk-social-card.png?v=2
         </span>
         <span aria-hidden="true">→</span>
       </a>
-      <h1>Run your whole app on your laptop with <span class="aw-accent">one command</span>.</h1>
-      <p class="aw-hero-sub">Flisk starts every service and database from your Compose file. Your AI agent reads the logs and fixes what breaks.</p>
+      <h1>Your AI agent runs your app and <span class="aw-accent">sees why it broke</span>.</h1>
+      <p class="aw-hero-sub">One command starts every service and database from your Compose file. Your agent reads the logs itself, so you stop pasting stack traces.</p>
       <a class="aw-btn aw-btn-solid aw-hero-phone" href="{{ '/sandbox/' | relative_url }}" data-cta="hero_sandbox_phone">See it run, no install</a>
       <ol class="aw-loop" aria-label="How Flisk works">
         <li>You save a file</li>
-        <li>Flisk rebuilds it</li>
+        <li>Flisk updates its container</li>
         <li>You see it live on your laptop</li>
-        <li class="aw-loop-back">Your AI agent reads errors and fixes them</li>
+        <li class="aw-loop-back">Your AI agent can read errors and fix them</li>
       </ol>
       </div>
       <div class="aw-hero-side">
@@ -72,7 +72,6 @@ image: /assets/images/flisk-social-card.png?v=2
           {%- endfor %}
           <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
         </ul>
-        <p><strong class="aw-mono">{{ site.data.flisk.contributors_30d }}</strong> developers merged code into Flisk in the last 30 days. {{ site.data.flisk.contributors_total }} since the start.</p>
       </div>
       <div class="aw-trust-teams">
         <p>Teams running <span class="aw-mono">flisk up</span> on their own code <a class="aw-trust-all" href="#adopters">All adopters <span aria-hidden="true">↓</span></a></p>
@@ -347,79 +346,6 @@ flisk connect claude{% endcapture %}
     </div>
   </section>
 
-  <!-- ================= GENERATED FILES (Teaser & Anchor) ================= -->
-  <section class="aw-section aw-gen-teaser" id="generated">
-    <div class="aw-wrap">
-      <div class="aw-head aw-head-center">
-        <p class="aw-gen-kicker"># generated <span>[from service.json]</span></p>
-        <h2>Your local stack, generated from one file.</h2>
-        <p>One service.json generates Dockerfiles, Traefik routing, Vite config, and golden layers — open-standard, inspectable files in your repo with zero vendor lock-in.</p>
-        <div class="aw-teaser-action">
-          <a class="aw-btn aw-btn-ghost" href="{{ '/features/#generated' | relative_url }}">Explore the generated files explorer <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PROOF: numbers you can rerun ================= -->
-  <section class="aw-section aw-proof" id="proof">
-    <div class="aw-wrap aw-proof-split">
-      <div class="aw-proof-copy">
-        <h2>Numbers you can rerun.</h2>
-        <p class="aw-hero-proof">A plain Compose app (a Node API and Postgres) answered 49 s after <code>flisk import</code> on a clean Ubuntu CI runner, images pulled and built from scratch, install not counted. <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Claim details</a>.</p>
-        <p class="aw-hero-status">Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.</p>
-      </div>
-      <aside class="aw-bench" aria-label="Flisk benchmark results" data-bench>
-        <div class="aw-bench-tabs" role="tablist" aria-label="Benchmark">
-          {%- for b in site.data.benchmarks %}
-          <button type="button" role="tab" class="aw-bench-tab{% if forloop.first %} is-active{% endif %}" id="aw-bench-tab-{{ b.id }}" aria-controls="aw-bench-{{ b.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ b.tab }}</button>
-          {%- endfor %}
-        </div>
-        <div class="aw-bench-panels">
-        {%- for b in site.data.benchmarks %}
-        <div class="aw-bench-panel" role="tabpanel" id="aw-bench-{{ b.id }}" aria-labelledby="aw-bench-tab-{{ b.id }}"{% if b.speed %} data-speed="{{ b.speed }}"{% endif %}{% unless forloop.first %} hidden{% endunless %}>
-          <div class="aw-bench-head">
-            <div>
-              <h2>{{ b.title }}</h2>
-              <p>{{ b.subtitle }}</p>
-            </div>
-            <div class="aw-bench-actions">
-              <span class="aw-bench-clock" data-bench-clock aria-hidden="true" hidden></span>
-              <button type="button" class="aw-bench-replay" data-bench-replay>Replay{% if b.speed %} {{ b.speed }}×{% endif %}</button>
-            </div>
-          </div>
-          <ul class="aw-bench-stats">
-            {%- for st in b.stats %}
-            <li><strong>{{ st.value }}</strong><span>{{ st.label }}</span></li>
-            {%- endfor %}
-          </ul>
-          <ol class="aw-bench-rows">
-            {%- for r in b.rows %}
-            <li class="aw-bench-row{% if r.key %} is-key{% endif %}" style="--v: {{ r.value | times: 1.0 | divided_by: b.scale | round: 3 }}; --i: {{ forloop.index0 }}" data-v="{{ r.value | times: 1.0 | divided_by: b.scale | round: 3 }}" data-value="{{ r.value }}">
-              <span class="aw-bench-name">{{ r.label }}<small>{{ r.sub | default: b.row_suffix }}</small></span>
-              <span class="aw-bench-track" aria-hidden="true"><span class="aw-bench-bar"></span></span>
-              <span class="aw-bench-val">{{ r.display }}</span>
-            </li>
-            {%- endfor %}
-          </ol>
-          <div class="aw-bench-foot">
-            <p>{{ b.note }}</p>
-            <span class="aw-bench-links">
-              <a href="{{ '/docs/claims/' | relative_url }}#benchmark-panel">Claim details</a>
-              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.repro }}" target="_blank" rel="noopener">Reproduce ↗</a>
-              <a href="https://github.com/flisk-sh/flisk-cli/blob/main/{{ b.source }}" target="_blank" rel="noopener">Raw data ↗</a>
-            </span>
-          </div>
-        </div>
-        {%- endfor %}
-        </div>
-        <p class="aw-bench-share">
-          Different hardware? <a href="https://github.com/flisk-sh/flisk-cli/discussions/categories/show-and-tell" target="_blank" rel="noopener">Run it and share your numbers ↗</a>
-        </p>
-      </aside>
-    </div>
-  </section>
-
   <!-- ================= ADOPTERS (Social proof) ================= -->
   <section class="aw-section aw-adopters" id="adopters">
     <div class="aw-wrap aw-adopters-grid">
@@ -470,44 +396,6 @@ flisk connect claude{% endcapture %}
     </div>
   </section>
 
-  <!-- ================= RECENTLY SHIPPED (Teaser & Anchor) ================= -->
-  <section class="aw-section aw-new-teaser" id="new">
-    <div class="aw-wrap">
-      <div class="aw-head aw-head-center">
-        <p class="aw-new-kicker"># recently shipped</p>
-        <h2>Continuous releases on npm.</h2>
-        {%- assign wn = site.data.whats_new %}
-        <p>Recent additions and upcoming releases, all public on GitHub and npm.{% if wn.items.size > 0 %} Latest: <strong>{{ wn.items[0].title }}</strong>.{% endif %}</p>
-        <div class="aw-teaser-action">
-          <a class="aw-btn aw-btn-ghost" href="{{ '/features/#new' | relative_url }}">See all recently shipped features <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MORE FROM FLISK: the product directory ================= -->
-  <section class="aw-section aw-products" id="products">
-    <div class="aw-wrap aw-products-grid">
-      <div class="aw-head">
-        <h2>More from Flisk.</h2>
-        <p>Other products from the team behind the CLI.</p>
-      </div>
-      <div class="aw-products-groups">
-        {%- for group in site.data.products.groups %}
-        <div class="aw-products-group">
-          <h3>{{ group.name }}</h3>
-          <ul>
-            {%- for item in group.items %}
-            {%- assign external = item.url | slice: 0, 4 %}
-            <li><a href="{% if external == 'http' %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if external == 'http' %} target="_blank" rel="noopener"{% endif %} data-cta="product_{{ item.name | slugify }}">{{ item.name }}<span>{{ item.text }}</span></a></li>
-            {%- endfor %}
-          </ul>
-        </div>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
   <!-- ================= LIMITS: the bad news, stated where the decision is made. Every line points at the file that says it. ================= -->
   <section class="aw-section aw-limits" id="limits">
     <div class="aw-wrap">
@@ -523,6 +411,8 @@ flisk connect claude{% endcapture %}
         <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
         <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
       </ul>
+      <p class="aw-hero-status">Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.</p>
+      <p class="aw-bench-share">Curious how fast it is? <a href="{{ '/docs/claims/' | relative_url }}">See the measured numbers</a> or <a href="https://github.com/flisk-sh/flisk-cli/discussions/categories/show-and-tell" target="_blank" rel="noopener">share yours ↗</a></p>
     </div>
   </section>
 
@@ -537,7 +427,19 @@ flisk connect claude{% endcapture %}
       <div class="aw-faq-list">
         <details class="aw-faq-item">
           <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Why not Docker Compose Watch?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-          <div class="aw-faq-a">Docker Compose Watch handles file synchronization and container updates well: on file save, it syncs files into running containers, triggers rebuilds, or restarts containers without manual intervention (<a href="https://docs.docker.com/compose/how-tos/file-watch/" target="_blank" rel="noopener">Docker docs</a>, verified November 2026). Flisk is not a Compose replacement; it imports your existing Compose file and adds an AI agent surface. With <code>flisk connect</code> (MCP tools, skills, and <code>AGENTS.md</code>), AI coding agents such as Claude Code, Cursor, and Codex can inspect machine health, start the stack, query logs, diagnose runtime failures, and fix broken services autonomously.</div>
+          <div class="aw-faq-a">Compose Watch syncs, rebuilds or restarts on save (<a href="https://docs.docker.com/compose/how-tos/file-watch/" target="_blank" rel="noopener">Docker docs</a>, verified November 2026). If that is all you need, keep it. An agent can already run <code>docker compose</code>; <code>flisk connect</code> adds MCP tools for machine checks, status, logs and restarts. Flisk can import your Compose file.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>What does my AI agent see in the logs?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">The <code>logs</code> tool returns recent log lines to your agent on your machine, and Flisk has no telemetry. Current releases mask many env values and common key formats, but this is not a full secret scanner. What your agent sends to its model provider is up to the agent.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Can I run two projects at once?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">Usually, for container stacks with different project names: when ports are taken, Flisk moves Traefik, Postgres and the Tilt UI to free ones. Ports you set yourself, including <code>extraPorts</code>, are not moved. A service run as a local process is not moved, so <code>flisk up</code> fails if its port is busy.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>What if my Premium key expires?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a"><code>flisk up</code> still runs the free stack. Premium extras can stop working or be replaced by their free versions when Flisk next regenerates your project.</div>
         </details>
         <details class="aw-faq-item">
           <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>We need Kubernetes for production</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
@@ -549,7 +451,7 @@ flisk connect claude{% endcapture %}
         </details>
         <details class="aw-faq-item">
           <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Is {{ site.data.flisk.scale_plain }} services locally realistic?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">the fixture</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers keep rebuilds near-instant. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}, and it performs superbly; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
+          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">the fixture</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers are reused in rebuilds. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
         </details>
       </div>
     </div>
@@ -561,7 +463,7 @@ flisk connect claude{% endcapture %}
     <div class="aw-wrap">
       <div class="aw-head aw-head-center">
         <h2>Priced against what it replaces</h2>
-        <p>Core stays free, and most teams should stay on free. Premium is a separate key for the extras above; no key required to run <span class="aw-mono">flisk up</span>. <a href="{{ '/waiting/' | relative_url }}">See what waiting costs</a>.</p>
+        <p>Core stays free, and most teams should stay on free. Premium is a separate key for the paid extras; no key required to run <span class="aw-mono">flisk up</span>. <a href="{{ '/waiting/' | relative_url }}">See what waiting costs</a>.</p>
       </div>
 
       <div class="aw-pricing-grid">
@@ -581,13 +483,12 @@ flisk connect claude{% endcapture %}
         <div class="aw-price-card aw-price-featured">
           <div class="aw-price-name">Premium</div>
           <div class="aw-price-value">${{ site.data.flisk.team_price }} <small>/ dev / month</small></div>
-          <p class="aw-price-desc">Unlocks the paid extras and gives your team a human on the other end.</p>
+          <p class="aw-price-desc">Unlocks the paid extras.</p>
           <ul class="aw-price-list">
             <li>Everything in Free</li>
             <li>Verdaccio private npm registry, DDD scaffold and Sablier idle stop</li>
             <li>Ready-made Playwright, C4 and AGENTS.md implementations, downloaded with your key</li>
             <li>Up to {{ site.data.flisk.premium_project_limit }} project IDs per license key</li>
-            <li>Priority support, next business day</li>
             <li>Onboarding session for your stack</li>
           </ul>
           <p class="aw-price-footnote aw-trial-note">14 days free. No card. No automatic charge. Sign in with GitHub to get your key.</p>
@@ -622,12 +523,12 @@ flisk connect claude{% endcapture %}
         <h3>How ${{ site.data.flisk.team_price }} compares</h3>
         <div class="aw-why-grid">
           <div class="aw-why-item">
-            <strong>vs cloud dev envs</strong>
-            <p>Gitpod starts at {{ site.data.flisk.gitpod_entry }}/mo plus compute. Codespaces runs {{ site.data.flisk.codespaces_range }} per dev per month at full-time usage. Flisk Premium is ${{ site.data.flisk.team_price }} flat — compute is your machine.</p>
+            <strong>Free core vs Docker Compose</strong>
+            <p>Both cost nothing. If Compose already does what you need, keep it. Flisk's MIT core can import your Compose file and adds scaffolding, Traefik routing, Postgres, Tilt live update and golden layers.</p>
           </div>
           <div class="aw-why-item">
-            <strong>vs enterprise CDEs</strong>
-            <p>Coder and Okteto gate RBAC and SSO behind "contact sales". So does Flisk: SSO is on Enterprise, at custom pricing. Premium is the self-serve plan for the extras listed above.</p>
+            <strong>What ${{ site.data.flisk.team_price }} adds</strong>
+            <p>The extras on the Premium card, for up to {{ site.data.flisk.premium_project_limit }} project IDs per key. SSO is on Enterprise.</p>
           </div>
         </div>
       </div>
@@ -646,7 +547,7 @@ flisk connect claude{% endcapture %}
   <section class="aw-section aw-cta aw-cta-quiet" id="waitlist">
     <div class="aw-wrap">
       <h2>Get your<br />Premium license.</h2>
-      <p class="aw-cta-sub">Core stays free. Premium is a separate key for the extras above; no key required to run <span class="aw-mono">flisk up</span>. Need SSO, air-gapped, or an SLA? Pick Enterprise.</p>
+      <p class="aw-cta-sub">Core stays free. Premium is a separate key for the paid extras; no key required to run <span class="aw-mono">flisk up</span>. Need SSO, air-gapped, or an SLA? Pick Enterprise.</p>
 
       <details class="aw-license" data-license>
         <summary class="aw-btn aw-btn-ghost" data-cta="license_open">Request a license</summary>
@@ -672,7 +573,7 @@ flisk connect claude{% endcapture %}
         <button type="submit" class="aw-btn aw-btn-solid" id="waitlist-submit-btn">Request my license →</button>
         <p class="aw-form-note">Free needs no license key — install and run <span class="aw-mono">flisk up</span>. Premium/Enterprise requests are submitted directly — no mail client needed, no spam, unsubscribe anytime.</p>
         <div class="aw-form-note aw-issued-key" id="waitlist-request-received" style="display:none;">
-          Request received — we'll follow up by email if you gave us one. Thanks for your interest in Flisk!
+          Request received — we'll follow up by email. Thanks for your interest in Flisk!
         </div>
         <p class="aw-form-note aw-inline-error" id="waitlist-inline-error" style="display:none;"></p>
         <p class="aw-form-note aw-mailto-fallback" id="waitlist-mailto-fallback" style="display:none;">

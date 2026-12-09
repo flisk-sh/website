@@ -8,30 +8,30 @@ products:
     links:
       - { name: "flisk cli", desc: "start your whole app on your laptop with one command", href: /features/, icon: products/flisk-cli }
       - { name: "flisk sandbox", desc: "try flisk in your browser with nothing to install", href: /sandbox/, icon: products/flisk-sandbox }
-      - { name: "build me an app", desc: "describe an app and get its parts and commands", href: "https://build.flisk.si/", icon: products/build-me-an-app }
       - { name: "fliskos", desc: "a desktop app to watch and control your stacks", href: "https://os.flisk.si/", icon: products/fliskos }
-  - label: Agents and AI
+      - { name: "golden layers", desc: "shared base images that make rebuilds fast", href: /layers/, icon: products/golden-layers }
+  - label: Agents and updates
     links:
       - { name: "flisk for agents", desc: "let claude code or cursor start and fix your stack", href: /agents/, icon: products/flisk-agents }
       - { name: "mcp servers", desc: "free mcp servers for claude, cursor and codex", href: /mcp/, icon: products/flisk-mcp }
+      - { name: "recently shipped", desc: "the newest features and releases", href: "/features/#new", icon: kinds/doc }
+
+# Not in the header. The footer shows these as app icons.
+apps:
+  - label: Other flisk apps
+    links:
+      - { name: "build me an app", desc: "describe an app and get its parts and commands", href: "https://build.flisk.si/", icon: products/build-me-an-app }
       - { name: "run my agents", desc: "a claude code plugin that stops agents overwriting each other", href: "https://run-my-agents.flisk.si/", icon: products/run-my-agents }
       - { name: "flisk inference", desc: "a free model that reviews service.json in your pull requests", href: "https://inference.flisk.si/", icon: products/flisk-inference }
       - { name: "fleet", desc: "one api that starts agent sandboxes on any provider", href: "https://fleet.flisk.si/", icon: products/fleet }
-  - label: Publish and get found
-    links:
       - { name: "pages", desc: "publish a page your agent built as a public link", href: "https://pages.flisk.si/", icon: products/put-my-page-online }
       - { name: "citable", desc: "check whether ai answers can find and cite your site", href: "https://citable.flisk.si/", icon: products/citable }
       - { name: "readme score", desc: "score your readme and get a fix for each miss", href: "https://readme.flisk.si/", icon: products/readme-checker }
       - { name: "flisk tools", desc: "a free store of dev tools, agent skills and flisk apps", href: "https://tools.flisk.si/", icon: products/flisk-tools }
       - { name: "flisk analytics", desc: "see who visits your site, no cookies and no banner", href: "https://analytics.flisk.si/", icon: products/flisk-analytics }
-  - label: Compare and learn
-    links:
       - { name: "devex roadmap", desc: "a map of local dev tools and what each one does", href: "https://roadmap.flisk.si/", icon: products/devex-roadmap }
       - { name: "command comparer", desc: "the same task in flisk, compose and tilt", href: "https://cmd.flisk.si/", icon: products/command-comparer }
       - { name: "personal demos", desc: "a running demo stack made from your post on x", href: "https://demo.flisk.si/", icon: products/personal-demos }
-      - { name: "golden layers", desc: "shared base images that make rebuilds fast", href: /layers/, icon: products/golden-layers }
-      - { name: "recently shipped", desc: "the newest features and releases", href: "/features/#new", icon: kinds/doc }
-      - { name: "all flisk products", desc: "every flisk app on one page", href: "/#products", icon: kinds/emoji }
 
 enterprise:
   - label: Enterprise
