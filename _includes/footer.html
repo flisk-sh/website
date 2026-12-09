@@ -10,7 +10,8 @@
         <a class="sf-mail" href="mailto:hello@flisk.sh">hello@flisk.sh</a>
         <p class="sf-apps-label">the flisk apps</p>
         <div class="sf-apps">
-          {%- for g in site.data.nav.products %}{% for l in g.links %}{% if l.icon contains "products/" %}
+          {%- assign app_groups = site.data.nav.products | concat: site.data.nav.apps %}
+          {%- for g in app_groups %}{% for l in g.links %}{% if l.icon contains "products/" %}
           <a href="{% if l.href contains '://' %}{{ l.href }}{% else %}{{ l.href | relative_url }}{% endif %}" title="{{ l.name }}: {{ l.desc }}" aria-label="{{ l.name }}"><img src="{{ '/assets/img/' | append: l.icon | append: '.svg' | relative_url }}" alt="" width="28" height="28" loading="lazy"></a>
           {%- endif %}{% endfor %}{% endfor %}
         </div>
@@ -25,7 +26,6 @@
           <a href="{{ '/mcp/' | relative_url }}">mcp servers</a>
           <a href="{{ '/layers/' | relative_url }}">golden layers</a>
           <a href="{{ '/features/#new' | relative_url }}">recently shipped</a>
-          <a href="{{ '/#products' | relative_url }}">all products</a>
           <a href="{{ '/#pricing' | relative_url }}">pricing</a>
           <a href="{{ '/docs/' | relative_url }}">docs</a>
         </div>

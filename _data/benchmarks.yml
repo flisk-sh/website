@@ -123,7 +123,7 @@
     - { label: "80", value: 7.5, display: "7.5 ms" }
     - { label: "100", value: 5.6, display: "5.6 ms", key: true }
   row_suffix: services
-  note: Same run as Boot · one request routed to each service, median of the 200 responses · single run
+  note: Same run as Boot · one request routed to each service, median of the HTTP 200 responses · single run
   source: docs/benchmarks/results/container-scale-2026-09-25T22-18-28-371Z.json
   repro: scripts/benchmark/README.md
 
