@@ -1,11 +1,11 @@
 {
- "value": 590,
+ "value": 601,
  "baseline": 1935,
  "unit": "px",
- "measuredAt": "2026-12-07T17:22:14.392Z",
- "run": "https://github.com/flisk-sh/website/actions/runs/47876524997",
- "button": "",
+ "measuredAt": "2026-12-14T22:57:31.184Z",
+ "run": "https://github.com/flisk-sh/website/actions/runs/49414054172",
+ "button": "See it run, no install",
  "h1": 317,
  "scrollWidth": 375,
- "commit": "c23b17f19f34f7e9223e16d26b80f8567e0d1449"
+ "commit": "c9c58fbb1fee8b6e12850fe5e2910fe4c7f44226"
 }
