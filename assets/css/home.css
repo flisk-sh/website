@@ -24,102 +24,6 @@ body { background: #0a0a0e; overflow-x: hidden; }
 .aw-mono { font-family: 'JetBrains Mono', monospace; }
 
 /* ---------------- Hero (Cinematic Center) ---------------- */
-.aw-hero {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  align-items: flex-start;
-  padding: 4.75rem 1.5rem 2rem;
-  overflow: hidden;
-}
-
-.aw-hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(ellipse 70% 55% at 50% 30%, rgba(34, 197, 94, 0.35) 0%, transparent 65%),
-    linear-gradient(160deg, #1a1a24 0%, #0a0a0e 70%);
-  background-size: cover;
-  background-position: center;
-  filter: grayscale(0.85) contrast(1.25) brightness(0.38);
-  opacity: 0.5;
-  mix-blend-mode: luminosity;
-  transform: scale(1.05);
-}
-
-.aw-hero-wash {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 75% 60% at 50% 42%, rgba(10, 10, 14, 0.35) 0%, rgba(10, 10, 14, 0.97) 78%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(34, 197, 94, 0.2) 0%, transparent 70%);
-}
-
-.aw-hero-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-
-.aw-hero-inner {
-  position: relative;
-  width: min(80rem, 100%);
-  margin: 0 auto;
-  text-align: left;
-}
-
-.aw-hero h1 {
-  max-width: 64rem;
-  margin: 0 0 1.75rem;
-  font-size: clamp(3rem, 5.5vw, 5.75rem);
-  line-height: 1.02;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  color: #fff;
-}
-
-.aw-hero h1 .aw-accent {
-  background: linear-gradient(100deg, #6EE7A0 0%, #22C55E 60%, #4dd0ff 130%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.aw-hero-sub {
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-  line-height: 1.65;
-  color: rgba(236, 236, 241, 0.7);
-  font-weight: 300;
-  max-width: 42rem;
-  margin: 0 0 2rem;
-}
-
-.aw-hero-sub strong { color: #fff; font-weight: 600; }
-
-.aw-hero-proof {
-  margin: 0.75rem 0 0;
-  color: rgba(236, 236, 241, 0.8);
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-hero-status {
-  max-width: 48rem;
-  margin: 0 0 0.5rem;
-  color: rgba(236, 236, 241, 0.56);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.aw-hero-ctas {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.75rem;
-}
 
 .aw-install {
   width: min(46rem, 100%);
@@ -203,36 +107,6 @@ body { background: #0a0a0e; overflow-x: hidden; }
   .aw-install-foot { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
 }
 
-.aw-hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.75rem;
-  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(236, 236, 241, 0.75);
-  font: 600 0.75rem 'JetBrains Mono', monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: border-color 180ms ease, color 180ms ease;
-}
-
-.aw-hero-pill:hover { color: #fff; border-color: rgba(255, 255, 255, 0.28); }
-.aw-hero-pill:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
-
-.aw-hero h1 code {
-  padding: 0;
-  border-radius: 0;
-  background: linear-gradient(100deg, #6EE7A0 0%, #22C55E 60%, #4dd0ff 130%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-size: 0.92em;
-}
-
 .aw-bench-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
 
 .aw-bench-stats {
@@ -266,57 +140,22 @@ body { background: #0a0a0e; overflow-x: hidden; }
   line-height: 1.35;
 }
 
-.aw-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(2rem, 4vw, 4.5rem);
-  align-items: start;
-}
-
 /* Keep the whole hero (pill to proof line) inside one laptop screen, like bun.sh */
-.aw-hero-grid h1 { margin-bottom: 1.25rem; font-size: clamp(2.5rem, 3.7vw, 3.9rem); }
-.aw-hero-grid .aw-hero-pill { margin-bottom: 1.25rem; }
-.aw-hero-grid .aw-hero-sub { margin-bottom: 1.5rem; font-size: clamp(1rem, 1.15vw, 1.1rem); }
-.aw-hero-grid .aw-install { margin-bottom: 1.5rem; }
-.aw-hero-grid .aw-hero-ctas { gap: 0.75rem; margin-bottom: 1.25rem; }
-.aw-hero-grid .aw-hero-ctas .aw-btn { padding: 0.7rem 1.5rem; font-size: 0.95rem; }
-.aw-hero-grid .aw-hero-proof { font-size: 0.875rem; }
-
-@media (min-width: 1081px) and (max-height: 820px) {
-  .aw-hero { padding-top: 6rem; padding-bottom: 2.5rem; }
-  .aw-hero-grid h1 { font-size: clamp(2.3rem, 3.3vw, 3.3rem); }
-  .aw-hero-grid .aw-hero-sub { margin-bottom: 1.25rem; line-height: 1.55; }
-  .aw-hero-grid .aw-install { margin-bottom: 1.25rem; }
-}
-
-@media (min-width: 1081px) and (max-height: 720px) {
-  .aw-hero { padding-top: 6rem; padding-bottom: 1.5rem; }
-  .aw-hero-grid .aw-hero-pill { margin-bottom: 0.9rem; }
-  .aw-hero-grid h1 { margin-bottom: 0.9rem; font-size: clamp(2.1rem, 3vw, 3rem); }
-  .aw-hero-grid .aw-hero-sub { margin-bottom: 1rem; }
-  .aw-hero-grid .aw-install { margin-bottom: 1rem; }
-  .aw-hero-grid .aw-hero-ctas { margin-bottom: 0.9rem; }
-  .aw-hero-grid .aw-hero-ctas .aw-btn { padding: 0.55rem 1.25rem; }
-}
 
 @media (min-width: 1081px) and (max-height: 680px) {
-  .aw-hero-grid h1 { margin-bottom: 0.7rem; font-size: clamp(1.9rem, 2.7vw, 2.6rem); }
-  .aw-hero-grid .aw-hero-pill { margin-bottom: 0.7rem; }
-  .aw-hero-grid .aw-hero-sub { margin-bottom: 0.8rem; font-size: 0.92rem; line-height: 1.5; }
-  .aw-hero-grid .aw-install { margin-bottom: 0.8rem; }
+  
+  
+  
+  
     .aw-install-foot { margin-top: 0.6rem; }
-  .aw-hero-grid .aw-hero-ctas { margin-bottom: 0.6rem; }
-  .aw-hero-grid .aw-hero-ctas .aw-btn { padding: 0.45rem 1.1rem; font-size: 0.88rem; }
-  .aw-hero-status { font-size: 0.78rem; line-height: 1.45; }
+  
+  
+  
   .aw-bench-panel { padding: 0.9rem 1rem 0.75rem; }
   .aw-bench-head, .aw-bench-stats { margin-bottom: 0.75rem; }
   .aw-bench-rows { gap: 0.5rem; }
   .aw-bench-track { height: 1.1rem; }
   .aw-bench-foot { margin-top: 0.75rem; padding-top: 0.65rem; }
-}
-
-@media (max-width: 1080px) {
-  .aw-hero-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .aw-bench {
@@ -415,76 +254,6 @@ body { background: #0a0a0e; overflow-x: hidden; }
 
 /* ---------------- Section index: the header's second row ----------------
    Slides out from under the header once the hero is gone, so the page keeps one header. */
-.aw-index {
-  position: fixed;
-  top: calc(4rem + var(--flisk-bar, 0px));
-  left: 0;
-  right: 0;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  height: 2.5rem;
-  padding: 0 1.5rem;
-  background: #0a0a0e;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-100%);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0s linear 0.3s;
-}
-
-.aw-index.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-body.aw-index-on .aw-nav { background: #0a0a0e; border-bottom-color: rgba(255, 255, 255, 0.05); }
-
-.aw-index-links {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  height: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.aw-index-links::-webkit-scrollbar { display: none; }
-
-.aw-index-links a {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0 0.9rem;
-  color: rgba(236, 236, 241, 0.55);
-  font: 400 0.75rem 'JetBrains Mono', monospace;
-  text-decoration: none;
-  box-shadow: inset 0 -1px transparent;
-  transition: color 160ms ease, box-shadow 160ms ease;
-}
-
-.aw-index-links a:hover { color: #ececf1; }
-.aw-index-links a.is-active { color: #fff; box-shadow: inset 0 -1px #22C55E; }
-
-.aw-index-links kbd {
-  padding: 0 0.3rem;
-  border: 1px solid rgba(236, 236, 241, 0.22);
-  border-radius: 0;
-  background: none;
-  color: inherit;
-  font: 400 0.62rem/1.5 'JetBrains Mono', monospace;
-  box-shadow: none;
-}
-
-.aw-index-links a.is-active kbd { color: #22C55E; border-color: rgba(34, 197, 94, 0.6); }
-.aw-index a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: -2px; }
-
-@media (max-width: 768px) {
-  .aw-index { padding: 0 0.25rem; }
-  .aw-index-links { justify-content: flex-start; }
-  .aw-index-links kbd { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aw-index { transition: none; }
-}
 
 /* ---------------- Generated files explorer ----------------
    A light "paper" band in the manner of warp.dev's configuration section: ink on
@@ -2059,10 +1828,6 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 
 /* ================= Homepage journey: hero box, terminal, paths, proof, close ================= */
 
-.aw-hero-phone { display: none; }
-
-.aw-hero-status a { color: #6EE7A0; }
-
 .aw-install-next {
   margin: 0.75rem 0 0;
   color: #6EE7A0;
@@ -2237,8 +2002,6 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 }
 
 .aw-proof-copy h2 { margin: 0 0 1.25rem; }
-.aw-proof-copy .aw-hero-proof { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; }
-.aw-proof-copy .aw-hero-proof a { color: #6EE7A0; }
 
 .aw-cta-quiet { text-align: left; }
 .aw-cta-quiet .aw-cta-sub { margin-left: 0; text-align: left; }
@@ -2255,46 +2018,33 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 
 .aw-final .aw-install { margin-bottom: 0; }
 
-.aw-phone-bar { display: none; }
-
 @media (max-width: 1080px) {
   .aw-try { margin-top: 1rem; }
   .aw-proof-split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 
 @media (max-width: 768px) {
-  .aw-hero-phone { display: inline-flex; justify-content: center; width: 100%; margin-bottom: 1.5rem; }
+  
   .aw-try-run kbd { display: none; }
   .aw-try.is-live .aw-try-body { height: 19rem; }
   .aw-paths-grid { grid-template-columns: minmax(0, 1fr); }
   .aw-final { padding-bottom: 6rem; }
   .aw-install-copy span { display: none; }
 
-  .aw-phone-bar {
-    display: block;
-    position: fixed;
-    right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    left: 1rem;
-    z-index: 900;
-    padding: 0.9rem 1rem;
-    border-radius: var(--radius);
-    background: #22C55E;
-    color: #0a0a0e;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-  }
+  
 }
 
-/* Page frame: two rails down the sides, one rule between sections, a small cross where they meet. */
+/* One hairline between sections. The home page gets more room to breathe. */
 .aw > .aw-section {
   padding-block: clamp(3.25rem, 5vw, 4.5rem);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
+.aw-home > .aw-section { padding-block: clamp(4rem, 7vw, 6.5rem); }
+
+/* /features/ keeps its frame: two rails down the sides and a small cross where they meet a section rule. */
 @media (min-width: 1024px) {
-  .aw {
+  .aw:not(.aw-home) {
     --aw-rail-left: max(0.75rem, calc(50% - 41.25rem));
     --aw-rail-right: min(calc(100% - 0.75rem), calc(50% + 41.25rem));
     background-image:
@@ -2305,8 +2055,8 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
     background-position: var(--aw-rail-left) 0, var(--aw-rail-right) 0;
   }
 
-  .aw > .aw-section::before,
-  .aw > .aw-section::after {
+  .aw:not(.aw-home) > .aw-section::before,
+  .aw:not(.aw-home) > .aw-section::after {
     content: "";
     position: absolute;
     top: -6px;
@@ -2318,11 +2068,11 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
     pointer-events: none;
   }
 
-  .aw > .aw-section::before { left: calc(var(--aw-rail-left) - 5px); }
-  .aw > .aw-section::after { left: calc(var(--aw-rail-right) - 5px); }
+  .aw:not(.aw-home) > .aw-section::before { left: calc(var(--aw-rail-left) - 5px); }
+  .aw:not(.aw-home) > .aw-section::after { left: calc(var(--aw-rail-right) - 5px); }
 }
 
-/* Hero demo: the scenes a visitor can click */
+/* Terminal demo: the scenes a visitor can click */
 .aw-try-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -2350,16 +2100,8 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-tline[data-scene="2"] + .aw-tline[data-scene="3"] { margin-top: 0.75rem; }
 
 /* A phone cannot run the command, so the clickable demo takes its place in the hero. It stays in the closing section. */
-@media (max-width: 768px) {
-  .aw-hero-side .aw-install { display: none; }
-}
 
 /* Hero stage: the product in the first screen, in a window frame */
-.aw-hero { flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-.aw-hero-top { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: end; }
-.aw-hero-top .aw-hero-sub { margin-bottom: 0; }
-.aw-hero-side .aw-install { width: 100%; margin-bottom: 0.9rem; }
-.aw-hero-side .aw-hero-status { margin: 0; }
 
 .aw-stage {
   margin-top: clamp(1rem, 2vw, 1.5rem);
@@ -2373,21 +2115,17 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 /* On a phone the window comes right after the headline, inside the first screen. The hero's blocks become direct
    children of the hero so the browser-tour button and the command box can sit below the window. */
 @media (max-width: 768px) {
-  .aw-hero { padding-top: 4rem; }
+  
   /* The first screen says what it is and gives one button; the pill and the people wall come after. */
-  .aw-hero .aw-agents-pill { display: none; }
-  .aw-hero > .aw-trust { order: 5; }
-  .aw-hero-top,
-  .aw-hero-main { display: contents; }
-  .aw-hero h1,
-  .aw-hero-top .aw-hero-sub,
-  .aw-hero-phone,
-  .aw-hero-side { position: relative; }
-  .aw-hero h1 { order: 1; margin-bottom: 0.75rem; font-size: clamp(2.1rem, 9.5vw, 2.7rem); line-height: 1.08; }
-  .aw-hero-top .aw-hero-sub { order: 1; font-size: 1rem; line-height: 1.5; }
-  .aw-hero .aw-stage { order: 3; margin-top: 1.5rem; }
-  .aw-hero-phone { order: 2; margin: 1.25rem 0 0; }
-  .aw-hero-side { order: 4; margin-top: 1rem; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* The guide is one row that scrolls sideways, so the console itself starts higher. */
   .aw-stage .aw-stage-guide { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .aw-stage-guide::-webkit-scrollbar { display: none; }
@@ -2396,7 +2134,6 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 }
 
 /* The shared hero wrapper adds side padding on phones; the stage is a window, so it keeps none. */
-.aw-hero .aw-stage { padding: 0; }
 
 .aw-stage-bar {
   display: flex;
@@ -2473,7 +2210,6 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-stage-bar { flex-wrap: nowrap; }
 .aw-stage-more { flex: none; padding-right: 0.5rem; color: rgba(236, 236, 241, 0.7); font: 500 0.78rem 'JetBrains Mono', monospace; text-decoration: none; }
 .aw-stage-more:hover { color: #6EE7A0; }
-.aw-stage-site { background: #0a0a0e; }
 
 @media (max-width: 768px) {
   .aw-stage-chrome { grid-template-columns: auto 1fr; }
@@ -2496,8 +2232,6 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-stage-tab:hover { color: #fff; }
 .aw-stage-tab.is-active { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .aw-stage-tab:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
-
-.aw-stage-tag { padding-right: 0.5rem; color: rgba(236, 236, 241, 0.5); font: 500 0.75rem 'JetBrains Mono', monospace; }
 
 .aw-stage-guide {
   display: flex;
@@ -2530,7 +2264,7 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-stage-frame {
   display: block;
   width: 100%;
-  height: clamp(16rem, 34vh, 22rem);
+  height: clamp(24rem, 62vh, 36rem);
   border: 0;
   background: #1b1a19;
 }
@@ -2544,7 +2278,7 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-stage-terminal .aw-terminal-bar { display: none; }
 .aw-stage-terminal .aw-try-tabs { padding: 0.75rem 1rem; }
 .aw-stage-terminal .aw-try.is-live .aw-try-body {
-  height: calc(clamp(16rem, 34vh, 22rem) - 6.5rem);
+  height: calc(clamp(24rem, 62vh, 36rem) - 6.5rem);
   padding: 1.5rem 2rem;
   font-size: 0.95rem;
   line-height: 1.8;
@@ -2552,13 +2286,9 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-stage-terminal .aw-try-controls { min-height: 4.5rem; }
 .aw-stage-terminal .aw-try-note { margin: 0; padding: 0.75rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 
-@media (max-width: 1080px) {
-  .aw-hero-top { grid-template-columns: minmax(0, 1fr); }
-}
-
 @media (max-width: 768px) {
   .aw-stage { margin-inline: -0.5rem; border-radius: var(--radius); }
-  .aw-stage-tag { display: none; }
+  
   .aw-stage-frame { height: 34rem; }
   .aw-stage-terminal .aw-try.is-live .aw-try-body { height: 22rem; padding: 1rem; font-size: 0.8rem; line-height: 1.7; }
   .aw-stage-guide .aw-stage-reset { margin-left: 0; }
@@ -2690,9 +2420,8 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-head .aw-stack-note { margin-top: 0.75rem; color: rgba(236, 236, 241, 0.56); font-size: 0.9rem; }
 
 /* One heading recipe for every homepage section title. The generated-files band (.aw-gen) keeps its own mono style
-   through a more specific rule, as DESIGN.md allows, and the hero h1 is styled separately. */
+   through a more specific rule, as DESIGN.md allows, and the first screen h1 is styled separately. */
 .aw-head h2,
-.aw-adopters-intro h2,
 .aw-proof-copy h2,
 .aw-cta h2,
 .aw-final h2 {
@@ -2705,73 +2434,17 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
   margin: 0 0 0.85rem;
 }
 
-
-/* Hero pill: the agents Flisk works with */
-.aw-agents-pill { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem; padding: 0.4rem 0.9rem 0.4rem 1rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius); background: rgba(18, 18, 24, 0.8); color: #ECECF1; font-size: 0.9rem; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
-.aw-agents-pill:hover { border-color: rgba(110, 231, 160, 0.5); color: #fff; transform: translateY(-1px); }
-.aw-agents-pill-icons { display: inline-flex; gap: 0.4rem; }
-.aw-agents-pill-icons svg { width: 1.1rem; height: 1.1rem; }
-
-/* Trust band: real contributors (left) and adopter logos (right), in the first screen */
-.aw-trust { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); margin-top: clamp(1rem, 2vw, 1.5rem); margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius); background: #121218; padding: 0; }
-.aw-trust > div { padding: 0.8rem 1.2rem; }
-.aw-trust-people { display: flex; align-items: center; gap: 1.1rem; border-right: 1px solid rgba(255, 255, 255, 0.08); }
-.aw-trust-people p, .aw-trust-teams p { margin: 0; color: rgba(236, 236, 241, 0.62); font-size: 0.9rem; line-height: 1.4; }
-.aw-trust-people p { min-width: 12rem; }
-.aw-trust-people p strong { display: block; color: #fff; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-.aw-trust-faces { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
-.aw-trust-faces > li { position: relative; margin-left: -0.7rem; transition: transform 0.2s ease; }
-.aw-trust-faces > li:first-child { margin-left: 0; }
-.aw-trust-faces > li > a { display: block; width: 2.75rem; height: 2.75rem; border: 2px solid #121218; border-radius: 50%; overflow: hidden; background: #0d0d13; }
-.aw-trust-faces > li > a img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.aw-trust-faces > li:hover, .aw-trust-faces > li:focus-within { z-index: 5; transform: translateY(-4px); }
-.aw-trust-faces > li > a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
-.aw-trust-more > a { display: grid !important; place-items: center; color: #6EE7A0; text-decoration: none; border-color: rgba(255, 255, 255, 0.16) !important; }
-.aw-trust-card { position: absolute; bottom: calc(100% + 0.65rem); left: 50%; display: flex; align-items: center; gap: 0.75rem; min-width: 13rem; padding: 0.7rem 0.9rem; border-radius: var(--radius); background: #fff; color: #0a0a0e; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7); opacity: 0; pointer-events: none; transform: translate(-50%, 6px); transition: opacity 0.15s ease, transform 0.15s ease; white-space: nowrap; }
-.aw-trust-card img { width: 2.5rem; height: 2.5rem; border-radius: 50%; flex: none; }
-.aw-trust-card strong { display: block; font-size: 0.95rem; font-weight: 700; }
-.aw-trust-card small { display: block; color: rgba(10, 10, 14, 0.58); font-size: 0.8rem; }
-.aw-trust-faces > li:hover .aw-trust-card, .aw-trust-faces > li:focus-within .aw-trust-card { opacity: 1; transform: translate(-50%, 0); }
-.aw-trust-teams { display: flex; flex-direction: column; justify-content: center; gap: 0.7rem; }
-.aw-trust-teams ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.aw-trust-teams li a { display: block; width: 7rem; height: 2.75rem; overflow: hidden; border-radius: var(--radius); background: var(--logo-bg, #fff); transition: transform 0.2s ease; }
-.aw-trust-teams li a:hover { transform: translateY(-2px); }
-.aw-trust-teams li img { display: block; width: 100%; height: 100%; padding: 0.2rem 0.35rem; object-fit: var(--logo-fit, contain); object-position: var(--logo-pos, 50% 50%); }
-.aw-trust-teams li[style*="cover"] img { padding: 0; }
-.aw-trust-teams li a.aw-trust-named { display: flex; width: auto; align-items: center; gap: 0.5rem; padding: 0 0.7rem; color: #fff; font-weight: 700; text-decoration: none; }
-.aw-trust-teams li a.aw-trust-named img { width: 2rem; height: 2rem; padding: 0; }
-.aw-trust-all { margin-left: 0.5rem; color: #6EE7A0; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
-.aw-trust-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 0 clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin: 0; padding: 0.65rem 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.08); list-style: none; }
-.aw-trust-stats li { display: flex; align-items: baseline; gap: 0.55rem; }
-.aw-trust-stats strong { color: #6EE7A0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-.aw-trust-stats span { color: rgba(236, 236, 241, 0.62); font-size: 0.9rem; }
-.aw-trust-stats-note { justify-content: flex-end; }
-.aw-trust-stats-note span { font-size: 0.8rem; color: rgba(236, 236, 241, 0.45); }
-.aw-trust-stats-note a { color: rgba(236, 236, 241, 0.7); }
-@media (max-width: 1080px) {
-  .aw-trust-stats { grid-template-columns: repeat(3, auto); row-gap: 0.5rem; }
-  .aw-trust-stats-note { grid-column: 1 / -1; justify-content: flex-start; }
-}
-@media (max-width: 768px) {
-  .aw-trust-stats { grid-template-columns: 1fr; }
-}
-@media (max-width: 1080px) {
-  .aw-trust { grid-template-columns: 1fr; }
-  .aw-trust-people { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-}
-@media (max-width: 768px) {
-  .aw-agents-pill { order: 0; position: relative; align-self: flex-start; }
-  .aw-trust { order: 1; margin-top: 1.25rem; margin-bottom: 0; }
-  .aw-trust-people { flex-direction: column; align-items: flex-start; }
-  .aw-trust-faces > li:nth-child(n+8):not(.aw-trust-more) { display: none; }
-  .aw-trust-card { display: none; }
-  .aw-trust-teams li a { width: 7.25rem; height: 2.6rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .aw-trust-faces > li, .aw-trust-card, .aw-trust-teams li a, .aw-agents-pill { transition: none; }
+.aw-home .aw-head h2,
+.aw-home .aw-proof-copy h2,
+.aw-home .aw-cta h2,
+.aw-home .aw-final h2 {
+  font-size: clamp(1.875rem, 3vw, 2.625rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
 }
 
-/* proof line under the install command, and the limits section */
+/* proof line under the closing install command, and the limits section */
 .aw-install-proof { margin: 0.6rem 0 0; font-size: 0.78rem; color: rgba(255, 255, 255, 0.62); }
 .aw-install-proof a { color: #4dd0ff; font-weight: 500; text-decoration: none; }
 .aw-install-proof a:hover { text-decoration: underline; }
@@ -2782,19 +2455,13 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-limits-list a:hover { text-decoration: underline; }
 @media (max-width: 720px) { .aw-limits-list { grid-template-columns: 1fr; } }
 
+/* The one status line under the limits. */
+.aw-limits-status { max-width: 48rem; margin: 1.5rem 0 0.5rem; color: rgba(236, 236, 241, 0.6); font-size: 0.875rem; line-height: 1.6; }
+
 /* Sponsor strip: one sentence and one button, above the license form. */
 .aw-sponsor .aw-wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .aw-sponsor-text { margin: 0; max-width: 760px; }
 
-/* The whole product as one loop, in plain words: no infrastructure terms. */
-.aw-loop { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.4rem; margin: 1.1rem 0 0; padding: 0; font-size: 0.88rem; color: rgba(236, 236, 241, 0.85); }
-.aw-loop li { padding: 0.4rem 0.7rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius); background: rgba(18, 18, 24, 0.8); }
-.aw-loop li + li::before { content: "\2192"; margin-right: 0.55rem; margin-left: -0.2rem; color: #6EE7A0; }
-.aw-loop li + li { position: relative; }
-.aw-loop .aw-loop-back { border-color: rgba(110, 231, 160, 0.45); }
-.aw-loop .aw-loop-back::after { content: " \21BA"; color: #6EE7A0; }
-@media (max-width: 768px) { .aw-loop { order: 2; } .aw-hero-phone { order: 2; } }
-@media (min-width: 769px) { .aw-loop { margin-bottom: 1.25rem; } }
 
 /* Teasers for moved sections: generated files and recently shipped */
 .aw-anchor-target {
@@ -2822,146 +2489,104 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-teaser-action .aw-btn {
   border-radius: var(--radius);
 }
-.aw-adopter-row {
-  padding: clamp(0.75rem, 1.2vw, 1rem) 0.5rem;
+
+/* ================= Home: first screen ================= */
+.aw-lead {
+  position: relative;
+  padding: 7rem 1.5rem clamp(3rem, 6vw, 5rem);
+  /* one soft light, behind the picture */
+  background:
+    radial-gradient(ellipse 46% 60% at 74% 58%, rgba(34, 197, 94, 0.26) 0%, rgba(34, 197, 94, 0.07) 52%, transparent 74%),
+    radial-gradient(ellipse 30% 36% at 92% 22%, rgba(77, 208, 255, 0.08) 0%, transparent 70%);
 }
 
-.aw > .aw-section.aw-gen-teaser,
-.aw > .aw-section.aw-new-teaser {
-  padding-block: clamp(1rem, 2vw, 1.5rem);
-}
-.aw-gen-teaser .aw-head h2,
-.aw-new-teaser .aw-head h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-  margin-bottom: 0.5rem;
-}
-.aw > .aw-section.aw-products,
-.aw > .aw-section.aw-limits {
-  padding-block: clamp(1.25rem, 2vw, 1.75rem);
-}
-.aw > .aw-section.aw-adopters {
-  padding-block: clamp(1.25rem, 2vw, 1.75rem);
-}
-.aw > .aw-section.aw-faq {
-  padding-block: clamp(1.25rem, 2vw, 1.75rem);
-}
-.aw > .aw-section.aw-paths {
-  padding-block: clamp(1.5rem, 2.5vw, 2rem);
-}
-.aw > .aw-section.aw-proof {
-  padding-block: clamp(1.5rem, 2.5vw, 2rem);
-}
-.aw > .aw-section.aw-loop {
-  padding-block: clamp(1.5rem, 2.5vw, 2rem);
-}
-.aw > .aw-section#pricing {
-  padding-block: clamp(1.5rem, 2.5vw, 2rem);
-}
-.aw > .aw-section.aw-cta,
-.aw > .aw-section.aw-final {
-  padding-block: clamp(1.25rem, 2vw, 1.75rem);
-}
-.aw > .aw-section.aw-sponsor {
-  padding-block: clamp(1rem, 1.5vw, 1.35rem);
-}
-.aw-products-groups {
-  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
-}
-.aw-products-group a {
-  padding: 0.25rem 0;
-}
-.aw-products-group a span {
-  font-size: 0.82rem;
-  line-height: 1.35;
-}
-.aw-limits-list li {
-  padding: 0.55rem 0.75rem;
-  font-size: 0.82rem;
-  line-height: 1.4;
+.aw-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  width: min(80rem, 100%);
+  margin: 0 auto;
 }
 
-@media (min-width: 900px) {
-  .aw-limits-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem 1.25rem;
-  }
-  .aw-adopters-grid {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
-  .aw-adopter-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.5rem;
-  }
+/* !important beats the site-wide mono h1 rule in style.css: the home headline is set in the display face. */
+.aw-lead h1 {
+  margin: 0 0 1.5rem;
+  color: #fff;
+  font-family: 'Satoshi', system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(2.5rem, 4.3vw, 3.875rem) !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
-@media (min-width: 1024px) {
-  .aw-loop-wrap {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    align-items: stretch;
-  }
-  .aw-loop-wrap .aw-loop-row {
-    display: flex;
-    flex-direction: column;
-    border-top: 0;
-    gap: 0.75rem;
-    background: #121218;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius);
-    padding: 1.15rem;
-  }
-  .aw-loop-wrap .aw-loop-row.is-flipped .aw-loop-copy {
-    order: 0;
-  }
-  .aw-loop-wrap .aw-loop-copy h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.35rem;
-  }
-  .aw-loop-wrap .aw-loop-proof {
-    font-size: 0.8rem;
-    margin-bottom: 0.65rem;
-    min-height: 3.25rem;
-    line-height: 1.4;
-  }
-  .aw-loop-wrap .aw-loop-tabs {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-bottom: 0.5rem;
-  }
-  .aw-loop-wrap .aw-loop-tab {
-    padding: 0.25rem 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius);
-    font-size: 0.75rem;
-    line-height: 1.2;
-  }
-  .aw-loop-wrap .aw-loop-tab.is-active {
-    background: rgba(34, 197, 94, 0.15);
-    border-color: rgba(34, 197, 94, 0.5);
-    color: #fff;
-  }
-  .aw-loop-wrap .aw-loop-panels {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .aw-loop-wrap .aw-loop-panel {
-    flex: 1;
-    background: #0d0d13;
-    padding: 0.75rem;
-    min-height: 11.5rem;
-  }
-  .aw-loop-wrap .aw-loop-panel > p {
-    font-size: 0.8rem;
-    margin-bottom: 0.45rem;
-    line-height: 1.35;
-  }
-  .aw-loop-wrap .aw-loop-panel pre {
-    padding: 0.5rem 0.65rem;
-    font-size: 0.74rem;
-    line-height: 1.45;
-  }
+.aw-lead-sub {
+  max-width: 30rem;
+  margin: 0 0 2.25rem;
+  color: rgba(236, 236, 241, 0.72);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.aw-install-compact { width: min(28rem, 100%); margin: 0; }
+.aw-install-compact .aw-install-bar code { font-size: 0.95rem; }
+.aw-install-alt { margin: 1rem 0 0; font-size: 0.95rem; }
+.aw-install-alt span { margin-right: 0.5rem; color: rgba(236, 236, 241, 0.56); }
+.aw-install-alt a { color: rgba(236, 236, 241, 0.7); text-decoration: none; white-space: nowrap; }
+.aw-install-alt a:hover { color: #fff; }
+.aw-install-alt a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
+
+/* Copy is the page's one filled button for the one action. */
+.aw-install .aw-install-copy { border-color: #fff; background: #fff; color: #0a0a0e; }
+.aw-install .aw-install-copy:hover { border-color: #d9d9e0; background: #d9d9e0; }
+
+.aw-lead-shot { min-width: 0; margin: 0; }
+.aw-lead-shot > a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  background: #2a2a2c;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+}
+.aw-lead-shot > a:hover { border-color: rgba(255, 255, 255, 0.28); }
+.aw-lead-shot > a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
+.aw-lead-shot img { display: block; width: 100%; height: auto; }
+.aw-lead-shot figcaption { margin-top: 0.85rem; color: rgba(236, 236, 241, 0.6); font-size: 0.875rem; line-height: 1.5; }
+.aw-lead-shot figcaption a { color: rgba(236, 236, 241, 0.85); }
+
+/* Small print under the prices: 4.5 to 1 contrast. */
+.aw-home .aw-price-footnote { color: rgba(236, 236, 241, 0.56); }
+
+/* ================= Home: proof, one quiet block ================= */
+.aw-proof { padding: 1.5rem 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.07); scroll-margin-top: 7rem; }
+.aw-proof-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2.5rem; padding: 0.85rem 0; }
+.aw-proof-label { flex: 0 0 17rem; margin: 0; color: rgba(236, 236, 241, 0.6); font-size: 0.875rem; line-height: 1.5; }
+.aw-proof-label a { color: rgba(236, 236, 241, 0.85); white-space: nowrap; }
+.aw-proof ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2.75rem; margin: 0; padding: 0; list-style: none; }
+.aw-proof-names a { color: rgba(236, 236, 241, 0.82); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.aw-proof-names a:hover { color: #fff; }
+.aw-proof a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
+.aw-proof-brands img { display: block; width: auto; height: 1.1rem; filter: brightness(0) invert(1); opacity: 0.55; }
+
+/* ================= Home: no file-name labels above cards ================= */
+.aw-home .aw-price-card::before,
+.aw-home .aw-why::before,
+.aw-home .aw-form::before { content: none; }
+
+@media (max-width: 1023px) {
+  .aw-lead { padding-top: 6rem; background: radial-gradient(ellipse 90% 40% at 50% 68%, rgba(34, 197, 94, 0.14) 0%, transparent 72%); }
+  .aw-lead-grid { grid-template-columns: minmax(0, 1fr); }
+  .aw-lead-shot { width: min(42rem, 100%); }
+}
+
+@media (max-width: 700px) {
+  .aw-lead { padding: 5.25rem 1.25rem 3rem; }
+  .aw-lead h1 { margin-bottom: 1rem; font-size: clamp(2.1rem, 10vw, 2.75rem) !important; }
+  .aw-lead-sub { margin-bottom: 1.5rem; font-size: 1.0625rem; }
+  .aw-proof { padding-inline: 1.25rem; }
+  .aw-proof-label { flex-basis: 100%; }
+  .aw-proof ul { gap: 0.6rem 1.5rem; }
 }

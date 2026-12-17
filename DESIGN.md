@@ -67,12 +67,14 @@ near-black calm, one green signal light, monospace evidence everywhere.
   placeholder at readable contrast. No floating labels.
 - **Carousel:** Arrow buttons (square 4px, hairline) plus dot indicators. Never
   numeric "1 / 5" pagination.
-- **Nav:** Floating glass bar with 4px corners, fixed, blur 20px, collapses to burger.
+- **Nav:** the second row, under the shared Flisk bar, so it stays quiet:
+  Satoshi, sentence case, muted, no version or live counts, a border only once
+  the page is scrolled. Collapses to a burger.
 
 ## 5. Layout Principles
 
-- Grid-first, max-width 80rem centered. Sections breathe:
-  `clamp(8rem, 12vw, 12rem)` vertical padding on home, slightly tighter inside.
+- Grid-first, max-width 80rem centered. Sections breathe (see the homepage
+  frame below).
 - Heroes are asymmetric or left-aligned. No centered hero walls of text.
 - Sticky storytelling: pinned titles with scrolling evidence columns.
 - Strict single-column collapse below 768px. No horizontal scroll, ever
@@ -83,12 +85,16 @@ near-black calm, one green signal light, monospace evidence everywhere.
   off-white with a dot grid, 1px ink hairlines, sharp corners, mono only,
   near-monochrome code, and a single deep-green accent (#15803D) carrying
   white text. Keep it to that one section; do not add other light bands.
-- Homepage frame: two hairline rails down the page sides from 1024px up, one
-  hairline rule between sections, a small cross where they meet. Sections use
-  `clamp(6rem, 8vw, 8rem)` padding above and below the rule.
-- Homepage hero window: a window frame with lights, an address line and product tabs. Each tab is a real
-  Flisk product the visitor can use in place: FliskOS on sample data, the terminal replay, and live Flisk
-  sites listed in `_data/stage.yml`. A soft green glow under this one window is allowed.
+- Homepage frame: one hairline rule between sections with
+  `clamp(4rem, 7vw, 6.5rem)` padding above and below it. `/features/` keeps two
+  side rails from 1024px up, with a small cross where they meet the rules.
+- Homepage first screen: one headline, one sentence, the one command to copy
+  and one real screenshot of Flisk at work (`assets/img/home/`). No chips,
+  counters, faces or logos here. The headline is Satoshi, not the site-wide
+  mono h1. A soft green light behind the picture is allowed.
+- Homepage try-it window (`#play`): a window frame with lights, an address line
+  and two tabs: FliskOS on sample data and the terminal replay. A soft green
+  glow under this window is allowed.
 - One corner-radius doctrine: sharp. Every card, panel, code window,
   button, input, chip, menu and nav bar uses `--radius` (4px, defined once
   in `assets/css/style.css`). No pills, no 12-24px rounding, no second

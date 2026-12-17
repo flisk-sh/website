@@ -23,7 +23,7 @@ layout: default
 
         <h2 id="homepage-terminal">Homepage terminal</h2>
 
-        <p>The terminal in the homepage hero replays real output from Flisk CLI {{ site.data.flisk.terminal_capture_version }}, shortened and replayed faster than it ran. One run of each scene on an Apple Silicon Mac on 2026-11-09, on a working Docker setup and not a clean machine.</p>
+        <p>The terminal on the homepage, under "Follow the bug yourself", replays real output from Flisk CLI {{ site.data.flisk.terminal_capture_version }}, shortened and replayed faster than it ran. One run of each scene on an Apple Silicon Mac on 2026-11-09, on a working Docker setup and not a clean machine.</p>
 
         <p>Demo scene: the local-process demo (<code>flisk demo --no-docker</code>) reported both services ready in 0.8 s, with the package already downloaded. Its site is on port 3001 because 3000 was taken; the screenshot is the page it opened. This demo starts plain <code>node</code> processes and does not reload on save.</p>
 
@@ -37,11 +37,13 @@ layout: default
 
         <h2 id="console">Homepage console</h2>
 
-        <p>The console in the homepage hero is the FliskOS interface itself, copied unchanged from <a href="https://github.com/flisk-sh/fliskos">flisk-sh/fliskos</a> (version 0.2.0). On the homepage it reads sample data in place of a local server, so nothing starts on your machine and nothing leaves your browser. Creating projects, running tools and starting agent threads are switched off there.</p>
+        <p>The console on the homepage, under "Follow the bug yourself", is the FliskOS interface itself, copied unchanged from <a href="https://github.com/flisk-sh/fliskos">flisk-sh/fliskos</a> (version 0.2.0). On the homepage it reads sample data in place of a local server, so nothing starts on your machine and nothing leaves your browser. Creating projects, running tools and starting agent threads are switched off there.</p>
 
         <p>The sample data was captured on 2026-11-09 from FliskOS and Flisk CLI {{ site.data.flisk.terminal_capture_version }} running two small projects as plain local processes: the two-service demo app, and a two-service app with <code>DATABASE_URL</code> left unset. The doctor results, the log line and the agent thread are real output. We edited four things: folder paths and the user name are replaced, both projects are shown as running with separate platform ports, the agent thread is shortened to the steps about this project, and Start, Stop, Restart and "Apply the fix" switch between the captured states instead of running anything.</p>
 
         <p>The agent thread is one read-only Claude Code run started from FliskOS, asked why the api service was not healthy. It found the cause and proposed a fix. The fix the homepage applies is the one-line change we made by hand.</p>
+
+        <p>The picture at the top of the homepage is a screenshot of that agent thread, taken in the console on the same sample data and scrolled to the answer. Its words are not edited.</p>
 
         <h2 id="fix-a-bug">Fix a bug scene</h2>
 

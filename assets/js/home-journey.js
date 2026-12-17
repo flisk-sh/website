@@ -1,4 +1,4 @@
-/* Homepage journey: the press-Enter terminal, the "your own app" path tabs, the collapsed license form, the phone button. */
+/* Homepage journey: the press-Enter terminal, the "your own app" path tabs, the collapsed license form. */
 (function () {
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -182,7 +182,7 @@
     const guide = document.querySelector('[data-stage-guide]');
     if (!frame || !guide) return;
 
-    /* The window's address line follows the open tab, and a live site loads the first time its tab opens. */
+    /* The window's address line follows the open tab. */
     const stage = document.querySelector('[data-stage]');
     const host = stage.querySelector('[data-stage-host]');
     const open = stage.querySelector('[data-stage-open]');
@@ -190,8 +190,6 @@
       const show = () => {
         host.textContent = tab.dataset.stageHostName;
         open.href = tab.dataset.stageUrl;
-        const site = document.getElementById(tab.getAttribute('aria-controls')).querySelector('iframe[data-src]');
-        if (site && !site.src) site.src = site.dataset.src;
       };
       tab.addEventListener('click', show);
       tab.addEventListener('focus', () => { if (tab.getAttribute('aria-selected') === 'true') show(); });
@@ -221,27 +219,8 @@
     });
   }
 
-  /* Phones cannot run a CLI, so they keep a browser button in reach between the hero and the closing section. */
-  function initPhoneBar() {
-    const bar = document.querySelector('[data-phone-bar]');
-    const hero = document.getElementById('top');
-    const close = document.getElementById('try');
-    if (!bar || !hero || !close || !('IntersectionObserver' in window)) return;
-    const visible = new Set();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      });
-      bar.hidden = visible.size > 0;
-    });
-    observer.observe(hero);
-    observer.observe(close);
-  }
-
   initTerminal();
   document.querySelectorAll('[data-paths], [data-tabs]').forEach(initTabs);
   initStage();
   initLicense();
-  initPhoneBar();
 })();
