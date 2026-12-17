@@ -49,11 +49,24 @@ test("the scripts no longer drive the parts that were cut", () => {
   assert.ok(journey.includes("[data-paths], [data-tabs]"), "tabs still start from home-journey.js");
 });
 
+// Text a visitor reads: the markup before the page's own scripts, without comment lines and hidden form values.
+// The form script and a Ruby test read those values, so they keep their dashes.
+function visibleLines(html) {
+  const start = html.indexOf('<div class="aw aw-home">');
+  const end = html.indexOf("<script", start);
+  return html
+    .slice(start, end === -1 ? html.length : end)
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("<!--"))
+    .map((line) => {
+      const parts = line.split('value="');
+      return parts[0] + parts.slice(1).map((part) => part.slice(part.indexOf('"') + 1)).join("");
+    });
+}
+
 test("visible home page text has no long dashes", () => {
-  const text = home
-    .slice(home.indexOf('<div class="aw aw-home">'))
-    .replace(/<script[\s\S]*?<\/script>/g, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/value="[^"]*"/g, "");
-  assert.ok(!/[—–]/.test(text), "no em or en dash in visible text");
+  const lines = visibleLines(home);
+  assert.ok(lines.length > 100, "the home markup was found");
+  const bad = lines.filter((line) => line.includes("\u2014") || line.includes("\u2013"));
+  assert.deepEqual(bad, [], "no em or en dash in visible text");
 });
