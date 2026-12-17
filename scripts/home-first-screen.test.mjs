@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+// The home page's first screen is one headline, one sentence, one command and one real picture.
+// These tests read the source files, so they run without a Jekyll build.
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (file) => readFileSync(join(root, file), "utf8");
+const home = read("index.html");
+const lead = home.slice(home.indexOf('<section class="aw-lead"'), home.indexOf("</section>", home.indexOf('<section class="aw-lead"')));
+
+test("the first screen holds one headline, one sentence, the command and one picture", () => {
+  assert.equal((home.match(/<h1[\s>]/g) || []).length, 1, "the home page has exactly one h1");
+  assert.equal((lead.match(/<h1[\s>]/g) || []).length, 1, "and it sits in the first screen");
+  assert.equal((lead.match(/<p class="aw-lead-sub">/g) || []).length, 1);
+  assert.match(lead, /include demo-box\.html source="hero" compact=true/);
+  assert.equal((lead.match(/<img\s/g) || []).length, 1);
+  for (const gone of ["aw-agents-pill", "aw-trust", "aw-hero-proof", "data-count", "marquee"]) {
+    assert.ok(!lead.includes(gone), `${gone} is not in the first screen`);
+  }
+});
+
+test("the picture is a real file with its size set, so the page does not jump", () => {
+  const img = lead.match(/<img\s[^>]*>/)[0];
+  assert.match(img, /width="\d+" height="\d+"/);
+  assert.match(img, /alt="[^"]{20,}"/);
+  const files = [...lead.matchAll(/'(\/assets\/img\/home\/[^']+)'/g)].map((m) => m[1]);
+  assert.ok(files.length >= 2);
+  for (const file of new Set(files)) assert.ok(existsSync(join(root, file)), `${file} exists`);
+});
+
+test("sections keep their anchors and come in the agreed order", () => {
+  const order = ["top", "adopters", "agent-loop", "play", "paths", "limits", "faq", "pricing", "sponsor", "waitlist", "try"];
+  const at = order.map((id) => home.indexOf(`id="${id}"`));
+  at.forEach((position, i) => assert.ok(position > -1, `#${order[i]} exists`));
+  assert.deepEqual([...at].sort((a, b) => a - b), at, "sections are in order");
+  for (const id of ["demo", "how-it-works", "replaces"]) assert.ok(home.includes(`id="${id}"`), `#${id} still exists`);
+});
+
+test("the scripts no longer drive the parts that were cut", () => {
+  const main = read("assets/js/main.js");
+  const journey = read("assets/js/home-journey.js");
+  assert.ok(!main.includes("initSectionIndex"), "the section index bar is gone from main.js");
+  assert.ok(!journey.includes("initPhoneBar"), "the phone sticky button is gone from home-journey.js");
+  assert.ok(!home.includes("aw-index"), "and so is its markup");
+  assert.ok(!home.includes("gsap"), "the home page loads no animation library");
+  assert.ok(journey.includes("[data-paths], [data-tabs]"), "tabs still start from home-journey.js");
+});
+
+test("visible home page text has no long dashes", () => {
+  const text = home
+    .slice(home.indexOf('<div class="aw aw-home">'))
+    .replace(/<script[\s\S]*?<\/script>/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/value="[^"]*"/g, "");
+  assert.ok(!/[—–]/.test(text), "no em or en dash in visible text");
+});
