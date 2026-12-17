@@ -88,10 +88,14 @@ near-black calm, one green signal light, monospace evidence everywhere.
 - Homepage frame: one hairline rule between sections with
   `clamp(4rem, 7vw, 6.5rem)` padding above and below it. `/features/` keeps two
   side rails from 1024px up, with a small cross where they meet the rules.
-- Homepage first screen: one headline, one sentence, the one command to copy
-  and one real screenshot of Flisk at work (`assets/img/home/`). No chips,
-  counters, faces or logos here. The headline is Satoshi, not the site-wide
-  mono h1. A soft green light behind the picture is allowed.
+- Homepage first screen: the headline (two lines), one sentence and the one
+  command to copy on the left, then one real screenshot of FliskOS at full
+  width, cut by the fold (`assets/img/home/`). No chips, counters, faces or
+  logos here. The headline is Satoshi, not the site-wide mono h1. One band of
+  fluted green light rises behind the window, drawn in CSS: the same idea as
+  the picture on control.flisk.si.
+- Homepage type: one display face (Satoshi) for every heading. Emphasis inside
+  a heading is white next to muted grey, not a second colour.
 - Homepage try-it window (`#play`): a window frame with lights, an address line
   and two tabs: FliskOS on sample data and the terminal replay. A soft green
   glow under this window is allowed.

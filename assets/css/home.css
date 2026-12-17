@@ -2339,81 +2339,85 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
   .aw-products-groups { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Start, check, fix */
+/* Start, check, fix: three jobs, each a short claim on the left and its commands in one tabbed box on the right. */
 .aw-loop-row {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  gap: clamp(1.5rem, 4vw, 4rem);
   align-items: start;
-  padding-block: clamp(1.25rem, 2vw, 1.75rem);
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .aw-loop-row:last-child { padding-bottom: 0; }
 
-.aw-loop-row.is-flipped { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.aw-loop-row.is-flipped .aw-loop-copy { order: 2; }
-
 .aw-loop-copy h3 {
-  margin: 0 0 1rem;
-  color: #fff;
+  margin: 0 0 0.85rem;
+  color: rgba(236, 236, 241, 0.56);
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-.aw-loop-copy h3 .aw-accent { color: #6EE7A0; }
+.aw-loop-copy h3 .aw-accent { color: #fff; }
 
-.aw-loop-proof { margin: 0 0 1.75rem; color: rgba(236, 236, 241, 0.65); line-height: 1.6; }
+.aw-loop-proof { max-width: 30rem; margin: 0; color: rgba(236, 236, 241, 0.65); line-height: 1.6; }
 .aw-loop-proof a { color: #6EE7A0; white-space: nowrap; }
 .aw-loop-proof code { padding: 0; background: none; color: #ececf1; font-size: 0.92em; }
 
-.aw-loop-tabs { display: flex; flex-direction: column; }
-
-.aw-loop-tab {
-  padding: 0.7rem 0 0.7rem 1rem;
-  border: 0;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  background: none;
-  color: rgba(236, 236, 241, 0.6);
-  font: 500 1rem 'Satoshi', sans-serif;
-  text-align: left;
-  cursor: pointer;
-  transition: color 180ms ease, border-color 180ms ease;
-}
-
-.aw-loop-tab:hover { color: #fff; }
-.aw-loop-tab.is-active { border-left-color: #22C55E; color: #fff; }
-.aw-loop-tab:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
-
-.aw-loop-panel {
-  min-height: 0;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+.aw-loop-box {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius);
   background: #121218;
 }
 
+.aw-loop-tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  scrollbar-width: none;
+}
+
+.aw-loop-tabs::-webkit-scrollbar { display: none; }
+
+.aw-loop-tab {
+  flex: none;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  box-shadow: inset 0 -1px transparent;
+  background: none;
+  color: rgba(236, 236, 241, 0.6);
+  font: 500 0.9375rem 'Satoshi', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease, box-shadow 180ms ease;
+}
+
+.aw-loop-tab:hover { color: #fff; }
+.aw-loop-tab.is-active { box-shadow: inset 0 -1px #22C55E; color: #fff; }
+.aw-loop-tab:focus-visible { outline: 2px solid #4dd0ff; outline-offset: -2px; }
+
+.aw-loop-panel { min-height: 11.5rem; padding: 1.25rem 1.5rem 1.5rem; }
 .aw-loop-panel > p { margin: 0 0 1rem; color: rgba(236, 236, 241, 0.8); font-size: 1rem; line-height: 1.5; }
-.aw-loop-panel:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
+.aw-loop-panel:focus-visible { outline: 2px solid #4dd0ff; outline-offset: -2px; }
 
 .aw-loop-panel pre {
   margin: 0;
   padding: 0.9rem 1.1rem;
   overflow-x: auto;
   border-radius: var(--radius);
-  background: #0d0d13;
+  background: #0a0a0e;
   color: #ececf1;
   font-size: 0.84rem;
   line-height: 1.55;
 }
 
 @media (max-width: 768px) {
-  .aw-loop-row,
-  .aw-loop-row.is-flipped { grid-template-columns: minmax(0, 1fr); }
-  .aw-loop-row.is-flipped .aw-loop-copy { order: 0; }
+  .aw-loop-row { grid-template-columns: minmax(0, 1fr); }
   .aw-loop-panel { min-height: 0; }
 }
 
@@ -2490,43 +2494,39 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
   border-radius: var(--radius);
 }
 
+/* ================= Home: one display face ================= */
+.aw-home { --font-display: 'Satoshi', system-ui, sans-serif; }
+
 /* ================= Home: first screen ================= */
 .aw-lead {
   position: relative;
-  padding: 7rem 1.5rem clamp(3rem, 6vw, 5rem);
-  /* one soft light, behind the picture */
-  background:
-    radial-gradient(ellipse 46% 60% at 74% 58%, rgba(34, 197, 94, 0.26) 0%, rgba(34, 197, 94, 0.07) 52%, transparent 74%),
-    radial-gradient(ellipse 30% 36% at 92% 22%, rgba(77, 208, 255, 0.08) 0%, transparent 70%);
+  isolation: isolate;
+  overflow: hidden;
+  padding: 8rem 1.5rem clamp(3rem, 5vw, 4.5rem);
 }
 
-.aw-lead-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 4.5vw, 4.5rem);
-  width: min(80rem, 100%);
-  margin: 0 auto;
-}
+.aw-lead-copy,
+.aw-lead-shot { width: min(80rem, 100%); margin-inline: auto; }
 
 /* !important beats the site-wide mono h1 rule in style.css: the home headline is set in the display face. */
 .aw-lead h1 {
+  max-width: 15em;
   margin: 0 0 1.5rem;
   color: #fff;
   font-family: 'Satoshi', system-ui, sans-serif !important;
   font-weight: 700 !important;
-  font-size: clamp(2.5rem, 4.3vw, 3.875rem) !important;
-  letter-spacing: -0.035em !important;
-  line-height: 1.04;
+  font-size: clamp(2.5rem, 4.7vw, 4.25rem) !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
 .aw-lead-sub {
-  max-width: 30rem;
+  max-width: 34rem;
   margin: 0 0 2.25rem;
   color: rgba(236, 236, 241, 0.72);
-  font-size: 1.1875rem;
-  line-height: 1.6;
+  font-size: 1.25rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -2542,19 +2542,42 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-install .aw-install-copy { border-color: #fff; background: #fff; color: #0a0a0e; }
 .aw-install .aw-install-copy:hover { border-color: #d9d9e0; background: #d9d9e0; }
 
-.aw-lead-shot { min-width: 0; margin: 0; }
-.aw-lead-shot > a {
+/* The picture: the real FliskOS window, large, with one band of fluted green light rising behind it.
+   The light is the same idea as the picture on control.flisk.si, drawn in CSS so it costs no request. */
+.aw-lead-shot { position: relative; margin-top: clamp(3rem, 5vw, 4.5rem); margin-bottom: 0; }
+
+.aw-lead-shot::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -11rem;
+  left: 50%;
+  width: 100vw;
+  height: 34rem;
+  transform: translateX(-50%);
+  background:
+    repeating-linear-gradient(90deg, rgba(10, 10, 14, 0) 0, rgba(10, 10, 14, 0.12) 10px, rgba(10, 10, 14, 0.82) 84px),
+    radial-gradient(ellipse 52% 78% at 50% 62%, rgba(52, 211, 120, 0.62) 0%, rgba(34, 197, 94, 0.2) 48%, transparent 76%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 62%, transparent 100%);
+  pointer-events: none;
+}
+
+.aw-lead-window {
   display: block;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius);
-  background: #2a2a2c;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+  background: #202023;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 60px 120px -40px rgba(0, 0, 0, 0.9);
+  transition: border-color 180ms ease;
 }
-.aw-lead-shot > a:hover { border-color: rgba(255, 255, 255, 0.28); }
-.aw-lead-shot > a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
+.aw-lead-window:hover { border-color: rgba(255, 255, 255, 0.3); }
+.aw-lead-window:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
+.aw-lead-bar { display: flex; gap: 0.45rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #19191c; }
+.aw-lead-bar i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
 .aw-lead-shot img { display: block; width: 100%; height: auto; }
-.aw-lead-shot figcaption { margin-top: 0.85rem; color: rgba(236, 236, 241, 0.6); font-size: 0.875rem; line-height: 1.5; }
+.aw-lead-shot figcaption { margin-top: 1rem; color: rgba(236, 236, 241, 0.6); font-size: 0.875rem; line-height: 1.5; }
 .aw-lead-shot figcaption a { color: rgba(236, 236, 241, 0.85); }
 
 /* Small print under the prices: 4.5 to 1 contrast. */
@@ -2577,16 +2600,30 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
 .aw-home .aw-form::before { content: none; }
 
 @media (max-width: 1023px) {
-  .aw-lead { padding-top: 6rem; background: radial-gradient(ellipse 90% 40% at 50% 68%, rgba(34, 197, 94, 0.14) 0%, transparent 72%); }
-  .aw-lead-grid { grid-template-columns: minmax(0, 1fr); }
-  .aw-lead-shot { width: min(42rem, 100%); }
+  .aw-lead { padding-top: 6.5rem; }
 }
 
 @media (max-width: 700px) {
   .aw-lead { padding: 5.25rem 1.25rem 3rem; }
   .aw-lead h1 { margin-bottom: 1rem; font-size: clamp(2.1rem, 10vw, 2.75rem) !important; }
   .aw-lead-sub { margin-bottom: 1.5rem; font-size: 1.0625rem; }
+  .aw-lead-shot { margin-top: 2.5rem; }
+  .aw-lead-shot::before { top: -6rem; height: 22rem; }
+  .aw-lead-bar { display: none; }
   .aw-proof { padding-inline: 1.25rem; }
   .aw-proof-label { flex-basis: 100%; }
   .aw-proof ul { gap: 0.6rem 1.5rem; }
+}
+
+/* ================= Home: questions in the same calm face as the rest ================= */
+.aw-home .aw-faq-item summary { padding-block: 1.15rem; color: rgba(236, 236, 241, 0.9); font: 500 1.0625rem/1.4 'Satoshi', system-ui, sans-serif; letter-spacing: 0; }
+.aw-home .aw-faq-caret { display: none; }
+.aw-home .aw-faq-sign { color: rgba(236, 236, 241, 0.6); font: 400 1.375rem/1 'Satoshi', system-ui, sans-serif; }
+.aw-home .aw-faq-sign::before { content: "+"; }
+.aw-home .aw-faq-item[open] .aw-faq-sign::before { content: "\2212"; color: #fff; }
+.aw-home .aw-faq-a { max-width: 46rem; padding-left: 0; color: rgba(236, 236, 241, 0.72); font: 400 1rem/1.65 'Satoshi', system-ui, sans-serif; }
+
+@media (max-width: 768px) {
+  .aw-home .aw-faq-item summary { font-size: 1rem; }
+  .aw-home .aw-faq-a { font-size: 0.9375rem; }
 }

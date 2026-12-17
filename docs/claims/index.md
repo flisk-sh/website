@@ -43,7 +43,7 @@ layout: default
 
         <p>The agent thread is one read-only Claude Code run started from FliskOS, asked why the api service was not healthy. It found the cause and proposed a fix. The fix the homepage applies is the one-line change we made by hand.</p>
 
-        <p>The picture at the top of the homepage is a screenshot of that agent thread, taken in the console on the same sample data and scrolled to the answer. Its words are not edited.</p>
+        <p>The picture at the top of the homepage is a screenshot of that agent thread, taken in the console on the same sample data, with the page scrolled to the thread. Its words are not edited. The "Back to flisk.sh" button of the demo is hidden in it.</p>
 
         <h2 id="fix-a-bug">Fix a bug scene</h2>
 
