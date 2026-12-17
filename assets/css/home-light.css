@@ -1,0 +1,319 @@
+/* Light look for the English home page only (body.aw-light, set in _layouts/default.html).
+   It follows the Flisk family that control.flisk.si and flisk.si use: a mint-white page,
+   ink text, Mona Sans headings, one green, and the green light picture behind the product.
+   Part 1 maps the dark home colours to that palette, rule by rule. Part 2 tunes the first
+   screen, the menu and the headings by hand. Other pages keep the dark look. */
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('../fonts/Mona-Sans.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+body.aw-light {
+  --page: #f4faf6;
+  --card: #fff;
+  --tint: #e6f3eb;
+  --line: #d8e7de;
+  --ink: #10251f;
+  --soft: #4b6058;
+  --green: #137a52;
+  background: var(--page);
+  color: var(--ink);
+  color-scheme: light;
+}
+html:has(body.aw-light) { background: #f4faf6; }
+
+/* ---------- Part 1: dark colours mapped to the family palette ---------- */
+body.aw-light .aw-nav { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); }
+body.aw-light .aw-brand { color: rgb(16, 37, 31); }
+body.aw-light .aw-brand-wordmark { color: rgba(16, 37, 31, 0.85); }
+body.aw-light .aw-nav-link,
+body.aw-light .aw-nav-more summary,
+body.aw-light .aw-nav-text { color: #4b6058; }
+body.aw-light .aw-nav-menu { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.12); border-color: rgba(16, 37, 31, 0.12); border-top: 1px solid rgba(16, 37, 31, 0.12); border-bottom: 1px solid rgba(16, 37, 31, 0.12); border-left: 1px solid rgba(16, 37, 31, 0.12); border-right: 1px solid rgba(16, 37, 31, 0.12); border-top-color: rgba(16, 37, 31, 0.12); border-bottom-color: rgba(16, 37, 31, 0.12); border-left-color: rgba(16, 37, 31, 0.12); border-right-color: rgba(16, 37, 31, 0.12); box-shadow: rgba(16, 37, 31, 0.11) 0px 24px 60px; }
+body.aw-light .aw-nav-menu-head { color: #4b6058; border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-nav-menu-label { color: #4b6058; }
+body.aw-light .aw-nav-menu a { color: rgb(16, 37, 31); }
+body.aw-light .aw-nav-menu a small { color: #4b6058; }
+body.aw-light .aw-nav-menu-lang a[aria-current] { color: rgb(22, 131, 67); }
+body.aw-light .aw-nav-ext { color: #4b6058; }
+body.aw-light .aw-nav-star { color: #4b6058; }
+body.aw-light .aw-nav-cta { color: rgb(16, 37, 31); border: 1px solid rgba(16, 37, 31, 0.22); border-color: rgba(16, 37, 31, 0.22); border-top: 1px solid rgba(16, 37, 31, 0.22); border-bottom: 1px solid rgba(16, 37, 31, 0.22); border-left: 1px solid rgba(16, 37, 31, 0.22); border-right: 1px solid rgba(16, 37, 31, 0.22); border-top-color: rgba(16, 37, 31, 0.22); border-bottom-color: rgba(16, 37, 31, 0.22); border-left-color: rgba(16, 37, 31, 0.22); border-right-color: rgba(16, 37, 31, 0.22); }
+body.aw-light .aw-nav-cta-sales { color: #4b6058; }
+body.aw-light .aw-nav-burger { border: 1px solid rgba(16, 37, 31, 0.3); border-color: rgba(16, 37, 31, 0.3); border-top: 1px solid rgba(16, 37, 31, 0.3); border-bottom: 1px solid rgba(16, 37, 31, 0.3); border-left: 1px solid rgba(16, 37, 31, 0.3); border-right: 1px solid rgba(16, 37, 31, 0.3); border-top-color: rgba(16, 37, 31, 0.3); border-bottom-color: rgba(16, 37, 31, 0.3); border-left-color: rgba(16, 37, 31, 0.3); border-right-color: rgba(16, 37, 31, 0.3); }
+body.aw-light .aw-nav-burger span { background: rgb(16, 37, 31); background-color: rgb(16, 37, 31); }
+@media (max-width: 1040px) { body.aw-light .aw-nav-links { background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); }
+}
+@media (max-width: 1040px) { body.aw-light .aw-nav-link,
+body.aw-light .aw-nav-more summary { border-bottom: 1px solid rgba(16, 37, 31, 0.07); border-bottom-color: rgba(16, 37, 31, 0.07); }
+}
+@media (max-width: 1040px) { body.aw-light .aw-nav-actions .aw-nav-menu-lang { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.12); border-color: rgba(16, 37, 31, 0.12); border-top: 1px solid rgba(16, 37, 31, 0.12); border-bottom: 1px solid rgba(16, 37, 31, 0.12); border-left: 1px solid rgba(16, 37, 31, 0.12); border-right: 1px solid rgba(16, 37, 31, 0.12); border-top-color: rgba(16, 37, 31, 0.12); border-bottom-color: rgba(16, 37, 31, 0.12); border-left-color: rgba(16, 37, 31, 0.12); border-right-color: rgba(16, 37, 31, 0.12); box-shadow: rgba(16, 37, 31, 0.11) 0px 24px 60px; }
+}
+body.aw-light :where(.aw) a:where(:not([class])) { color: rgb(22, 131, 67); text-decoration-color: rgba(22, 131, 67, 0.9); }
+body.aw-light .aw { color: rgb(16, 37, 31); background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); }
+body.aw-light .aw-btn-solid { color: rgb(244, 250, 246); background: rgb(16, 37, 31); background-color: rgb(16, 37, 31); }
+body.aw-light .aw-btn-ghost { color: rgb(16, 37, 31); border: 1px solid rgba(16, 37, 31, 0.25); border-color: rgba(16, 37, 31, 0.25); border-top: 1px solid rgba(16, 37, 31, 0.25); border-bottom: 1px solid rgba(16, 37, 31, 0.25); border-left: 1px solid rgba(16, 37, 31, 0.25); border-right: 1px solid rgba(16, 37, 31, 0.25); border-top-color: rgba(16, 37, 31, 0.25); border-bottom-color: rgba(16, 37, 31, 0.25); border-left-color: rgba(16, 37, 31, 0.25); border-right-color: rgba(16, 37, 31, 0.25); }
+body.aw-light .aw-head h2 { color: rgb(16, 37, 31); }
+body.aw-light .aw-head p { color: #4b6058; }
+body.aw-light .aw-terminal { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.09); border-color: rgba(16, 37, 31, 0.09); border-top: 1px solid rgba(16, 37, 31, 0.09); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-left: 1px solid rgba(16, 37, 31, 0.09); border-right: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); box-shadow: rgba(16, 37, 31, 0.11) 0px 40px 100px; }
+body.aw-light .aw-terminal-bar { border-bottom: 1px solid rgba(16, 37, 31, 0.07); border-bottom-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-terminal-bar i:nth-child(1) { background: linear-gradient(135deg, rgb(134, 25, 19), rgb(134, 25, 19)); background-image: linear-gradient(135deg, rgb(134, 25, 19), rgb(134, 25, 19)); box-shadow: rgba(19, 122, 82, 0.1) 0px 0px 8px; }
+body.aw-light .aw-terminal-bar i:nth-child(2) { background: linear-gradient(135deg, rgb(134, 98, 19), rgb(134, 111, 19)); background-image: linear-gradient(135deg, rgb(134, 98, 19), rgb(134, 111, 19)); box-shadow: rgba(19, 122, 82, 0.1) 0px 0px 8px; }
+body.aw-light .aw-terminal-bar i:nth-child(3) { background: linear-gradient(135deg, rgb(25, 128, 40), rgb(32, 121, 54)); background-image: linear-gradient(135deg, rgb(25, 128, 40), rgb(32, 121, 54)); box-shadow: rgba(19, 122, 82, 0.1) 0px 0px 8px; }
+body.aw-light .aw-terminal-bar span { color: #4b6058; }
+body.aw-light .aw-terminal-body { color: rgba(16, 37, 31, 0.85); }
+body.aw-light .aw-tline .p { color: rgb(22, 131, 67); }
+body.aw-light .aw-tline .ok { color: rgb(22, 131, 88); }
+body.aw-light .aw-tline .dim { color: #4b6058; }
+body.aw-light .aw-tline .hot { color: rgb(19, 104, 134); }
+body.aw-light .aw-faq-list { border-top: 1px solid rgba(16, 37, 31, 0.1); border-top-color: rgba(16, 37, 31, 0.1); }
+body.aw-light .aw-faq-item { border-bottom: 1px solid rgba(16, 37, 31, 0.1); border-bottom-color: rgba(16, 37, 31, 0.1); }
+body.aw-light .aw-faq-item summary { color: rgb(16, 37, 31); }
+body.aw-light .aw-faq-caret { color: rgb(23, 130, 62); }
+body.aw-light .aw-faq-sign { color: #4b6058; }
+body.aw-light .aw-faq-a { color: #4b6058; }
+body.aw-light .aw-faq-a a { color: rgb(22, 131, 67); }
+body.aw-light .aw { color: rgb(16, 37, 31); background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); }
+body.aw-light .aw-install-label { color: #4b6058; }
+body.aw-light .aw-install-bar { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.14); border-color: rgba(16, 37, 31, 0.14); border-top: 1px solid rgba(16, 37, 31, 0.14); border-bottom: 1px solid rgba(16, 37, 31, 0.14); border-left: 1px solid rgba(16, 37, 31, 0.14); border-right: 1px solid rgba(16, 37, 31, 0.14); border-top-color: rgba(16, 37, 31, 0.14); border-bottom-color: rgba(16, 37, 31, 0.14); border-left-color: rgba(16, 37, 31, 0.14); border-right-color: rgba(16, 37, 31, 0.14); }
+body.aw-light .aw-install-bar code { color: rgb(16, 37, 31); }
+body.aw-light .aw-install-copy { color: rgb(16, 37, 31); background: rgba(16, 37, 31, 0.08); background-color: rgba(16, 37, 31, 0.08); border: 1px solid rgba(16, 37, 31, 0.12); border-color: rgba(16, 37, 31, 0.12); border-top: 1px solid rgba(16, 37, 31, 0.12); border-bottom: 1px solid rgba(16, 37, 31, 0.12); border-left: 1px solid rgba(16, 37, 31, 0.12); border-right: 1px solid rgba(16, 37, 31, 0.12); border-top-color: rgba(16, 37, 31, 0.12); border-bottom-color: rgba(16, 37, 31, 0.12); border-left-color: rgba(16, 37, 31, 0.12); border-right-color: rgba(16, 37, 31, 0.12); }
+body.aw-light .aw-install-foot { color: #4b6058; }
+body.aw-light .aw-install-foot a { color: rgb(19, 104, 134); }
+body.aw-light .aw-bench-share { color: #4b6058; border-top: 1px solid rgba(16, 37, 31, 0.08); border-top-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-bench-share a { color: rgb(19, 104, 134); }
+body.aw-light .aw-btn-solid { color: rgb(244, 250, 246); background: rgb(16, 37, 31); background-color: rgb(16, 37, 31); }
+body.aw-light .aw-btn-ghost { color: rgb(16, 37, 31); border: 1px solid rgba(16, 37, 31, 0.25); border-color: rgba(16, 37, 31, 0.25); border-top: 1px solid rgba(16, 37, 31, 0.25); border-bottom: 1px solid rgba(16, 37, 31, 0.25); border-left: 1px solid rgba(16, 37, 31, 0.25); border-right: 1px solid rgba(16, 37, 31, 0.25); border-top-color: rgba(16, 37, 31, 0.25); border-bottom-color: rgba(16, 37, 31, 0.25); border-left-color: rgba(16, 37, 31, 0.25); border-right-color: rgba(16, 37, 31, 0.25); }
+body.aw-light .aw-code { color: rgba(16, 37, 31, 0.8); background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); border: 1px solid rgba(16, 37, 31, 0.07); border-color: rgba(16, 37, 31, 0.07); border-top: 1px solid rgba(16, 37, 31, 0.07); border-bottom: 1px solid rgba(16, 37, 31, 0.07); border-left: 1px solid rgba(16, 37, 31, 0.07); border-right: 1px solid rgba(16, 37, 31, 0.07); border-top-color: rgba(16, 37, 31, 0.07); border-bottom-color: rgba(16, 37, 31, 0.07); border-left-color: rgba(16, 37, 31, 0.07); border-right-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-terminal-bar i:nth-child(1) { background: linear-gradient(135deg, rgb(134, 25, 19), rgb(134, 25, 19)); background-image: linear-gradient(135deg, rgb(134, 25, 19), rgb(134, 25, 19)); box-shadow: rgba(19, 122, 82, 0.1) 0px 0px 8px; }
+body.aw-light .aw-terminal-bar i:nth-child(2) { background: linear-gradient(135deg, rgb(134, 98, 19), rgb(134, 111, 19)); background-image: linear-gradient(135deg, rgb(134, 98, 19), rgb(134, 111, 19)); box-shadow: rgba(19, 122, 82, 0.1) 0px 0px 8px; }
+body.aw-light .aw-terminal-bar i:nth-child(3) { background: linear-gradient(135deg, rgb(25, 128, 40), rgb(32, 121, 54)); background-image: linear-gradient(135deg, rgb(25, 128, 40), rgb(32, 121, 54)); box-shadow: rgba(19, 122, 82, 0.1) 0px 0px 8px; }
+body.aw-light .aw-terminal { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.09); border-color: rgba(16, 37, 31, 0.09); border-top: 1px solid rgba(16, 37, 31, 0.09); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-left: 1px solid rgba(16, 37, 31, 0.09); border-right: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); box-shadow: rgba(16, 37, 31, 0.11) 0px 40px 100px; }
+body.aw-light .aw-terminal-bar { border-bottom: 1px solid rgba(16, 37, 31, 0.07); border-bottom-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-terminal-bar span { color: #4b6058; }
+body.aw-light .aw-terminal-body { color: rgba(16, 37, 31, 0.85); }
+body.aw-light .aw-tline .p { color: rgb(22, 131, 67); }
+body.aw-light .aw-tline .ok { color: rgb(22, 131, 88); }
+body.aw-light .aw-tline .dim { color: #4b6058; }
+body.aw-light .aw-tline .hot { color: rgb(19, 104, 134); }
+body.aw-light .aw-price-card { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.07); border-color: rgba(16, 37, 31, 0.07); border-top: 1px solid rgba(16, 37, 31, 0.07); border-bottom: 1px solid rgba(16, 37, 31, 0.07); border-left: 1px solid rgba(16, 37, 31, 0.07); border-right: 1px solid rgba(16, 37, 31, 0.07); border-top-color: rgba(16, 37, 31, 0.07); border-bottom-color: rgba(16, 37, 31, 0.07); border-left-color: rgba(16, 37, 31, 0.07); border-right-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-price-card.aw-price-featured { background: linear-gradient(160deg, rgba(37, 147, 77, 0.16) 0%, rgb(255, 255, 255) 55%); background-image: linear-gradient(160deg, rgba(37, 147, 77, 0.16) 0%, rgb(255, 255, 255) 55%); border-color: rgba(23, 130, 62, 0.5); border-top-color: rgba(23, 130, 62, 0.5); border-bottom-color: rgba(23, 130, 62, 0.5); border-left-color: rgba(23, 130, 62, 0.5); border-right-color: rgba(23, 130, 62, 0.5); }
+body.aw-light .aw-price-name { color: rgb(22, 131, 67); }
+body.aw-light .aw-price-value { color: rgb(16, 37, 31); }
+body.aw-light .aw-price-value small { color: #4b6058; }
+body.aw-light .aw-price-desc { color: #4b6058; }
+body.aw-light .aw-price-list li { color: #4b6058; border-bottom: 1px solid rgba(16, 37, 31, 0.05); border-bottom-color: rgba(16, 37, 31, 0.05); }
+body.aw-light .aw-price-cta { color: rgb(16, 37, 31); background: rgba(37, 147, 77, 0.15); background-color: rgba(37, 147, 77, 0.15); border: 1px solid rgba(37, 147, 77, 0.4); border-color: rgba(37, 147, 77, 0.4); border-top: 1px solid rgba(37, 147, 77, 0.4); border-bottom: 1px solid rgba(37, 147, 77, 0.4); border-left: 1px solid rgba(37, 147, 77, 0.4); border-right: 1px solid rgba(37, 147, 77, 0.4); border-top-color: rgba(37, 147, 77, 0.4); border-bottom-color: rgba(37, 147, 77, 0.4); border-left-color: rgba(37, 147, 77, 0.4); border-right-color: rgba(37, 147, 77, 0.4); }
+body.aw-light .aw-trial-error { color: rgb(134, 19, 19); }
+body.aw-light .aw-trial-key { background: rgba(37, 147, 77, 0.08); background-color: rgba(37, 147, 77, 0.08); border: 1px solid rgba(37, 147, 77, 0.4); border-color: rgba(37, 147, 77, 0.4); border-top: 1px solid rgba(37, 147, 77, 0.4); border-bottom: 1px solid rgba(37, 147, 77, 0.4); border-left: 1px solid rgba(37, 147, 77, 0.4); border-right: 1px solid rgba(37, 147, 77, 0.4); border-top-color: rgba(37, 147, 77, 0.4); border-bottom-color: rgba(37, 147, 77, 0.4); border-left-color: rgba(37, 147, 77, 0.4); border-right-color: rgba(37, 147, 77, 0.4); }
+body.aw-light .aw-trial-key-head { color: rgb(22, 131, 67); }
+body.aw-light .aw-trial-key-value { color: rgb(16, 37, 31); }
+body.aw-light .aw-trial-copy { color: rgb(16, 37, 31); border: 1px solid rgba(37, 147, 77, 0.4); border-color: rgba(37, 147, 77, 0.4); border-top: 1px solid rgba(37, 147, 77, 0.4); border-bottom: 1px solid rgba(37, 147, 77, 0.4); border-left: 1px solid rgba(37, 147, 77, 0.4); border-right: 1px solid rgba(37, 147, 77, 0.4); border-top-color: rgba(37, 147, 77, 0.4); border-bottom-color: rgba(37, 147, 77, 0.4); border-left-color: rgba(37, 147, 77, 0.4); border-right-color: rgba(37, 147, 77, 0.4); }
+body.aw-light .aw-price-footnote { color: #4b6058; }
+body.aw-light .aw-why { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.07); border-color: rgba(16, 37, 31, 0.07); border-top: 1px solid rgba(16, 37, 31, 0.07); border-bottom: 1px solid rgba(16, 37, 31, 0.07); border-left: 1px solid rgba(16, 37, 31, 0.07); border-right: 1px solid rgba(16, 37, 31, 0.07); border-top-color: rgba(16, 37, 31, 0.07); border-bottom-color: rgba(16, 37, 31, 0.07); border-left-color: rgba(16, 37, 31, 0.07); border-right-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-why h3 { color: rgb(16, 37, 31); }
+body.aw-light .aw-why-item strong { color: rgb(22, 131, 67); }
+body.aw-light .aw-why-item p { color: #4b6058; }
+body.aw-light .aw-cta h2 { color: rgb(16, 37, 31); }
+body.aw-light .aw-cta-sub { color: #4b6058; }
+body.aw-light .aw-form { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.09); border-color: rgba(16, 37, 31, 0.09); border-top: 1px solid rgba(16, 37, 31, 0.09); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-left: 1px solid rgba(16, 37, 31, 0.09); border-right: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-form label { color: rgba(16, 37, 31, 0.8); }
+body.aw-light .aw-form input[type="email"] { color: rgb(16, 37, 31); background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); border: 1px solid rgba(16, 37, 31, 0.12); border-color: rgba(16, 37, 31, 0.12); border-top: 1px solid rgba(16, 37, 31, 0.12); border-bottom: 1px solid rgba(16, 37, 31, 0.12); border-left: 1px solid rgba(16, 37, 31, 0.12); border-right: 1px solid rgba(16, 37, 31, 0.12); border-top-color: rgba(16, 37, 31, 0.12); border-bottom-color: rgba(16, 37, 31, 0.12); border-left-color: rgba(16, 37, 31, 0.12); border-right-color: rgba(16, 37, 31, 0.12); }
+body.aw-light .aw-features label { color: #4b6058; }
+body.aw-light .aw-features input { accent-color: rgb(23, 130, 62); }
+body.aw-light .aw-form-note { color: #4b6058; }
+body.aw-light .aw-mailto-fallback { color: rgba(16, 37, 31, 0.85); background: rgba(37, 147, 77, 0.1); background-color: rgba(37, 147, 77, 0.1); border: 1px solid rgba(37, 147, 77, 0.3); border-color: rgba(37, 147, 77, 0.3); border-top: 1px solid rgba(37, 147, 77, 0.3); border-bottom: 1px solid rgba(37, 147, 77, 0.3); border-left: 1px solid rgba(37, 147, 77, 0.3); border-right: 1px solid rgba(37, 147, 77, 0.3); border-top-color: rgba(37, 147, 77, 0.3); border-bottom-color: rgba(37, 147, 77, 0.3); border-left-color: rgba(37, 147, 77, 0.3); border-right-color: rgba(37, 147, 77, 0.3); }
+body.aw-light .aw-inline-error { color: rgba(134, 82, 19, 0.9); background: rgba(147, 86, 37, 0.1); background-color: rgba(147, 86, 37, 0.1); border: 1px solid rgba(147, 86, 37, 0.35); border-color: rgba(147, 86, 37, 0.35); border-top: 1px solid rgba(147, 86, 37, 0.35); border-bottom: 1px solid rgba(147, 86, 37, 0.35); border-left: 1px solid rgba(147, 86, 37, 0.35); border-right: 1px solid rgba(147, 86, 37, 0.35); border-top-color: rgba(147, 86, 37, 0.35); border-bottom-color: rgba(147, 86, 37, 0.35); border-left-color: rgba(147, 86, 37, 0.35); border-right-color: rgba(147, 86, 37, 0.35); }
+body.aw-light .aw-issued-key { color: rgb(22, 131, 88); background: rgba(37, 147, 103, 0.1); background-color: rgba(37, 147, 103, 0.1); border: 1px solid rgba(37, 147, 103, 0.3); border-color: rgba(37, 147, 103, 0.3); border-top: 1px solid rgba(37, 147, 103, 0.3); border-bottom: 1px solid rgba(37, 147, 103, 0.3); border-left: 1px solid rgba(37, 147, 103, 0.3); border-right: 1px solid rgba(37, 147, 103, 0.3); border-top-color: rgba(37, 147, 103, 0.3); border-bottom-color: rgba(37, 147, 103, 0.3); border-left-color: rgba(37, 147, 103, 0.3); border-right-color: rgba(37, 147, 103, 0.3); }
+body.aw-light .aw-form-note a,
+body.aw-light .aw-btn-link { color: rgb(24, 129, 62); }
+body.aw-light .aw-head h2 { color: rgb(16, 37, 31); }
+body.aw-light .aw-head p { color: #4b6058; }
+body.aw-light .aw-term-left,
+body.aw-light .aw-card,
+body.aw-light .aw-stack-card,
+body.aw-light .aw-acc-item,
+body.aw-light .aw-price-card,
+body.aw-light .aw-why,
+body.aw-light .aw-form { background: radial-gradient(circle at 0px 0px, rgba(37, 147, 77, 0.12), transparent 34%), linear-gradient(rgba(16, 37, 31, 0.043), rgba(16, 37, 31, 0.02)), rgb(255, 255, 255); background-color: rgb(255, 255, 255); background-image: radial-gradient(circle at 0px 0px, rgba(37, 147, 77, 0.12), transparent 34%), linear-gradient(rgba(16, 37, 31, 0.043), rgba(16, 37, 31, 0.02)), none; border-color: rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); box-shadow: rgba(16, 37, 31, 0.06) 0px 1px inset, rgba(16, 37, 31, 0.075) 0px 28px 90px; }
+body.aw-light .aw-terminal,
+body.aw-light .aw-reel-shell { box-shadow: rgba(16, 37, 31, 0.101) 0px 36px 100px, rgba(19, 122, 82, 0.01) 0px 0px 0px 1px; }
+body.aw-light .aw-roi-cell,
+body.aw-light .aw-chip,
+body.aw-light .aw-price-list li,
+body.aw-light .aw-features label { background: rgba(16, 37, 31, 0.027); background-color: rgba(16, 37, 31, 0.027); }
+body.aw-light .aw-price-name,
+body.aw-light .aw-why-item strong { color: rgb(22, 131, 88); }
+body.aw-light .aw-price-card.aw-price-featured { background: radial-gradient(circle at 0px 0px, rgba(37, 147, 103, 0.13), transparent 34%), linear-gradient(rgba(37, 147, 77, 0.12), rgba(16, 37, 31, 0.02)), rgb(255, 255, 255); background-color: rgb(255, 255, 255); background-image: radial-gradient(circle at 0px 0px, rgba(37, 147, 103, 0.13), transparent 34%), linear-gradient(rgba(37, 147, 77, 0.12), rgba(16, 37, 31, 0.02)), none; border-color: rgba(37, 147, 103, 0.38); border-top-color: rgba(37, 147, 103, 0.38); border-bottom-color: rgba(37, 147, 103, 0.38); border-left-color: rgba(37, 147, 103, 0.38); border-right-color: rgba(37, 147, 103, 0.38); }
+body.aw-light .aw-features input { accent-color: rgb(22, 131, 88); }
+body.aw-light .aw-install-next { color: rgb(22, 131, 67); }
+body.aw-light .aw-try-shot { border-top: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-try.is-live .aw-try-shot { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); }
+body.aw-light .aw-try-controls { border-top: 1px solid rgba(16, 37, 31, 0.08); border-top-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-try-run kbd { border: 1px solid rgba(255, 255, 255, 0.65); border-color: rgba(255, 255, 255, 0.65); border-top: 1px solid rgba(255, 255, 255, 0.65); border-bottom: 1px solid rgba(255, 255, 255, 0.65); border-left: 1px solid rgba(255, 255, 255, 0.65); border-right: 1px solid rgba(255, 255, 255, 0.65); border-top-color: rgba(255, 255, 255, 0.65); border-bottom-color: rgba(255, 255, 255, 0.65); border-left-color: rgba(255, 255, 255, 0.65); border-right-color: rgba(255, 255, 255, 0.65); }
+body.aw-light .aw-try-replay { color: #4b6058; }
+body.aw-light .aw-try-note { color: #4b6058; }
+body.aw-light .aw-try-note a { color: rgb(22, 131, 67); }
+body.aw-light .aw-paths-tab { color: #4b6058; border: 1px solid rgba(16, 37, 31, 0.09); border-color: rgba(16, 37, 31, 0.09); border-top: 1px solid rgba(16, 37, 31, 0.09); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-left: 1px solid rgba(16, 37, 31, 0.09); border-right: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-paths-tab.is-active { color: rgb(16, 37, 31); background: rgba(37, 147, 77, 0.08); background-color: rgba(37, 147, 77, 0.08); border-color: rgb(23, 130, 62); border-top-color: rgb(23, 130, 62); border-bottom-color: rgb(23, 130, 62); border-left-color: rgb(23, 130, 62); border-right-color: rgb(23, 130, 62); }
+body.aw-light .aw-paths-panel { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.09); border-color: rgba(16, 37, 31, 0.09); border-top: 1px solid rgba(16, 37, 31, 0.09); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-left: 1px solid rgba(16, 37, 31, 0.09); border-right: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-paths-panel > p { color: #4b6058; }
+body.aw-light .aw-command-block { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.09); border-color: rgba(16, 37, 31, 0.09); border-top: 1px solid rgba(16, 37, 31, 0.09); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-left: 1px solid rgba(16, 37, 31, 0.09); border-right: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-command-lines code { color: rgb(16, 37, 31); }
+body.aw-light .aw-command-lines code span { color: rgb(22, 131, 67); }
+body.aw-light .aw-paths-more { color: rgb(19, 104, 134); }
+body.aw-light .aw-paths-foot { color: #4b6058; }
+body.aw-light .aw-paths-foot a { color: rgb(22, 131, 67); }
+body.aw-light .aw > .aw-section { border-top: 1px solid rgba(16, 37, 31, 0.07); border-top-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-try-tabs { border-bottom: 1px solid rgba(16, 37, 31, 0.08); border-bottom-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-try-tab { color: #4b6058; border: 1px solid rgba(16, 37, 31, 0.14); border-color: rgba(16, 37, 31, 0.14); border-top: 1px solid rgba(16, 37, 31, 0.14); border-bottom: 1px solid rgba(16, 37, 31, 0.14); border-left: 1px solid rgba(16, 37, 31, 0.14); border-right: 1px solid rgba(16, 37, 31, 0.14); border-top-color: rgba(16, 37, 31, 0.14); border-bottom-color: rgba(16, 37, 31, 0.14); border-left-color: rgba(16, 37, 31, 0.14); border-right-color: rgba(16, 37, 31, 0.14); }
+body.aw-light .aw-tline .bad { color: rgb(117, 19, 134); }
+body.aw-light .aw-stage { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.12); border-color: rgba(16, 37, 31, 0.12); border-top: 1px solid rgba(16, 37, 31, 0.12); border-bottom: 1px solid rgba(16, 37, 31, 0.12); border-left: 1px solid rgba(16, 37, 31, 0.12); border-right: 1px solid rgba(16, 37, 31, 0.12); border-top-color: rgba(16, 37, 31, 0.12); border-bottom-color: rgba(16, 37, 31, 0.12); border-left-color: rgba(16, 37, 31, 0.12); border-right-color: rgba(16, 37, 31, 0.12); box-shadow: rgba(19, 122, 82, 0.105) 0px 60px 160px -50px, rgba(16, 37, 31, 0.14) 0px 24px 60px -30px; }
+body.aw-light .aw-stage-bar { border-bottom: 1px solid rgba(16, 37, 31, 0.08); border-bottom-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-stage-chrome { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border-bottom: 1px solid rgba(16, 37, 31, 0.08); border-bottom-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-stage-lights i { background: rgb(134, 25, 19); background-color: rgb(134, 25, 19); }
+body.aw-light .aw-stage-lights i:nth-child(2) { background: rgb(134, 97, 19); background-color: rgb(134, 97, 19); }
+body.aw-light .aw-stage-lights i:nth-child(3) { background: rgb(26, 128, 41); background-color: rgb(26, 128, 41); }
+body.aw-light .aw-stage-address { color: #4b6058; background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); border: 1px solid rgba(16, 37, 31, 0.08); border-color: rgba(16, 37, 31, 0.08); border-top: 1px solid rgba(16, 37, 31, 0.08); border-bottom: 1px solid rgba(16, 37, 31, 0.08); border-left: 1px solid rgba(16, 37, 31, 0.08); border-right: 1px solid rgba(16, 37, 31, 0.08); border-top-color: rgba(16, 37, 31, 0.08); border-bottom-color: rgba(16, 37, 31, 0.08); border-left-color: rgba(16, 37, 31, 0.08); border-right-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-stage-address a { color: rgb(22, 131, 67); }
+body.aw-light .aw-stage-tab { color: #4b6058; }
+body.aw-light .aw-stage-tab.is-active { color: rgb(16, 37, 31); background: rgba(16, 37, 31, 0.08); background-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-stage-guide { color: #4b6058; border-bottom: 1px solid rgba(16, 37, 31, 0.08); border-bottom-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-stage-guide button { color: rgb(16, 37, 31); border: 1px solid rgba(16, 37, 31, 0.16); border-color: rgba(16, 37, 31, 0.16); border-top: 1px solid rgba(16, 37, 31, 0.16); border-bottom: 1px solid rgba(16, 37, 31, 0.16); border-left: 1px solid rgba(16, 37, 31, 0.16); border-right: 1px solid rgba(16, 37, 31, 0.16); border-top-color: rgba(16, 37, 31, 0.16); border-bottom-color: rgba(16, 37, 31, 0.16); border-left-color: rgba(16, 37, 31, 0.16); border-right-color: rgba(16, 37, 31, 0.16); }
+body.aw-light .aw-stage-guide .aw-stage-reset { color: #4b6058; }
+body.aw-light .aw-stage-frame { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); }
+body.aw-light .aw-stage .aw-try-note { border-top: 1px solid rgba(16, 37, 31, 0.08); border-top-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-stage-terminal .aw-terminal { background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); }
+body.aw-light .aw-stage-terminal .aw-try-note { border-top: 1px solid rgba(16, 37, 31, 0.08); border-top-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-loop-row { border-top: 1px solid rgba(16, 37, 31, 0.07); border-top-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-loop-copy h3 { color: #4b6058; }
+body.aw-light .aw-loop-copy h3 .aw-accent { color: rgb(16, 37, 31); }
+body.aw-light .aw-loop-proof { color: #4b6058; }
+body.aw-light .aw-loop-proof a { color: rgb(22, 131, 67); }
+body.aw-light .aw-loop-proof code { color: rgb(16, 37, 31); }
+body.aw-light .aw-loop-box { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.09); border-color: rgba(16, 37, 31, 0.09); border-top: 1px solid rgba(16, 37, 31, 0.09); border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-left: 1px solid rgba(16, 37, 31, 0.09); border-right: 1px solid rgba(16, 37, 31, 0.09); border-top-color: rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); border-left-color: rgba(16, 37, 31, 0.09); border-right-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-loop-tabs { border-bottom: 1px solid rgba(16, 37, 31, 0.09); border-bottom-color: rgba(16, 37, 31, 0.09); }
+body.aw-light .aw-loop-tab { color: #4b6058; }
+body.aw-light .aw-loop-tab.is-active { color: rgb(16, 37, 31); box-shadow: rgba(19, 122, 82, 0.18) 0px -1px inset; }
+body.aw-light .aw-loop-panel > p { color: rgba(16, 37, 31, 0.8); }
+body.aw-light .aw-loop-panel pre { color: rgb(16, 37, 31); background: rgb(244, 250, 246); background-color: rgb(244, 250, 246); }
+body.aw-light .aw-head h2,
+body.aw-light .aw-proof-copy h2,
+body.aw-light .aw-cta h2,
+body.aw-light .aw-final h2 { color: rgb(16, 37, 31); }
+body.aw-light .aw-install-proof { color: #4b6058; }
+body.aw-light .aw-install-proof a { color: rgb(19, 104, 134); }
+body.aw-light .aw-limits-list li { color: #4b6058; border: 1px solid rgba(16, 37, 31, 0.1); border-color: rgba(16, 37, 31, 0.1); border-top: 1px solid rgba(16, 37, 31, 0.1); border-bottom: 1px solid rgba(16, 37, 31, 0.1); border-left: 1px solid rgba(16, 37, 31, 0.1); border-right: 1px solid rgba(16, 37, 31, 0.1); border-top-color: rgba(16, 37, 31, 0.1); border-bottom-color: rgba(16, 37, 31, 0.1); border-left-color: rgba(16, 37, 31, 0.1); border-right-color: rgba(16, 37, 31, 0.1); }
+body.aw-light .aw-limits-list strong { color: rgb(16, 37, 31); }
+body.aw-light .aw-limits-list a { color: rgb(19, 104, 134); }
+body.aw-light .aw-limits-status { color: #4b6058; }
+body.aw-light .aw-lead h1 { color: rgb(16, 37, 31); }
+body.aw-light .aw-lead-sub { color: #4b6058; }
+body.aw-light .aw-install-alt span { color: #4b6058; }
+body.aw-light .aw-install-alt a { color: #4b6058; }
+body.aw-light .aw-install .aw-install-copy { color: rgb(244, 250, 246); background: rgb(16, 37, 31); background-color: rgb(16, 37, 31); border-color: rgb(16, 37, 31); border-top-color: rgb(16, 37, 31); border-bottom-color: rgb(16, 37, 31); border-left-color: rgb(16, 37, 31); border-right-color: rgb(16, 37, 31); }
+body.aw-light .aw-lead-window { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border: 1px solid rgba(16, 37, 31, 0.16); border-color: rgba(16, 37, 31, 0.16); border-top: 1px solid rgba(16, 37, 31, 0.16); border-bottom: 1px solid rgba(16, 37, 31, 0.16); border-left: 1px solid rgba(16, 37, 31, 0.16); border-right: 1px solid rgba(16, 37, 31, 0.16); border-top-color: rgba(16, 37, 31, 0.16); border-bottom-color: rgba(16, 37, 31, 0.16); border-left-color: rgba(16, 37, 31, 0.16); border-right-color: rgba(16, 37, 31, 0.16); box-shadow: rgba(16, 37, 31, 0.132) 0px 0px 0px 1px, rgba(16, 37, 31, 0.14) 0px 60px 120px -40px; }
+body.aw-light .aw-lead-bar { background: rgb(255, 255, 255); background-color: rgb(255, 255, 255); border-bottom: 1px solid rgba(16, 37, 31, 0.08); border-bottom-color: rgba(16, 37, 31, 0.08); }
+body.aw-light .aw-lead-bar i { background: rgba(16, 37, 31, 0.16); background-color: rgba(16, 37, 31, 0.16); }
+body.aw-light .aw-lead-shot figcaption { color: #4b6058; }
+body.aw-light .aw-lead-shot figcaption a { color: rgba(16, 37, 31, 0.85); }
+body.aw-light .aw-home .aw-price-footnote { color: #4b6058; }
+body.aw-light .aw-proof { border-top: 1px solid rgba(16, 37, 31, 0.07); border-top-color: rgba(16, 37, 31, 0.07); }
+body.aw-light .aw-proof-label { color: #4b6058; }
+body.aw-light .aw-proof-label a { color: rgba(16, 37, 31, 0.85); }
+body.aw-light .aw-proof-names a { color: rgba(16, 37, 31, 0.82); }
+body.aw-light .aw-home .aw-faq-item summary { color: rgba(16, 37, 31, 0.9); }
+body.aw-light .aw-home .aw-faq-sign { color: #4b6058; }
+body.aw-light .aw-home .aw-faq-a { color: #4b6058; }
+
+/* ---------- Part 2: first screen, menu and headings, by hand ---------- */
+
+body.aw-light .aw-home,
+body.aw-light .aw-home > .aw-section,
+body.aw-light #pricing { background: transparent; }
+
+/* One heading face, as on the other Flisk sites. */
+body.aw-light .aw-home { --font-display: 'Mona Sans', system-ui, sans-serif; }
+body.aw-light .aw-home h1,
+body.aw-light .aw-home h2,
+body.aw-light .aw-home h3 { font-family: 'Mona Sans', system-ui, sans-serif !important; color: var(--ink); }
+body.aw-light .aw-home h2 { font-weight: 600 !important; letter-spacing: -0.042em !important; }
+body.aw-light .aw-home h3 { font-weight: 620 !important; letter-spacing: -0.015em !important; }
+
+/* Our own menu: white, quiet, under the shared bar. */
+body.aw-light .aw-nav { background: rgba(244, 250, 246, 0.86); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+body.aw-light .aw-nav.is-scrolled,
+body.aw-light .aw-nav.scrolled { box-shadow: inset 0 -1px 0 var(--line); }
+
+/* First screen */
+body.aw-light .aw-lead { padding-top: 6rem; }
+body.aw-light .aw-lead h1 {
+  max-width: 13.5em;
+  color: var(--ink);
+  font-weight: 600 !important;
+  font-size: clamp(2.75rem, 6vw, 5.5rem) !important;
+  letter-spacing: -0.045em !important;
+  line-height: 0.98;
+}
+body.aw-light .aw-lead-sub { max-width: 36rem; color: var(--soft); font-size: 1.3125rem; line-height: 1.5; }
+body.aw-light .aw-install-compact .aw-install-bar { background: var(--card); box-shadow: 0 1px 2px rgba(16, 37, 31, 0.06), 0 12px 32px -16px rgba(16, 37, 31, 0.25); }
+body.aw-light .aw-install-copy { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+body.aw-light .aw-install-copy:hover { background: #1d3a31 !important; }
+body.aw-light .aw-install-alt,
+body.aw-light .aw-install-alt span { color: var(--soft); }
+body.aw-light .aw-install-alt a { color: var(--green); }
+
+/* The family's green light rises behind the real window. */
+body.aw-light .aw-lead-shot::before {
+  top: -16rem;
+  height: calc(100% + 12rem);
+  background: url('../img/home/light.webp') center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+}
+body.aw-light .aw-lead-window {
+  border: 1px solid rgba(16, 37, 31, 0.18);
+  background: #202023;
+  box-shadow: 0 2px 4px rgba(16, 37, 31, 0.08), 0 40px 90px -30px rgba(6, 40, 28, 0.55);
+}
+body.aw-light .aw-lead-window:hover { border-color: rgba(16, 37, 31, 0.35); }
+body.aw-light .aw-lead-window:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+body.aw-light .aw-lead-bar { background: #2a2a2e; border-bottom-color: rgba(255, 255, 255, 0.06); }
+body.aw-light .aw-lead-bar i { background: rgba(255, 255, 255, 0.2); }
+body.aw-light .aw-lead-shot figcaption { position: relative; color: var(--soft); }
+body.aw-light .aw-lead-shot figcaption a { color: var(--ink); }
+
+@media (max-width: 1023px) {
+  body.aw-light .aw-lead { padding-top: 5rem; }
+}
+@media (max-width: 700px) {
+  body.aw-light .aw-lead { padding-top: 3.5rem; }
+  body.aw-light .aw-lead-sub { font-size: 1.125rem; }
+  body.aw-light .aw-lead-shot::before { top: -8rem; height: calc(100% + 6rem); background-position: 70% bottom; }
+}
+
+body.aw-light .aw-pricing-band { background: var(--tint); }
+body.aw-light .aw-form-hint { color: var(--soft); }
+
+/* The three company marks are white files: show them in ink here. */
+body.aw-light .aw-proof img { filter: brightness(0); opacity: 0.55; }
+
+/* The light shows around the window, as on control.flisk.si. */
+body.aw-light .aw-lead-shot::before {
+  top: 28%;
+  bottom: -5rem;
+  height: auto;
+  background-position: center 30%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+}
+body.aw-light .aw-lead { padding-bottom: clamp(4rem, 7vw, 6.5rem); }
+body.aw-light .aw-lead-shot figcaption { color: var(--ink); }
+body.aw-light .aw-lead-shot figcaption a { color: var(--ink); }
+@media (max-width: 700px) {
+  body.aw-light .aw-lead h1 { font-size: 2.75rem !important; }
+  body.aw-light .aw-lead-shot::before { top: 20%; bottom: -3rem; height: auto; background-position: 65% 30%; }
+}

@@ -52,6 +52,11 @@
   {% if page.url == '/' or page.url contains '/features/' %}
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/home.css?v={{ site.time | date: '%s' }}" />
   {% endif %}
+  {% if page.url == '/' %}
+  <!-- The English home page uses the light look of the Flisk family (control.flisk.si, flisk.si): Mona Sans, mint page, green light. -->
+  <link rel="preload" href="{{ site.baseurl }}/assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/home-light.css?v={{ site.time | date: '%s' }}" />
+  {% endif %}
   
   <!-- Flisk Analytics, our own: https://analytics.flisk.si -->
   {% include flisk-analytics.html %}
@@ -192,7 +197,7 @@
 </head>
 {%- comment -%} Inner pages get the Warp-style layer in aw-dark.css; --kicker feeds the "# page / 01" section labels. {%- endcomment -%}
 {%- assign kicker = page.title | default: site.title | split: ' - ' | first | split: ' | ' | first | downcase | replace: "'", "’" | replace: '"', '' %}
-<body{% if page.url != '/' %} class="aw-inner" style="--kicker: '{{ kicker | escape }}'"{% endif %}>
+<body{% if page.url != '/' %} class="aw-inner" style="--kicker: '{{ kicker | escape }}'"{% else %} class="aw-light"{% endif %}>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   {% include navigation.html %}

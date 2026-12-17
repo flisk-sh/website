@@ -2627,3 +2627,7 @@ button.aw-price-cta:disabled { opacity: 0.6; cursor: progress; }
   .aw-home .aw-faq-item summary { font-size: 1rem; }
   .aw-home .aw-faq-a { font-size: 0.9375rem; }
 }
+
+/* Pricing band and form hint (were inline styles on the home page). */
+.aw-pricing-band { background: #0e0e14; }
+.aw-form-hint { font-weight: 400; color: rgba(236, 236, 241, 0.65); }
