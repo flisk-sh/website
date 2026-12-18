@@ -70,5 +70,9 @@ test('every page shows the language switch: translations where they exist, langu
   assert.doesNotMatch(read('_layouts/default.html'), /default: '\/(zh|de|fr)\/'/);
   const css = read('assets/css/style.css');
   assert.match(css, /\.aw-nav-menu-lang/);
-  assert.match(css, /max-width: 1280px\) \{ \.aw-nav-discord-count \{ display: none/, 'the Discord count must not wrap and crowd the bar');
+  // the Discord numbers float in a card under the icon, so they never wrap or crowd the bar
+  const card = css.slice(css.indexOf('.aw-nav-discord-count {'), css.indexOf('}', css.indexOf('.aw-nav-discord-count {')));
+  assert.match(card, /position: absolute/, 'the Discord count must not take space in the bar');
+  assert.match(card, /white-space: nowrap/, 'the Discord count must not wrap');
+  assert.match(css, /\[data-discord\]\.is-live:hover \.aw-nav-discord-count/, 'the Discord count shows on hover');
 });

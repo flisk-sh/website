@@ -510,7 +510,7 @@ if (document.readyState === 'loading') {
     links.forEach((link) => {
       const count = link.querySelector('[data-discord-count]');
       if (count) {
-        count.textContent = online + ' online of ' + total;
+        count.textContent = online + ' online, ' + total + ' members';
         count.hidden = false;
       }
       link.classList.add('is-live');

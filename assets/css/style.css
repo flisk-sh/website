@@ -661,8 +661,6 @@ html {
 .aw-nav-menu-lang a { padding: 0.4rem 0; }
 .aw-nav-menu-lang a[aria-current] { color: #6EE7A0; }
 .aw-nav-menu-lang a[aria-current]::after { content: " \2713"; }
-/* The Discord count wrapped onto three lines and pushed the right-hand buttons off the bar; below 1280px the dot alone says it is live. */
-@media (max-width: 1280px) { .aw-nav-discord-count { display: none !important; } }
 
 .aw-nav-menu-products { left: 0; right: 0; width: auto; max-width: 66rem; margin: 0 auto; }
 .aw-nav-menu a.aw-nav-item { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.4rem 0.35rem; margin: 0 -0.35rem; border-radius: var(--radius); }
@@ -690,10 +688,30 @@ html {
 
 .aw-nav-star:hover { color: #fff; }
 
-/* The header shows the GitHub and Discord marks only: no version, no member count, no blinking dot. */
+/* The header shows the GitHub and Discord marks only: no version, no blinking dot. The Discord
+   numbers (people online, total members, filled by main.js) show in a small card on hover and focus. */
 .aw-nav-version,
-.aw-nav-live,
-.aw-nav-discord-count { display: none; }
+.aw-nav-live { display: none; }
+[data-discord] { position: relative; }
+.aw-nav-discord-count {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 30;
+  display: none;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: #15151a;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+  color: #ececf1;
+  font: 500 0.8125rem/1.2 'Satoshi', system-ui, sans-serif;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+[data-discord].is-live:hover .aw-nav-discord-count:not([hidden]),
+[data-discord].is-live:focus-visible .aw-nav-discord-count:not([hidden]) { display: block; }
 
 .aw-nav-cta {
   display: inline-flex;

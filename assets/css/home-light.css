@@ -373,3 +373,5 @@ body.aw-light .aw-proof { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
 body.aw-light .aw-proof-logos li.is-wide img { height: 2.75rem; max-width: 9rem; }
 body.aw-light .aw-trust-faces a > img,
 body.aw-light .aw-trust-more a { width: 3rem; height: 3rem; }
+
+body.aw-light .aw-nav-discord-count { border-color: var(--line); background: var(--card); box-shadow: 0 12px 30px -12px rgba(16, 37, 31, 0.3); color: var(--ink); }
