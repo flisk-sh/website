@@ -370,8 +370,6 @@ body.aw-light .aw-proof-brands img { height: 1.35rem; filter: brightness(0); opa
   body.aw-light .aw-trust-card { left: 0; transform: none; }
 }
 body.aw-light .aw-proof { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
-body.aw-light .aw-proof-logos li.is-square a { padding: 0; width: 3rem; overflow: hidden; }
-body.aw-light .aw-proof-logos li.is-square img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 36%; }
 body.aw-light .aw-proof-logos li.is-wide img { height: 2.75rem; max-width: 9rem; }
 body.aw-light .aw-trust-faces a > img,
 body.aw-light .aw-trust-more a { width: 3rem; height: 3rem; }
