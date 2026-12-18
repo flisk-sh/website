@@ -41,9 +41,9 @@ if (u.host != location.host || /\.(zip|pdf|dmg|exe|pkg|tgz|gz|csv|xlsx?|mp4)$/i.
 }, true);
 if (navigator.doNotTrack != '1' && !navigator.globalPrivacyControl) {
 var q = [], qp = '', de = document.documentElement, D = function () { return innerWidth < 768 ? 'mobile' : 'desktop'; };
-var M = 0, sp = location.pathname, Y = function () { M = Math.max(M, scrollY + innerHeight); };
-var SF = function () { var H = de.scrollHeight; if (sp && H) { Y(); P({ e: 'scroll', p: sp, v: D(), m: Math.min(1, M / H) }); sp = ''; } };
-RS = function (p) { SF(); sp = p; M = 0; };
+var M = 0, S = -1, sp = !R && location.pathname, Y = function () { M = Math.max(M, scrollY + innerHeight); };
+var SF = function () { var H = de.scrollHeight, m; if (sp && H) { Y(); m = M / H; if (m > S) P({ e: 'scroll', p: sp, v: D(), m: m, f: S }), S = m; } };
+RS = function (p) { SF(); sp = p; M = 0; S = -1; };
 addEventListener('scroll', Y);
 var F = function () { if (q.length) P({ e: 'clicks', p: qp, v: D(), c: q.splice(0) }); };
 addEventListener('click', function (e) {
@@ -51,9 +51,8 @@ var t = e.composedPath()[0], c = C(t, 'a,button,input,label,select,textarea,summ
 if (location.pathname != qp) { F(); qp = location.pathname; }
 var g = C(t, '[data-flisk-event],[data-cta]'), n = g && (g.getAttribute('data-flisk-event') || g.getAttribute('data-cta'));
 if (n && !O['_' + n]) E(n, O['_' + n] = 1);
-if (c) l = c.matches('input,textarea,select,label') ? (c.type || c.tagName).toLowerCase() : (c.getAttribute('aria-label') || c.innerText || c.tagName).replace(/\s+/g, ' ').trim().slice(0, 60);
-else l = t && t.tagName ? t.tagName.toLowerCase() : '';
-var el = c || t, x = C(el, '[id]'), a = c && C(c, 'a[href]'), o = { x: +(e.pageX / (de.scrollWidth || 1)).toFixed(3), y: Math.round(e.pageY), k: c ? 'ctl' : 'dead', t: l, h: de.scrollHeight, w: innerWidth, g: el.tagName, s: x && x.id, n: n };
+l = c ? c.matches('input,textarea,select,label') ? (c.type || c.tagName).toLowerCase() : (c.getAttribute('aria-label') || c.innerText || c.tagName).replace(/\s+/g, ' ').trim().slice(0, 60) : t && t.tagName;
+var el = c || t, x = C(el, '[id]'), a = c && C(c, 'a[href]'), o = { x: e.pageX / de.scrollWidth, y: Math.round(e.pageY), k: c ? 'ctl' : 'dead', t: l, h: de.scrollHeight, w: innerWidth, g: el.tagName, s: x && x.id, n: n };
 if (a) try { a = new URL(a.href); o.a = a.host + a.pathname + a.hash; } catch (x) {}
 if (!c && !el.isContentEditable) o.i = (el.textContent || '').trim().slice(0, 60);
 q.push(o);
