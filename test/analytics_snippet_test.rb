@@ -19,7 +19,7 @@ class AnalyticsSnippetTest < Minitest::Test
   end
 
   def test_click_map_respects_do_not_track_and_global_privacy_control
-    assert_includes source, "navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl"
+    assert_includes source, "navigator.doNotTrack != '1' && !navigator.globalPrivacyControl"
   end
 
   def test_sends_nothing_inside_the_analytics_heatmap_preview
