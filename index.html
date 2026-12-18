@@ -34,16 +34,44 @@ image: /assets/images/flisk-social-card.png?v=2
   <!-- ================= PROOF: who uses it, one quiet block ================= -->
   <section class="aw-proof" id="adopters">
     <div class="aw-wrap">
-      <div class="aw-proof-row">
-        <p class="aw-proof-label">Teams running <span class="aw-mono">flisk up</span> on their own code, <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">listed in ADOPTERS.md</a></p>
-        <ul class="aw-proof-names">
-          <li><a href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener">TubeHaus</a></li>
-          <li><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener">Lekast</a></li>
-          <li><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener">mfin.services</a></li>
-          <li><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener">MakeOffer</a></li>
-          <li><a href="https://redmoon.digital/" target="_blank" rel="noopener">Red Moon Digital</a></li>
-        </ul>
+      <ul class="aw-proof-stats" aria-label="Last 30 days">
+        <li><strong>{{ site.data.flisk.prs_merged_30d }}</strong><span>pull requests merged</span></li>
+        <li><strong>{{ site.data.flisk.releases_30d }}</strong><span>releases shipped</span></li>
+        <li><strong>{{ site.data.flisk.npm_downloads_30d }}</strong><span>npm downloads</span></li>
+      </ul>
+      <p class="aw-proof-note">Last 30 days, all public on <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.npmjs.com/package/@flisk-sh/flisk" target="_blank" rel="noopener">npm</a>.</p>
+
+      <div class="aw-proof-grid">
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">Built in the open by our contributors</p>
+          <ul class="aw-trust-faces" aria-label="Flisk contributors">
+            {%- for c in site.data.contributors limit: 10 %}
+            {%- capture av %}{% if c.avatar contains "http" %}{{ c.avatar }}{% elsif c.avatar %}{{ c.avatar | relative_url }}{% else %}https://avatars.githubusercontent.com/u/{{ c.id }}?s=96&amp;v=4{% endif %}{% endcapture %}
+            <li>
+              <a href="https://github.com/{{ c.login }}" target="_blank" rel="noopener" aria-label="{{ c.name }}, {{ c.commits }} commits">
+                <img src="{{ av }}" width="44" height="44" alt="" loading="lazy" decoding="async">
+              </a>
+              <span class="aw-trust-card" aria-hidden="true">
+                <img src="{{ av }}" width="40" height="40" alt="" loading="lazy">
+                <span><strong>{{ c.name }}</strong><small>{% if c.sub != "" %}{{ c.sub }}, {% endif %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}</small></span>
+              </span>
+            </li>
+            {%- endfor %}
+            <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">Teams running <span class="aw-mono">flisk up</span> on their own code, <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">listed in ADOPTERS.md</a></p>
+          <ul class="aw-proof-logos" aria-label="Adopters">
+            <li style="--logo-bg: #152842"><a href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="28" height="28" loading="lazy"><span>TubeHaus</span></a></li>
+            <li style="--logo-bg: #fff"><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="Lekast" width="110" height="28" loading="lazy"></a></li>
+            <li style="--logo-bg: #3d3d3d"><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="mfin.services" width="49" height="28" loading="lazy"></a></li>
+            <li class="is-square" style="--logo-bg: #9c5b90"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="MakeOffer" width="28" height="28" loading="lazy"></a></li>
+            <li class="is-wide" style="--logo-bg: #331c1c"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="Red Moon Digital" width="54" height="28" loading="lazy"></a></li>
+          </ul>
+        </div>
       </div>
+
       <div class="aw-proof-row">
         <p class="aw-proof-label">Trusted by engineers from</p>
         <ul class="aw-proof-brands">

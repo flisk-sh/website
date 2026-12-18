@@ -299,7 +299,7 @@ body.aw-light .aw-pricing-band { background: var(--tint); }
 body.aw-light .aw-form-hint { color: var(--soft); }
 
 /* The three company marks are white files: show them in ink here. */
-body.aw-light .aw-proof img { filter: brightness(0); opacity: 0.55; }
+body.aw-light .aw-proof-brands img { filter: brightness(0); opacity: 0.6; }
 
 /* The light shows around the window, as on control.flisk.si. */
 body.aw-light .aw-lead-shot::before {
@@ -317,3 +317,61 @@ body.aw-light .aw-lead-shot figcaption a { color: var(--ink); }
   body.aw-light .aw-lead h1 { font-size: 2.75rem !important; }
   body.aw-light .aw-lead-shot::before { top: 20%; bottom: -3rem; height: auto; background-position: 65% 30%; }
 }
+
+/* ---------- Proof under the first screen: numbers, contributors, adopters, employers ---------- */
+body.aw-light .aw-proof { padding: clamp(3.5rem, 6vw, 5.5rem) 1.5rem clamp(3rem, 5vw, 4.5rem); border-top: 0; }
+body.aw-light .aw-proof .aw-wrap { max-width: 80rem; margin-inline: auto; }
+body.aw-light .aw-proof-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+body.aw-light .aw-proof-stats li { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.75rem 1.5rem; }
+body.aw-light .aw-proof-stats li + li { border-left: 1px solid var(--line); }
+body.aw-light .aw-proof-stats strong { color: var(--ink); font: 600 clamp(2.5rem, 4.6vw, 4rem)/1 'Mona Sans', system-ui, sans-serif; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+body.aw-light .aw-proof-stats span { color: var(--soft); font-size: 1rem; }
+body.aw-light .aw-proof-note { margin: 0.9rem 0 0; color: var(--soft); font-size: 0.875rem; }
+body.aw-light .aw-proof-note a { color: var(--ink); }
+
+body.aw-light .aw-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+body.aw-light .aw-proof-cell { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 1px 2px rgba(16, 37, 31, 0.04); }
+body.aw-light .aw-proof-cell .aw-proof-label { flex: none; }
+body.aw-light .aw-proof-label { color: var(--soft); font-size: 0.9375rem; }
+body.aw-light .aw-proof-label a { color: var(--ink); }
+
+/* Contributor faces with a name card on hover and focus */
+body.aw-light .aw-trust-faces { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 0; padding: 0 0 0 0.5rem; list-style: none; }
+body.aw-light .aw-trust-faces li { position: relative; margin-left: -0.5rem; }
+body.aw-light .aw-trust-faces a { display: block; border-radius: 50%; }
+body.aw-light .aw-trust-faces a > img { display: block; width: 2.75rem; height: 2.75rem; border: 2px solid var(--card); border-radius: 50%; background: var(--tint); object-fit: cover; transition: transform 160ms ease; }
+body.aw-light .aw-trust-faces li:hover { z-index: 2; }
+body.aw-light .aw-trust-faces li:hover a > img,
+body.aw-light .aw-trust-faces a:focus-visible > img { transform: translateY(-3px); }
+body.aw-light .aw-trust-faces a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+body.aw-light .aw-trust-more a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid var(--card); border-radius: 50%; background: var(--tint); color: var(--ink); text-decoration: none; }
+body.aw-light .aw-trust-card { position: absolute; bottom: calc(100% + 0.5rem); left: 50%; z-index: 3; display: none; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 12px 30px -12px rgba(16, 37, 31, 0.3); transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
+body.aw-light .aw-trust-card img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+body.aw-light .aw-trust-card strong { display: block; color: var(--ink); font-size: 0.9rem; }
+body.aw-light .aw-trust-card small { display: block; color: var(--soft); font-size: 0.8rem; }
+body.aw-light .aw-trust-faces li:hover .aw-trust-card,
+body.aw-light .aw-trust-faces li:focus-within .aw-trust-card { display: flex; }
+
+/* Adopter logo tiles in their own colours */
+body.aw-light .aw-proof-logos { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+body.aw-light .aw-proof-logos li { background: var(--logo-bg, var(--tint)); border: 1px solid var(--line); border-radius: var(--radius); }
+body.aw-light .aw-proof-logos a { display: flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 0.9rem; color: #fff; font-weight: 700; text-decoration: none; }
+body.aw-light .aw-proof-logos img { display: block; width: auto; height: 1.75rem; max-width: 7rem; object-fit: contain; }
+body.aw-light .aw-proof-logos a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+body.aw-light .aw-proof-row { margin-top: 1.75rem; padding: 0; }
+body.aw-light .aw-proof-brands img { height: 1.35rem; filter: brightness(0); opacity: 0.6; }
+
+@media (max-width: 768px) {
+  body.aw-light .aw-proof-stats { grid-template-columns: minmax(0, 1fr); }
+  body.aw-light .aw-proof-stats li { padding: 1.1rem 0; }
+  body.aw-light .aw-proof-stats li + li { border-left: 0; border-top: 1px solid var(--line); }
+  body.aw-light .aw-proof-grid { grid-template-columns: minmax(0, 1fr); }
+  body.aw-light .aw-trust-card { left: 0; transform: none; }
+}
+body.aw-light .aw-proof { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
+body.aw-light .aw-proof-logos li.is-square a { padding: 0; width: 3rem; overflow: hidden; }
+body.aw-light .aw-proof-logos li.is-square img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 36%; }
+body.aw-light .aw-proof-logos li.is-wide img { height: 2.75rem; max-width: 9rem; }
+body.aw-light .aw-trust-faces a > img,
+body.aw-light .aw-trust-more a { width: 3rem; height: 3rem; }
