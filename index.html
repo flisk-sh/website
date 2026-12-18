@@ -9,141 +9,134 @@ image: /assets/images/flisk-social-card.png?v=2
 ---
 
 
-<div class="aw">
+<div class="aw aw-home">
 
-  <!-- ================= SECTION INDEX (letter keys jump) ================= -->
-  <nav class="aw-index" aria-label="Page sections" data-aw-index>
-    <div class="aw-index-links">
-      {%- assign index_items = "A|paths|Your app,L|agent-loop|Agent loop,H|how-it-works|How it works,R|replaces|Replaces,F|faq|FAQ,P|pricing|Pricing" | split: "," %}
-      {%- for item in index_items %}
-      {%- assign part = item | split: "|" %}
-      <a href="#{{ part[1] }}" data-index-key="{{ part[0] }}" aria-keyshortcuts="{{ part[0] }}"><kbd aria-hidden="true">{{ part[0] }}</kbd>{{ part[2] }}</a>
-      {%- endfor %}
+  <!-- ================= FIRST SCREEN: one headline, one sentence, one command, one real picture ================= -->
+  <section class="aw-lead" id="top">
+    <div class="aw-lead-copy">
+      <h1>Your AI agent runs your app and sees why it broke.</h1>
+      <p class="aw-lead-sub">One command starts your whole app, and Claude Code, Cursor or Codex reads its health and logs.</p>
+      {% include demo-box.html source="hero" compact=true %}
     </div>
-  </nav>
 
-  <!-- ================= HERO: one ask, then show it working ================= -->
-  <section class="aw-hero" id="top">
-    <div class="aw-hero-bg"></div>
-    <div class="aw-hero-wash"></div>
-    <div class="aw-hero-grain"></div>
-
-    <div class="aw-hero-inner aw-hero-grid aw-hero-top">
-      <div class="aw-hero-main">
-      <a class="aw-agents-pill" href="{{ '/agents/' | relative_url }}" data-cta="hero_agents_pill">
-        <span>Works with your agent</span>
-        <span class="aw-agents-pill-icons" aria-label="Claude Code, Codex and Gemini CLI">
-          <svg viewBox="0 0 24 24" aria-hidden="true" style="color:#D97757"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" style="color:#ECECF1"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" style="color:#8E75B2"><path fill="currentColor" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>
-        </span>
-        <span aria-hidden="true">→</span>
+    <figure class="aw-lead-shot">
+      <a class="aw-lead-window" href="#play" data-cta="hero_picture">
+        <span class="aw-lead-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <picture>
+          <source media="(max-width: 700px)" srcset="{{ '/assets/img/home/agent-answer-phone.webp' | relative_url }}" width="700" height="1092">
+          <img src="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }}" srcset="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }} 1360w, {{ '/assets/img/home/fliskos-agent-2720.webp' | relative_url }} 2720w" sizes="(max-width: 1328px) calc(100vw - 3rem), 1280px" width="2720" height="1600" alt="FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json" fetchpriority="high">
+        </picture>
       </a>
-      <h1>Your AI agent runs your app and <span class="aw-accent">sees why it broke</span>.</h1>
-      <p class="aw-hero-sub">One command starts every service and database from your Compose file. Your agent reads the logs itself, so you stop pasting stack traces.</p>
-      <a class="aw-btn aw-btn-solid aw-hero-phone" href="{{ '/sandbox/' | relative_url }}" data-cta="hero_sandbox_phone">See it run, no install</a>
-      <ol class="aw-loop" aria-label="How Flisk works">
-        <li>You save a file</li>
-        <li>Flisk updates its container</li>
-        <li>You see it live on your laptop</li>
-        <li class="aw-loop-back">Your AI agent can read errors and fix them</li>
-      </ol>
-      </div>
-      <div class="aw-hero-side">
-      {% include demo-box.html source="hero" %}
-      <p class="aw-hero-status">Free, MIT licensed, not a deploy tool. <a href="https://github.com/flisk-sh/flisk-cli" target="_blank" rel="noopener" data-cta="hero_github">Source</a></p>
-      </div>
-    </div>
+      <figcaption>A real Claude Code run in FliskOS, the Flisk console, on sample data. <a href="{{ '/docs/claims/' | relative_url }}#console">How it was captured</a></figcaption>
+    </figure>
+  </section>
 
-    <!-- ================= TRUST: real contributors and adopters, first screen ================= -->
-    <div class="aw-hero-inner aw-trust">
-      <div class="aw-trust-people">
-        <ul class="aw-trust-faces" aria-label="Flisk contributors">
-          {%- for c in site.data.contributors limit: 10 %}
-          <li>
-            <a href="https://github.com/{{ c.login }}" target="_blank" rel="noopener" aria-label="{{ c.name }}, {{ c.commits }} commits">
-              <img src="{% if c.avatar contains "http" %}{{ c.avatar }}{% elsif c.avatar %}{{ c.avatar | relative_url }}{% else %}https://avatars.githubusercontent.com/u/{{ c.id }}?s=96&amp;v=4{% endif %}" width="44" height="44" alt="" decoding="async">
-            </a>
-            <span class="aw-trust-card" aria-hidden="true">
-              <img src="{% if c.avatar contains "http" %}{{ c.avatar }}{% elsif c.avatar %}{{ c.avatar | relative_url }}{% else %}https://avatars.githubusercontent.com/u/{{ c.id }}?s=96&amp;v=4{% endif %}" width="40" height="40" alt="" loading="lazy">
-              <span><strong>{{ c.name }}</strong><small>{% if c.sub != "" %}{{ c.sub }}, {% endif %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}</small></span>
-            </span>
-          </li>
-          {%- endfor %}
-          <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </div>
-      <div class="aw-trust-teams">
-        <p>Teams running <span class="aw-mono">flisk up</span> on their own code <a class="aw-trust-all" href="#adopters">All adopters <span aria-hidden="true">↓</span></a></p>
-        <ul aria-label="Adopters">
-          <li style="--logo-bg: #152842; --logo-fit: contain"><a class="aw-trust-named" href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="28" height="28"><span>TubeHaus</span></a></li>
-          <li style="--logo-bg: #fff; --logo-fit: contain"><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="Lekast" width="110" height="28"></a></li>
-          <li style="--logo-bg: #3d3d3d; --logo-fit: contain"><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="mfin.services" width="49" height="28"></a></li>
-          <li style="--logo-bg: #9c5b90; --logo-fit: cover; --logo-pos: 50% 36%"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="MakeOffer" width="28" height="28"></a></li>
-          <li style="--logo-bg: #331c1c; --logo-fit: contain"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="Red Moon Digital" width="54" height="28"></a></li>
-        </ul>
-      </div>
-      <ul class="aw-trust-stats" aria-label="Last 30 days">
-        <li><strong class="aw-mono">{{ site.data.flisk.prs_merged_30d }}</strong><span>pull requests merged</span></li>
-        <li><strong class="aw-mono">{{ site.data.flisk.releases_30d }}</strong><span>releases shipped</span></li>
-        <li><strong class="aw-mono">{{ site.data.flisk.npm_downloads_30d }}</strong><span>npm downloads</span></li>
-        <li class="aw-trust-stats-note"><span>Last 30 days, all public on <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.npmjs.com/package/@flisk-sh/flisk" target="_blank" rel="noopener">npm</a></span></li>
+  <!-- ================= PROOF: who uses it, one quiet block ================= -->
+  <section class="aw-proof" id="adopters">
+    <div class="aw-wrap">
+      <ul class="aw-proof-stats" aria-label="Last 30 days">
+        <li><strong>{{ site.data.flisk.prs_merged_30d }}</strong><span>pull requests merged</span></li>
+        <li><strong>{{ site.data.flisk.releases_30d }}</strong><span>releases shipped</span></li>
+        <li><strong>{{ site.data.flisk.npm_downloads_30d }}</strong><span>npm downloads</span></li>
       </ul>
-    </div>
+      <p class="aw-proof-note">Last 30 days, all public on <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.npmjs.com/package/@flisk-sh/flisk" target="_blank" rel="noopener">npm</a>.</p>
 
-    <!-- ================= STAGE: the product itself, clickable, in the first screen ================= -->
-    <div class="aw-employers-bar" aria-label="Trusted by engineers from Bloomberg, Microsoft and Oracle">
-      <span class="aw-employers-label">Trusted by engineers from</span>
-      <div class="aw-employers-rows">
-      <div class="aw-employers-carousel">
-        <ul class="aw-employers-track"><li class="aw-emp-brand"><img src="{{ '/assets/img/employers/bloomberg.svg' | relative_url }}" alt="Bloomberg"></li><li class="aw-emp-brand"><img src="{{ '/assets/img/employers/microsoft.svg' | relative_url }}" alt="Microsoft"></li><li class="aw-emp-brand"><img src="{{ '/assets/img/employers/oracle.svg' | relative_url }}" alt="Oracle"></li><li class="aw-emp-brand"><img src="{{ '/assets/img/employers/bloomberg.svg' | relative_url }}" alt="Bloomberg"></li><li class="aw-emp-brand"><img src="{{ '/assets/img/employers/microsoft.svg' | relative_url }}" alt="Microsoft"></li><li class="aw-emp-brand"><img src="{{ '/assets/img/employers/oracle.svg' | relative_url }}" alt="Oracle"></li><li class="aw-emp-brand" aria-hidden="true"><img src="{{ '/assets/img/employers/bloomberg.svg' | relative_url }}" alt=""></li><li class="aw-emp-brand" aria-hidden="true"><img src="{{ '/assets/img/employers/microsoft.svg' | relative_url }}" alt=""></li><li class="aw-emp-brand" aria-hidden="true"><img src="{{ '/assets/img/employers/oracle.svg' | relative_url }}" alt=""></li><li class="aw-emp-brand" aria-hidden="true"><img src="{{ '/assets/img/employers/bloomberg.svg' | relative_url }}" alt=""></li><li class="aw-emp-brand" aria-hidden="true"><img src="{{ '/assets/img/employers/microsoft.svg' | relative_url }}" alt=""></li><li class="aw-emp-brand" aria-hidden="true"><img src="{{ '/assets/img/employers/oracle.svg' | relative_url }}" alt=""></li></ul>
+      <div class="aw-proof-grid">
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">Built in the open by our contributors</p>
+          <ul class="aw-trust-faces" aria-label="Flisk contributors">
+            {%- for c in site.data.contributors limit: 10 %}
+            {%- capture av %}{% if c.avatar contains "http" %}{{ c.avatar }}{% elsif c.avatar %}{{ c.avatar | relative_url }}{% else %}https://avatars.githubusercontent.com/u/{{ c.id }}?s=96&amp;v=4{% endif %}{% endcapture %}
+            <li>
+              <a href="https://github.com/{{ c.login }}" target="_blank" rel="noopener" aria-label="{{ c.name }}, {{ c.commits }} commits">
+                <img src="{{ av }}" width="44" height="44" alt="" loading="lazy" decoding="async">
+              </a>
+              <span class="aw-trust-card" aria-hidden="true">
+                <img src="{{ av }}" width="40" height="40" alt="" loading="lazy">
+                <span><strong>{{ c.name }}</strong><small>{% if c.sub != "" %}{{ c.sub }}, {% endif %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}</small></span>
+              </span>
+            </li>
+            {%- endfor %}
+            <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="All contributors on GitHub"><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">Teams running <span class="aw-mono">flisk up</span> on their own code, <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">listed in ADOPTERS.md</a></p>
+          <ul class="aw-proof-logos" aria-label="Adopters">
+            <li style="--logo-bg: #152842"><a href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="28" height="28" loading="lazy"><span>TubeHaus</span></a></li>
+            <li style="--logo-bg: #fff"><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="Lekast" width="110" height="28" loading="lazy"></a></li>
+            <li style="--logo-bg: #3d3d3d"><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="mfin.services" width="49" height="28" loading="lazy"></a></li>
+            <li style="--logo-bg: #8a4c7f"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer-mark.png' | relative_url }}" alt="" width="28" height="28" loading="lazy"><span>MakeOffer</span></a></li>
+            <li class="is-wide" style="--logo-bg: #331c1c"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="Red Moon Digital" width="54" height="28" loading="lazy"></a></li>
+          </ul>
+        </div>
       </div>
-      <div class="aw-employers-carousel">
-        <ul class="aw-employers-track aw-employers-logos" aria-label="Adopters"><li class="aw-emp-name"><a href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="24" height="24">TubeHaus</a></li><li class="aw-emp-name"><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="" width="24" height="24">Lekast</a></li><li class="aw-emp-name"><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="" width="24" height="24">MFin Services</a></li><li class="aw-emp-name"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="" width="24" height="24">MakeOffer</a></li><li class="aw-emp-name"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="" width="24" height="24">Red Moon Digital</a></li><li class="aw-emp-name"><a href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="24" height="24">TubeHaus</a></li><li class="aw-emp-name"><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="" width="24" height="24">Lekast</a></li><li class="aw-emp-name"><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="" width="24" height="24">MFin Services</a></li><li class="aw-emp-name"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="" width="24" height="24">MakeOffer</a></li><li class="aw-emp-name"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="" width="24" height="24">Red Moon Digital</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://github.com/biolend83/tubehaus" tabindex="-1"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="24" height="24">TubeHaus</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://www.linkedin.com/company/lekast/" tabindex="-1"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="" width="24" height="24">Lekast</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://medium.com/@mfin.services" tabindex="-1"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="" width="24" height="24">MFin Services</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://www.linkedin.com/company/makeofferio" tabindex="-1"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="" width="24" height="24">MakeOffer</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://redmoon.digital/" tabindex="-1"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="" width="24" height="24">Red Moon Digital</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://github.com/biolend83/tubehaus" tabindex="-1"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="24" height="24">TubeHaus</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://www.linkedin.com/company/lekast/" tabindex="-1"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="" width="24" height="24">Lekast</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://medium.com/@mfin.services" tabindex="-1"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="" width="24" height="24">MFin Services</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://www.linkedin.com/company/makeofferio" tabindex="-1"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="" width="24" height="24">MakeOffer</a></li><li class="aw-emp-name" aria-hidden="true"><a href="https://redmoon.digital/" tabindex="-1"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="" width="24" height="24">Red Moon Digital</a></li></ul>
-      </div>
+
+      <div class="aw-proof-row">
+        <p class="aw-proof-label">Trusted by engineers from</p>
+        <ul class="aw-proof-brands">
+          <li><img src="{{ '/assets/img/employers/bloomberg.svg' | relative_url }}" alt="Bloomberg" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/employers/microsoft.svg' | relative_url }}" alt="Microsoft" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/employers/oracle.svg' | relative_url }}" alt="Oracle" loading="lazy"></li>
+        </ul>
       </div>
     </div>
-    <style>
-      .aw-employers-bar{position:relative;left:50%;margin-left:-50vw;width:100vw;height:100px;flex:none;display:flex;align-items:center;gap:28px;padding:0 24px;box-sizing:border-box;background:rgba(10,10,14,.72);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.08)}
-      .aw-employers-label{flex:none;font-size:14px;opacity:.7;white-space:nowrap}
-      .aw-employers-carousel{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-      .aw-employers-track{display:flex;gap:64px;list-style:none;margin:0;padding:0;width:max-content;animation:aw-emp 30s linear infinite}
-      .aw-employers-track li{font-weight:700;opacity:.85;white-space:nowrap}
-      .aw-employers-rows{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-      .aw-employers-bar .aw-employers-carousel{flex:none}
-      .aw-employers-track li{font-size:20px}
-      .aw-employers-logos{gap:16px;animation-direction:reverse}
-      .aw-employers-logos li.aw-emp-logo{display:block;height:34px;background:none;padding:0 4px;opacity:1}
-      .aw-employers-logos li.aw-emp-logo a{display:block;height:100%}
-      .aw-employers-logos img{height:100%;width:auto;display:block;object-fit:var(--logo-fit,contain);object-position:var(--logo-pos,50% 50%)}
-      .aw-employers-logos li.aw-emp-logo .aw-trust-named span{margin-left:6px}
-      .aw-employers-track li.aw-emp-brand{display:flex;align-items:center;height:34px}
-      .aw-employers-track li.aw-emp-brand img{height:22px;width:auto;display:block;filter:grayscale(1) brightness(0) invert(1);opacity:.6}
-      .aw-employers-logos li.aw-emp-logo img{filter:grayscale(1) brightness(0) invert(1);opacity:.6}
-      .aw-employers-logos li.aw-emp-logo a.aw-trust-named{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:600 14px/1 system-ui,sans-serif;white-space:nowrap}
-      .aw-employers-logos li.aw-emp-logo a.aw-trust-named img{height:26px;width:26px;flex:none}
-      .aw-employers-logos li.aw-emp-name{display:flex;align-items:center;height:34px}
-      .aw-employers-logos li.aw-emp-name a{color:#fff;opacity:.6;text-decoration:none;font:600 18px/1 system-ui,sans-serif;white-space:nowrap}
-      .aw-employers-logos li.aw-emp-name a{display:inline-flex;align-items:center;gap:8px}
-      .aw-employers-logos li.aw-emp-name img{width:24px;height:24px;flex:none;object-fit:contain;background:#1c1c22;border-radius:var(--radius);filter:grayscale(1);opacity:.8}
-      @keyframes aw-emp{to{transform:translateX(-50%)}}
-      @media (max-width:600px){.aw-employers-label{display:none}}
-    </style>
-    <div class="aw-hero-inner aw-stage" data-tabs data-stage>
+  </section>
+
+  <!-- ================= START, CHECK, FIX: the headline's three verbs, each with its proof and its commands ================= -->
+  <section class="aw-section aw-loop" id="agent-loop">
+    <div id="how-it-works" class="aw-anchor-target"></div>
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Start it. Check it. Fix it.</h2>
+        <p>The same three jobs, from your terminal or from your agent.</p>
+      </div>
+
+      <div class="aw-loop-wrap">
+      {%- for row in site.data.loop.rows %}
+      <article class="aw-loop-row" data-tabs>
+        <div class="aw-loop-copy">
+          <h3><span class="aw-accent">{{ row.verb }}</span> {{ row.title }}</h3>
+          <p class="aw-loop-proof">{{ row.proof | replace: "%COMPOSE_IMPORT_TIME%", site.data.flisk.compose_import_time }} <a href="{{ row.link_href | relative_url }}">{{ row.link_text }}</a></p>
+        </div>
+        <div class="aw-loop-box">
+          <div class="aw-loop-tabs" role="tablist" aria-label="{{ row.verb }} features">
+            {%- for f in row.features %}
+            <button type="button" role="tab" class="aw-loop-tab{% if forloop.first %} is-active{% endif %}" id="aw-loop-tab-{{ row.id }}-{{ f.id }}" aria-controls="aw-loop-{{ row.id }}-{{ f.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-cta="loop_{{ row.id }}_{{ f.id }}">{{ f.tab }}</button>
+            {%- endfor %}
+          </div>
+          <div class="aw-loop-panels">
+            {%- for f in row.features %}
+            <div class="aw-loop-panel" role="tabpanel" id="aw-loop-{{ row.id }}-{{ f.id }}" aria-labelledby="aw-loop-tab-{{ row.id }}-{{ f.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+              <p>{{ f.text }}</p>
+              <pre class="aw-code aw-mono">{{ f.code | escape }}</pre>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+      </article>
+      {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLAY: the same bug, clickable ================= -->
+  <section class="aw-section aw-play" id="play">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Follow the bug yourself.</h2>
+        <p>Open the failing app, read its logs and apply the fix, right here in your browser.</p>
+      </div>
+    <div class="aw-stage" data-tabs data-stage>
       <div class="aw-stage-chrome">
         <span class="aw-stage-lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="aw-stage-address"><span data-stage-host>FliskOS</span><a href="https://os.flisk.si/" target="_blank" rel="noopener" data-stage-open data-cta="stage_open">Open <span aria-hidden="true">↗</span></a></span>
-        <span class="aw-stage-live">Try it here</span>
       </div>
       <div class="aw-stage-bar">
-        <div class="aw-stage-tabs" role="tablist" aria-label="Flisk products you can try here">
+        <div class="aw-stage-tabs" role="tablist" aria-label="Ways to try Flisk here">
           <button type="button" role="tab" class="aw-stage-tab is-active" id="aw-stage-tab-console" aria-controls="aw-stage-console" aria-selected="true" data-stage-host-name="FliskOS" data-stage-url="https://os.flisk.si/" data-cta="stage_console"><img src="{{ '/assets/img/products/fliskos.svg' | relative_url }}" alt="" width="18" height="18">FliskOS</button>
           <button type="button" role="tab" class="aw-stage-tab" id="aw-stage-tab-terminal" aria-controls="aw-stage-terminal" aria-selected="false" tabindex="-1" data-stage-host-name="Flisk CLI" data-stage-url="{{ '/docs/quickstart/' | relative_url }}" data-cta="stage_terminal"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="18" height="18">Flisk CLI</button>
-          {%- for embed in site.data.stage.embeds %}
-          <button type="button" role="tab" class="aw-stage-tab" id="aw-stage-tab-{{ embed.id }}" aria-controls="aw-stage-{{ embed.id }}" aria-selected="false" tabindex="-1" data-stage-host-name="{{ embed.host }}" data-stage-url="{{ embed.url }}" data-cta="stage_{{ embed.id }}"><img src="{{ '/assets/img/products/' | append: embed.icon | append: '.svg' | relative_url }}" alt="" width="18" height="18">{{ embed.tab }}</button>
-          {%- endfor %}
         </div>
-        <a class="aw-stage-more" href="https://flisk.si/" data-cta="stage_all_products">All products <span aria-hidden="true">→</span></a>
       </div>
 
       <!-- The real FliskOS frontend (console/, copied from flisk-sh/fliskos) answering from sample data; see /docs/claims/#console. -->
@@ -156,17 +149,9 @@ image: /assets/images/flisk-social-card.png?v=2
           <button type="button" data-stage-step="fix" data-cta="stage_step_fix">Apply the fix</button>
           <button type="button" class="aw-stage-reset" data-stage-step="reset" data-cta="stage_step_reset">Start over</button>
         </div>
-        <iframe class="aw-stage-frame" src="{{ '/console/' | relative_url }}?v={{ site.time | date: '%s' }}" title="FliskOS, the desktop console for Flisk projects, with sample data" data-stage-frame></iframe>
+        <iframe class="aw-stage-frame" loading="lazy" src="{{ '/console/' | relative_url }}?v={{ site.time | date: '%s' }}" title="FliskOS, the desktop console for Flisk projects, with sample data" data-stage-frame></iframe>
         <p class="aw-try-note">This is the real FliskOS interface with sample data. Nothing starts on your machine and nothing leaves your browser. <a href="{{ '/docs/claims/' | relative_url }}#console">How it was made</a></p>
       </div>
-
-      {%- for embed in site.data.stage.embeds %}
-      <!-- A live Flisk site in the window. It loads the first time its tab is opened (data-src), so the homepage stays light. -->
-      <div class="aw-stage-panel" role="tabpanel" id="aw-stage-{{ embed.id }}" aria-labelledby="aw-stage-tab-{{ embed.id }}" hidden>
-        <iframe class="aw-stage-frame aw-stage-site" data-src="{{ embed.url }}" title="{{ embed.tab }}, live at {{ embed.host }}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <p class="aw-try-note">{{ embed.note }} <a href="{{ embed.url }}" target="_blank" rel="noopener">Open {{ embed.host }} <span aria-hidden="true">↗</span></a></p>
-      </div>
-      {%- endfor %}
 
       <div class="aw-stage-panel aw-stage-terminal" role="tabpanel" id="aw-stage-terminal" aria-labelledby="aw-stage-tab-terminal" hidden>
       <!-- Real output, not a mock-up. Scene 1: the published CLI's local-process demo. Scene 2: flisk import on a one-service
@@ -261,6 +246,7 @@ image: /assets/images/flisk-social-card.png?v=2
       </aside>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- ================= PATHS: from the demo to the visitor's own app ================= -->
@@ -311,91 +297,6 @@ flisk connect claude{% endcapture %}
     </div>
   </section>
 
-  <!-- ================= START, CHECK, FIX: the headline's three verbs, each with its proof and its commands ================= -->
-  <section class="aw-section aw-loop" id="agent-loop">
-    <div id="how-it-works" class="aw-anchor-target"></div>
-    <div class="aw-wrap">
-      <div class="aw-head">
-        <h2>Start it. Check it. Fix it.</h2>
-        <p>The same three jobs, from your terminal or from your agent.</p>
-      </div>
-
-      <div class="aw-loop-wrap">
-      {%- for row in site.data.loop.rows %}
-      <article class="aw-loop-row{% if forloop.index == 2 %} is-flipped{% endif %}" data-tabs>
-        <div class="aw-loop-copy">
-          <h3><span class="aw-accent">{{ row.verb }}</span> {{ row.title }}</h3>
-          <p class="aw-loop-proof">{{ row.proof | replace: "%COMPOSE_IMPORT_TIME%", site.data.flisk.compose_import_time }} <a href="{{ row.link_href | relative_url }}">{{ row.link_text }}</a></p>
-          <div class="aw-loop-tabs" role="tablist" aria-label="{{ row.verb }} features">
-            {%- for f in row.features %}
-            <button type="button" role="tab" class="aw-loop-tab{% if forloop.first %} is-active{% endif %}" id="aw-loop-tab-{{ row.id }}-{{ f.id }}" aria-controls="aw-loop-{{ row.id }}-{{ f.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-cta="loop_{{ row.id }}_{{ f.id }}">{{ f.tab }}</button>
-            {%- endfor %}
-          </div>
-        </div>
-        <div class="aw-loop-panels">
-          {%- for f in row.features %}
-          <div class="aw-loop-panel" role="tabpanel" id="aw-loop-{{ row.id }}-{{ f.id }}" aria-labelledby="aw-loop-tab-{{ row.id }}-{{ f.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
-            <p>{{ f.text }}</p>
-            <pre class="aw-code aw-mono">{{ f.code | escape }}</pre>
-          </div>
-          {%- endfor %}
-        </div>
-      </article>
-      {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ADOPTERS (Social proof) ================= -->
-  <section class="aw-section aw-adopters" id="adopters">
-    <div class="aw-wrap aw-adopters-grid">
-      <div class="aw-adopters-intro">
-        <span class="aw-adopters-eyebrow aw-mono">Adopters</span>
-        <h2>Who uses Flisk</h2>
-        <p>Teams that run <span class="aw-mono">flisk up</span> on their own code. Listed with their consent in <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">ADOPTERS.md</a>.</p>
-        <div class="aw-adopters-count"><span class="aw-mono">5</span> teams listed</div>
-      </div>
-
-      <ul class="aw-adopter-list">
-        <li>
-          <a class="aw-adopter-row" href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener">
-            <span class="aw-adopter-logo"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="56" height="56" loading="lazy"></span>
-            <span class="aw-adopter-name">TubeHaus</span>
-            <span class="aw-adopter-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="aw-adopter-row" href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener">
-            <span class="aw-adopter-logo"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="" width="221" height="56" loading="lazy"></span>
-            <span class="aw-adopter-name">Lekast</span>
-            <span class="aw-adopter-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="aw-adopter-row" href="https://medium.com/@mfin.services" target="_blank" rel="noopener">
-            <span class="aw-adopter-logo"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="" width="98" height="56" loading="lazy"></span>
-            <span class="aw-adopter-name">mfin.services</span>
-            <span class="aw-adopter-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="aw-adopter-row" href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener">
-            <span class="aw-adopter-logo"><img src="{{ '/assets/img/adopters/makeoffer.png' | relative_url }}" alt="" width="56" height="56" loading="lazy"></span>
-            <span class="aw-adopter-name">MakeOffer</span>
-            <span class="aw-adopter-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="aw-adopter-row" href="https://redmoon.digital/" target="_blank" rel="noopener">
-            <span class="aw-adopter-logo"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="" width="107" height="56" loading="lazy"></span>
-            <span class="aw-adopter-name">Red Moon Digital</span>
-            <span class="aw-adopter-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ================= LIMITS: the bad news, stated where the decision is made. Every line points at the file that says it. ================= -->
   <section class="aw-section aw-limits" id="limits">
     <div class="aw-wrap">
@@ -411,12 +312,12 @@ flisk connect claude{% endcapture %}
         <li><strong>No outside security audit.</strong> What was checked, and what was not, is listed line by line. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Assurance case</a></li>
         <li><strong>Two maintainers, no paid support.</strong> Fixes go into the latest release. We aim to reply within one working day. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">What to expect</a></li>
       </ul>
-      <p class="aw-hero-status">Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.</p>
+      <p class="aw-limits-status">Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.</p>
       <p class="aw-bench-share">Curious how fast it is? <a href="{{ '/docs/claims/' | relative_url }}">See the measured numbers</a> or <a href="https://github.com/flisk-sh/flisk-cli/discussions/categories/show-and-tell" target="_blank" rel="noopener">share yours ↗</a></p>
     </div>
   </section>
 
-  <!-- ================= FAQ — plain list with [+] / [−] toggles (after warp.dev) ================= -->
+  <!-- ================= FAQ: plain list with + and - toggles ================= -->
   <section class="aw-section aw-faq" id="faq">
     <div class="aw-wrap">
       <div class="aw-head">
@@ -451,14 +352,14 @@ flisk connect claude{% endcapture %}
         </details>
         <details class="aw-faq-item">
           <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Is {{ site.data.flisk.scale_plain }} services locally realistic?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
-          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">the fixture</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1–L4 layers are reused in rebuilds. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
+          <div class="aw-faq-a">As a boot test, yes: this generated <code>/health</code> fixture has {{ site.data.flisk.scale_plain }} small generated services (about 20 lines each) that all became healthy through Traefik in {{ site.data.flisk.erp_boot_seconds }} s on a clean CI runner, images built from scratch (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">the fixture</a>). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1 to L4 layers are reused in rebuilds. The discovery daemon regenerates only what changed. Our daily driver is a {{ site.data.flisk.demo_services }}-service stack on a {{ site.data.flisk.machine }}; the same engine runs a {{ site.data.flisk.monorepo_services }}-service monorepo every day.</div>
         </details>
       </div>
     </div>
   </section>
 
   <!-- ================= PRICING (Action) ================= -->
-  <section class="aw-section" id="pricing" style="background: #0e0e14;">
+  <section class="aw-section aw-pricing-band" id="pricing">
     <div id="replaces" class="aw-anchor-target"></div>
     <div class="aw-wrap">
       <div class="aw-head aw-head-center">
@@ -552,13 +453,13 @@ flisk connect claude{% endcapture %}
       <details class="aw-license" data-license>
         <summary class="aw-btn aw-btn-ghost" data-cta="license_open">Request a license</summary>
       <form class="aw-form" onsubmit="handleLicenseSubmit(event); return false;">
-        <label for="waitlist-email">Your email <span style="font-weight: 400; color: rgba(236,236,241,0.65);">(required — it's the only way we can send your key or reply)</span></label>
+        <label for="waitlist-email">Your email <span class="aw-form-hint">(required: it's the only way we can send your key or reply)</span></label>
         <input type="email" id="waitlist-email" placeholder="you@company.com" required />
 
         <label>Which license do you want?</label>
         <div class="aw-features">
-          <label><input type="radio" name="license-plan" class="plan-radio" value="Premium — ${{ site.data.flisk.team_price }}/dev/month, up to {{ site.data.flisk.premium_project_limit }} project IDs per key" checked /> Premium — ${{ site.data.flisk.team_price }}/dev/mo</label>
-          <label><input type="radio" name="license-plan" class="plan-radio" value="Enterprise — custom pricing, unlimited project IDs, SSO/audit logs/air-gapped/SLA" /> Enterprise — custom</label>
+          <label><input type="radio" name="license-plan" class="plan-radio" value="Premium — ${{ site.data.flisk.team_price }}/dev/month, up to {{ site.data.flisk.premium_project_limit }} project IDs per key" checked /> Premium, ${{ site.data.flisk.team_price }}/dev/mo</label>
+          <label><input type="radio" name="license-plan" class="plan-radio" value="Enterprise — custom pricing, unlimited project IDs, SSO/audit logs/air-gapped/SLA" /> Enterprise, custom</label>
         </div>
 
         <label>Which features interest you?</label>
@@ -571,9 +472,9 @@ flisk connect claude{% endcapture %}
         </div>
 
         <button type="submit" class="aw-btn aw-btn-solid" id="waitlist-submit-btn">Request my license →</button>
-        <p class="aw-form-note">Free needs no license key — install and run <span class="aw-mono">flisk up</span>. Premium/Enterprise requests are submitted directly — no mail client needed, no spam, unsubscribe anytime.</p>
+        <p class="aw-form-note">Free needs no license key: install and run <span class="aw-mono">flisk up</span>. Premium/Enterprise requests are submitted directly, no mail client needed, no spam, unsubscribe anytime.</p>
         <div class="aw-form-note aw-issued-key" id="waitlist-request-received" style="display:none;">
-          Request received — we'll follow up by email. Thanks for your interest in Flisk!
+          Request received. We'll follow up by email. Thanks for your interest in Flisk!
         </div>
         <p class="aw-form-note aw-inline-error" id="waitlist-inline-error" style="display:none;"></p>
         <p class="aw-form-note aw-mailto-fallback" id="waitlist-mailto-fallback" style="display:none;">
@@ -593,53 +494,10 @@ flisk connect claude{% endcapture %}
       {% include demo-box.html source="final" %}
     </div>
   </section>
-
-  <a class="aw-phone-bar" href="{{ '/sandbox/' | relative_url }}" data-phone-bar data-cta="phone_bar_sandbox" hidden>Watch the tour in your browser</a>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 <script>
-// Runs after the deferred GSAP scripts have loaded.
 document.addEventListener('DOMContentLoaded', function () {
-function startWhenNearViewport(target, start, options) {
-  if (!target) return;
-  options = options || {};
-  var started = false;
-  var rootMargin = options.rootMargin || '220px 0px';
-  var timeout = options.timeout || 1800;
-  var observer = null;
-  var fallbackTimer = null;
-
-  function run() {
-    if (started) return;
-    started = true;
-    window.clearTimeout(fallbackTimer);
-    window.removeEventListener('scroll', check, { passive: true });
-    window.removeEventListener('resize', check);
-    if (observer) observer.disconnect();
-    start();
-  }
-
-  function check() {
-    var rect = target.getBoundingClientRect();
-    var buffer = Math.max(window.innerHeight * 0.32, 220);
-    if (rect.top < window.innerHeight + buffer && rect.bottom > -buffer) run();
-  }
-
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(function (entries) {
-      if (entries.some(function (entry) { return entry.isIntersecting; })) run();
-    }, { threshold: 0.01, rootMargin: rootMargin });
-    observer.observe(target);
-  }
-
-  window.addEventListener('scroll', check, { passive: true });
-  window.addEventListener('resize', check);
-  requestAnimationFrame(check);
-  fallbackTimer = window.setTimeout(run, timeout);
-}
-
 /* ROI calculator */
 function calcRoi() {
   var devs = parseInt(document.getElementById('roi-devs').value, 10);
@@ -872,40 +730,6 @@ document.querySelectorAll('.aw-acc-item').forEach(function (item) {
     item.classList.add('is-open');
   });
 });
-
-/* GSAP motion (skipped under prefers-reduced-motion) */
-var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!REDUCED_MOTION && window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* Hero entrance */
-  /* The h1 is the LCP element: keep it visible from the first paint instead of fading it in. */
-  gsap.from('.aw-hero-sub', { y: 40, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.35 });
-  gsap.from('.aw-try', { x: 40, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.4 });
-  gsap.to('.aw-hero-bg', {
-    scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '.aw-hero', start: 'top top', end: 'bottom top', scrub: true }
-  });
-
-  /* Pricing rise-in */
-  gsap.from('.aw-price-card', {
-    y: 60, opacity: 0, stagger: 0.12, duration: 0.9, ease: 'power3.out',
-    scrollTrigger: { trigger: '.aw-pricing-grid', start: 'top 80%' }
-  });
-} else {
-  document.documentElement.classList.add('aw-motion-fallback');
-  document.querySelectorAll('.aw-price-card').forEach(function (el, i) {
-    el.style.setProperty('--aw-delay', Math.min(i * 70, 420) + 'ms');
-    startWhenNearViewport(el, function () {
-      el.classList.add('is-motion-visible');
-    }, { rootMargin: '180px 0px', timeout: 900 + i * 20 });
-  });
-  if (REDUCED_MOTION) {
-    document.querySelectorAll('.aw-price-card').forEach(function (el) {
-      el.classList.add('is-motion-visible');
-    });
-  }
-}
 
 window.handleLicenseSubmit = handleLicenseSubmit;
 });

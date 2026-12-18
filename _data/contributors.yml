@@ -1,7 +1,7 @@
 # Real GitHub contributors to flisk-sh/flisk.
 # Source: gh api repos/flisk-sh/flisk/contributors (type User, minus the claude account) and
 # gh api users/<login> for name, company and location, fetched 2026-11-13.
-# The homepage trust band shows the first 10.
+# The homepage shows the first 10 under the first screen (#adopters).
 # Order: the 10 outside contributors with the most merged PRs (flisk-sh/flisk Hall of fame, issue 1799) first, then the rest. An optional avatar replaces the GitHub photo.
 - { id: 73680894, login: "sunny-kavixo", name: "Putluru Sandeep", sub: "Sunny AI Solutions", commits: 101 }
 - { id: 179229555, login: "AK-Lmn", name: "AK-Lmn", sub: "Flisk team", commits: 70, avatar: "https://cdn.discordapp.com/avatars/1531899075354558615/51c17af2abd78c8a0175fed07e232c0f.png?size=96" }

@@ -477,55 +477,6 @@ function initRecentlyShipped() {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Section index — scroll behaviour honours the live motion preference.
-//
-// Problem (before this fix):
-//   `window.matchMedia('(prefers-reduced-motion: reduce)').matches` was read
-//   inside the keydown handler on every keypress, which is correct for the
-//   keyboard path but the `scrollIntoView` call always used `behavior: 'smooth'`
-//   before the preference check was added.  More critically, there was no
-//   link between the global reducedMotionMQ object and this function, so a
-//   runtime preference change had no effect on the scroll behaviour used here.
-//
-// Fix:
-//   The keydown handler reads `prefersReducedMotion()` from the shared MQ
-//   object instead of creating a new one, so it always reflects the live value.
-// ---------------------------------------------------------------------------
-function initSectionIndex() {
-  const bar = document.querySelector('[data-aw-index]');
-  const hero = document.querySelector('.aw-hero');
-  if (!bar || !hero || !('IntersectionObserver' in window)) return;
-  const links = Array.from(bar.querySelectorAll('[data-index-key]'));
-  const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-
-  new IntersectionObserver(([entry]) => {
-    const on = !entry.isIntersecting;
-    bar.classList.toggle('is-on', on);
-    document.body.classList.toggle('aw-index-on', on);
-  }).observe(hero);
-
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${entry.target.id}`));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  targets.forEach((t) => spy.observe(t));
-
-  document.addEventListener('keydown', (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    const link = links.find((a) => a.dataset.indexKey === event.key.toUpperCase());
-    if (!link) return;
-    event.preventDefault();
-    // Use the live preference via prefersReducedMotion() — not a stale snapshot.
-    document.querySelector(link.getAttribute('href')).scrollIntoView({
-      behavior: prefersReducedMotion() ? 'instant' : 'smooth',
-    });
-  });
-}
-
 function initializeSite() {
   initNavigation();
   addCopyButtons();
@@ -534,7 +485,6 @@ function initializeSite() {
   initBenchTabs();
   initGeneratedExplorer();
   initRecentlyShipped();
-  initSectionIndex();
   // Standalone code excerpts (e.g. /layers/) use the same tint as the explorer.
   document.querySelectorAll('[data-tint-lang]').forEach((pre) => {
     pre.querySelectorAll('.aw-gen-line code').forEach((line) => {
