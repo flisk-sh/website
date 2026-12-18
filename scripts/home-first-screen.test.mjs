@@ -82,3 +82,26 @@ test("only the English home page takes the light family look", () => {
   const css = read("assets/css/home-light.css");
   assert.ok(!/fonts\.googleapis|https?:\/\//.test(css), "the light look loads nothing from other hosts");
 });
+
+test("the phone tour crops the same FliskOS picture, inside its 1360 x 800 pixels", () => {
+  assert.ok(lead.includes('class="aw-tour"'), "the tour sits in the first screen");
+  assert.ok(lead.includes("--shot: url({{ '/assets/img/home/fliskos-agent-1360.webp'"), "it reuses the hero picture, so phones download nothing extra");
+  assert.ok(!existsSync(join(root, "assets/img/home/agent-answer-phone.webp")), "the old phone close-up is gone");
+  const crops = [...lead.matchAll(/--x: (\d+); --y: (\d+); --w: (\d+); --h: (\d+)/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(crops.length, 3, "three tiles");
+  for (const [x, y, w, h] of crops) {
+    assert.ok(x + w <= 1360 && y + h <= 800, `crop ${x},${y} ${w}x${h} stays inside the picture`);
+  }
+  for (const label of lead.matchAll(/class="aw-tour-crop"[^>]*>/g)) assert.match(label[0], /role="img" aria-label="[^"]+"/);
+});
+
+test("home motion moves things only without reduced motion, and never hides content for good", () => {
+  const css = read("assets/css/home-light.css");
+  const js = read("assets/js/main.js");
+  const motion = css.slice(css.indexOf("/* ---------- Motion"));
+  const free = motion.slice(0, motion.indexOf("@media (prefers-reduced-motion: no-preference)"));
+  assert.ok(!/transform|translate|rotate|scale/.test(free.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@keyframes aw-(rise|settle)[^}]*\}[^}]*\}[^}]*\}/g, "")), "outside the no-preference block only opacity changes");
+  assert.match(js, /function homeMotion/);
+  assert.match(js, /classList\.contains\('aw-light'\)/, "motion runs on the light home page only");
+  assert.match(js, /addEventListener\('scrollend', catchUp/, "parts skipped by a fast scroll are shown when scrolling stops");
+});
