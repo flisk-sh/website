@@ -19,7 +19,7 @@ class AnalyticsSnippetTest < Minitest::Test
   end
 
   def test_click_map_respects_do_not_track_and_global_privacy_control
-    assert_includes source, "navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl"
+    assert_includes source, "navigator.doNotTrack != '1' && !navigator.globalPrivacyControl"
   end
 
   def test_sends_nothing_inside_the_analytics_heatmap_preview
@@ -34,6 +34,26 @@ class AnalyticsSnippetTest < Minitest::Test
     # The one use: the flag a visitor sets with #flisk-ignore and clears with #flisk-count.
     assert_equal 1, source.scan("localStorage").size
     assert_equal ["f_no"], source.scan(/\bW\.(\w+)/).flatten.uniq
+  end
+
+  def test_scroll_depth_respects_do_not_track_and_global_privacy_control
+    gate = source.index("navigator.doNotTrack != '1' && !navigator.globalPrivacyControl")
+    assert_operator gate, :<, source.index("e: 'scroll'")
+    assert_operator gate, :<, source.index("addEventListener('scroll'")
+  end
+
+  def test_scroll_depth_skips_a_reload_and_counts_a_view_once
+    # A reload sends no pageview, so it sends no scroll depth either.
+    assert_includes source, "sp = !R && location.pathname"
+    # After a tab switch, a deeper depth is sent with the one sent before (f), so the server moves the view, not adds one.
+    assert_includes source, "if (m > S)"
+    assert_includes source, "f: S"
+  end
+
+  def test_click_link_target_drops_the_query_and_page_text_skips_editable_fields
+    assert_includes source, "o.a = a.host + a.pathname + a.hash"
+    refute_match(/o\.a = [^;]*search/, source)
+    assert_includes source, "!el.isContentEditable"
   end
 
   def test_tracker_reads_clicks_inside_shadow_dom
