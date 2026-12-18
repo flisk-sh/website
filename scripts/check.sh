@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The one check command: CI (.github/workflows/site.yml) runs exactly this, and so should you before a pull request.
 #   scripts/check.sh
-# Needs Ruby 3.3 with `bundle install` done, and Node 22. Set SKIP_SYNC_CHECK=1 to skip the one step that needs the
+# Needs Ruby 3.3 with `bundle install` done, and Node 22. Set SKIP_SYNC_CHECK=1 to skip the steps that need the
 # network (the synced llms text is compared with https://demo.flisk.si/llms-demos.txt).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -25,6 +25,8 @@ if [ "${SKIP_SYNC_CHECK:-}" = "1" ]; then
 else
   step "Synced llms text matches demo.flisk.si"
   node scripts/sync-llms-demos.mjs --check
+  step "a.js matches flisk-sh/analytics public/a.js"
+  node scripts/sync-tracker.mjs --check
 fi
 
 step "Build site"

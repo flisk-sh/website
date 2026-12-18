@@ -1,0 +1,46 @@
+# a.js (https://flisk.sh/a.js) is the analytics tracker from flisk-sh/analytics public/a.js.
+# Daily, or on demand, copy it in and open a pull request when it changed.
+# Needs "Allow GitHub Actions to create and approve pull requests" under Settings > Actions > General.
+name: sync tracker
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - run: node scripts/sync-tracker.mjs
+      - name: Open a pull request when the tracker changed
+        # Context values go through env, never into the script text (template injection).
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet; then echo "up to date"; exit 0; fi
+          branch=chore/sync-tracker
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The checkout keeps no credentials (persist-credentials: false), so push with the job token.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          git checkout -B "$branch"
+          git commit -s -am "chore(analytics): sync a.js from flisk-sh/analytics"
+          git push --force origin "$branch"
+          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+            --title "chore(analytics): sync a.js from flisk-sh/analytics" \
+            --body "public/a.js changed in flisk-sh/analytics. Do not edit a.js here: change the source." \
+            || gh pr edit "$branch" --body "Refreshed from flisk-sh/analytics public/a.js."

@@ -1,0 +1,37 @@
+// Copyright (c) 2026 Flisk Landscape contributors
+// SPDX-License-Identifier: MIT
+//   node --test scripts/sync-tracker.test.mjs
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { test } from "node:test";
+import { sync, trackerProblems } from "./sync-tracker.mjs";
+
+const SOURCE = "/* Flisk Analytics: no cookies. */\n(function () {\nif (location.hash == '#flisk-ignore') return;\n})();\n";
+
+test("a source that would break tracking is refused", () => {
+  assert.deepEqual(trackerProblems(SOURCE), []);
+  assert.match(trackerProblems("<!doctype html><p>404</p>").join(), /does not start/);
+  assert.match(trackerProblems(SOURCE.replace("})();", "")).join(), /closing/);
+  assert.match(trackerProblems(SOURCE.replace("#flisk-ignore", "#x")).join(), /opt-out/);
+  const huge = SOURCE.replace("(function () {", `(function () {\n//${Array.from({ length: 4000 }, (_, i) => (i * 7919).toString(36)).join(" ")}`);
+  assert.match(trackerProblems(huge).join(), /over the 2 KB budget/);
+});
+
+test("sync writes a stale a.js, then --check passes; --check on a stale copy writes nothing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "tracker-"));
+  const root = pathToFileURL(`${dir}/`);
+  writeFileSync(join(dir, "a.js"), "old");
+  assert.equal(sync({ root, source: SOURCE, check: true }), true);
+  assert.equal(readFileSync(join(dir, "a.js"), "utf8"), "old", "--check writes nothing");
+  assert.equal(sync({ root, source: SOURCE }), true);
+  assert.equal(readFileSync(join(dir, "a.js"), "utf8"), SOURCE);
+  assert.equal(sync({ root, source: SOURCE, check: true }), false);
+  assert.throws(() => sync({ root, source: "<html>oops</html>" }), /the source does not start/);
+});
+
+test("the a.js served here passes the same checks as a fresh copy", () => {
+  assert.deepEqual(trackerProblems(readFileSync(new URL("../a.js", import.meta.url), "utf8")), []);
+});
