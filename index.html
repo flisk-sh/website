@@ -23,10 +23,23 @@ image: /assets/images/flisk-social-card.png?v=2
       <a class="aw-lead-window" href="#play" data-cta="hero_picture">
         <span class="aw-lead-bar" aria-hidden="true"><i></i><i></i><i></i></span>
         <picture>
-          <source media="(max-width: 700px)" srcset="{{ '/assets/img/home/agent-answer-phone.webp' | relative_url }}" width="700" height="1092">
-          <img src="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }}" srcset="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }} 1360w, {{ '/assets/img/home/fliskos-agent-2720.webp' | relative_url }} 2720w" sizes="(max-width: 1328px) calc(100vw - 3rem), 1280px" width="2720" height="1600" alt="FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json" fetchpriority="high">
+          <img src="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }}" srcset="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }} 1360w, {{ '/assets/img/home/fliskos-agent-2720.webp' | relative_url }} 2720w" sizes="(max-width: 1328px) calc(100vw - 2rem), 1280px" width="2720" height="1600" alt="FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json" fetchpriority="high">
         </picture>
       </a>
+      <div class="aw-tour" style="--shot: url({{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }})">
+        <div class="aw-tour-tile">
+          <p class="aw-tour-title">All your local apps <span>in one place.</span></p>
+          <span class="aw-tour-crop" style="--x: 0; --y: 135; --w: 258; --h: 325" role="img" aria-label="The FliskOS side bar: Overview, Agents, Apps and two local projects"></span>
+        </div>
+        <div class="aw-tour-tile is-green">
+          <p class="aw-tour-title">Your agent reads the logs <span>with Flisk tools.</span></p>
+          <span class="aw-tour-crop" style="--x: 622; --y: 190; --w: 380; --h: 170" role="img" aria-label="Claude Code loads the Flisk MCP tools and lists the app's services"></span>
+        </div>
+        <div class="aw-tour-tile">
+          <p class="aw-tour-title">Then it tells you <span>the one fix.</span></p>
+          <span class="aw-tour-crop" style="--x: 622; --y: 490; --w: 445; --h: 100" role="img" aria-label="The answer: add one field to api/service.json, then run flisk up"></span>
+        </div>
+      </div>
       <figcaption>A real Claude Code run in FliskOS, the Flisk console, on sample data. <a href="{{ '/docs/claims/' | relative_url }}#console">How it was captured</a></figcaption>
     </figure>
   </section>

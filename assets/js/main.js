@@ -566,3 +566,61 @@ if (document.readyState === 'loading') {
   window.addEventListener('load', place);
   document.addEventListener('DOMContentLoaded', place);
 })();
+
+// Home page motion: fade parts up as they scroll into view, and count the 30-day numbers up once.
+// Nothing is hidden before this runs, so the page reads the same without JavaScript. With reduced motion
+// the CSS keeps only the fades (no movement), the way Apple's pages do.
+(function homeMotion() {
+  if (!document.body.classList.contains('aw-light') || !('IntersectionObserver' in window)) return;
+  const groups = [
+    '.aw-tour-tile', '.aw-proof-stats > li', '.aw-proof-note', '.aw-proof-grid > *', '.aw-trust-faces > *',
+    '.aw-proof-logos li', '.aw-proof-brands', '.aw-section h2', '.aw-section .aw-section-sub',
+  ];
+  const items = [];
+  groups.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.closest('.aw-lead-copy')) return;
+      const siblings = Array.from(el.parentElement.children).filter((c) => c.matches(sel));
+      el.style.setProperty('--i', Math.min(siblings.indexOf(el), 12));
+      el.classList.add('aw-reveal');
+      items.push(el);
+    });
+  });
+  const countUp = (el) => {
+    const text = el.textContent.trim();
+    const target = Number(text.replace(/,/g, ''));
+    if (!Number.isFinite(target) || target <= 0) return;
+    const start = performance.now();
+    const ms = 1400;
+    const tick = (now) => {
+      const t = Math.min((now - start) / ms, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if (t < 1) requestAnimationFrame(tick); else el.textContent = text;
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      const num = entry.target.matches('.aw-proof-stats > li') && entry.target.querySelector('strong');
+      if (num) countUp(num);
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach((el) => io.observe(el));
+  // A fast flick or a jump to a link can pass a part without it ever being on screen: when scrolling
+  // stops, show everything above the bottom of the screen, so nothing stays invisible.
+  const catchUp = () => {
+    items.forEach((el) => {
+      if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('is-in');
+        io.unobserve(el);
+      }
+    });
+  };
+  window.addEventListener('scrollend', catchUp, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(catchUp, 600));
+  setTimeout(catchUp, 1200);
+})();

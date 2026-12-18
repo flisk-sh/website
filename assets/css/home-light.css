@@ -373,3 +373,80 @@ body.aw-light .aw-proof { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
 body.aw-light .aw-proof-logos li.is-wide img { height: 2.75rem; max-width: 9rem; }
 body.aw-light .aw-trust-faces a > img,
 body.aw-light .aw-trust-more a { width: 3rem; height: 3rem; }
+
+/* The real FliskOS window at every width, with the three Mac window buttons in colour. */
+body.aw-light .aw-lead-bar { display: flex !important; gap: 0.5rem; padding: 0.75rem 0.95rem; background: #2a2a2e; }
+body.aw-light .aw-lead-bar i { width: 0.75rem; height: 0.75rem; border-radius: 50%; }
+body.aw-light .aw-lead-bar i:nth-child(1) { background: #ff5f57; }
+body.aw-light .aw-lead-bar i:nth-child(2) { background: #febc2e; }
+body.aw-light .aw-lead-bar i:nth-child(3) { background: #28c840; }
+@media (max-width: 700px) {
+  body.aw-light .aw-lead { padding-inline: 1rem; }
+  body.aw-light .aw-lead-bar { gap: 0.35rem; padding: 0.5rem 0.65rem; }
+  body.aw-light .aw-lead-bar i { width: 0.55rem; height: 0.55rem; }
+}
+/* Phones: a readable close-up of the agent's answer in the same window frame, on a plain background. */
+@media (max-width: 560px) {
+  body.aw-light .aw-lead-shot::before { display: none; }
+  body.aw-light .aw-lead-window { box-shadow: 0 24px 48px -24px rgba(16, 37, 31, 0.45); }
+  body.aw-light .aw-lead-shot figcaption { margin-top: 1.25rem; font-size: 0.8125rem; }
+}
+/* Phones: a short product tour. Each tile has one big line and a close-up of the real FliskOS
+   picture above (the same file, so no extra download), cropped with --x, --y, --w and --h in its
+   1360 x 800 pixels. */
+.aw-tour { display: none; }
+@media (max-width: 560px) {
+  body.aw-light .aw-tour { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+  body.aw-light .aw-tour-tile { overflow: hidden; padding: 1.6rem 1.4rem 0; border-radius: var(--radius); background: #1c1c1f; }
+  body.aw-light .aw-tour-tile.is-green { background: #137a52; }
+  body.aw-light .aw-tour-title { margin: 0 0 1.4rem; color: rgba(255, 255, 255, 0.6); font: 600 1.6rem/1.15 'Mona Sans', system-ui, sans-serif; letter-spacing: -0.035em; }
+  body.aw-light .aw-tour-title span { display: block; color: #fff; }
+  body.aw-light .aw-tour-tile.is-green .aw-tour-title { color: rgba(255, 255, 255, 0.75); }
+  body.aw-light .aw-tour-crop {
+    display: block;
+    aspect-ratio: var(--w) / var(--h);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background-color: #1e1e21;
+    background-image: var(--shot);
+    background-repeat: no-repeat;
+    background-size: calc(1360 / var(--w) * 100%) auto;
+    background-position: calc(var(--x) / (1360 - var(--w)) * 100%) calc(var(--y) / (800 - var(--h)) * 100%);
+    box-shadow: 0 -12px 40px -16px rgba(0, 0, 0, 0.5);
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+  body.aw-light .aw-tour-tile:first-child .aw-tour-crop { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ---------- Motion (home only) ----------
+   1. The first screen rises in, line by line.
+   2. The FliskOS window starts tilted back and settles flat as it scrolls into view (Safari and
+      Chrome scroll timelines; other browsers just show it flat).
+   3. Everything below fades up as it enters the screen (main.js adds .aw-reveal and .is-in).
+   With reduced motion only plain fades and the count are kept: nothing moves.
+   4. The 30-day numbers count up once (main.js). */
+@keyframes aw-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes aw-settle { from { transform: perspective(1600px) rotateX(18deg) scale(0.88); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes aw-fade { from { opacity: 0; } to { opacity: 1; } }
+body.aw-light .aw-lead-copy > *, body.aw-light .aw-lead-window { animation: aw-fade 0.8s ease-out both; }
+body.aw-light .aw-lead-window { animation-delay: 0.2s; }
+body.aw-light .aw-reveal { opacity: 0; transition: opacity 0.8s ease-out; transition-delay: calc(var(--i, 0) * 70ms); }
+body.aw-light .aw-reveal.is-in { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  body.aw-light .aw-lead-copy > * { animation: aw-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  body.aw-light .aw-lead-copy > :nth-child(2) { animation-delay: 0.08s; }
+  body.aw-light .aw-lead-copy > :nth-child(3) { animation-delay: 0.16s; }
+  body.aw-light .aw-lead-copy > :nth-child(4) { animation-delay: 0.24s; }
+  body.aw-light .aw-lead-window { animation: aw-rise 1.1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 50% 0; }
+  @supports (animation-timeline: view()) {
+    body.aw-light .aw-lead-window { animation: aw-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+  body.aw-light .aw-reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+  body.aw-light .aw-reveal.is-in { opacity: 1; transform: none; }
+  body.aw-light .aw-trust-faces .aw-reveal { transform: translateY(12px) scale(0.6); }
+  body.aw-light .aw-trust-faces .aw-reveal.is-in { transform: none; }
+  body.aw-light .aw-proof-logos li { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s, box-shadow 0.3s; }
+  body.aw-light .aw-proof-logos li:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -14px rgba(16, 37, 31, 0.5); }
+}
