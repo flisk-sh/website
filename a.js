@@ -12,7 +12,7 @@ function I() {
 try { var S = sessionStorage, v = S.getItem('_fa'); v || S.setItem('_fa', v = Math.random().toString(36).slice(2, 12)); return v; } catch (e) { return ''; }
 }
 function T() {
-var h = document.documentElement, t = h.getAttribute('data-flisk-theme') || (h.getAttribute('data-theme') || '').replace(/^\s*(light|dark)\s*$/i, '');
+var h = document.documentElement, t = h.getAttribute('data-flisk-theme') || (/^(light|dark)$/i.test((h.getAttribute('data-theme') || '').trim()) ? '' : h.getAttribute('data-theme') || '');
 return t.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32);
 }
 function P(o) {
