@@ -3,6 +3,13 @@
 # Every 15 minutes, copy both files of the last analytics commit whose Deploy run passed, and commit it to master when it
 # changed. No pull request: the copy is checked here (size, opt-out, shape) and tested in analytics before it deploys,
 # and copying only deployed commits means flisk.sh never sends a beacon the analytics Worker cannot read yet.
+# a.js (https://flisk.sh/a.js) is the analytics tracker from flisk-sh/analytics public/a.js.
+# Every 15 minutes, copy the a.js of the last analytics commit whose Deploy run passed. When it changed, open a pull
+# request as the flisk-gel App and turn on auto-merge: GEL runs on it (master needs "gel / GEL guards") and GitHub merges
+# it when green. Nobody has to merge by hand. Copying only deployed commits means flisk.sh never sends a beacon the
+# analytics Worker cannot read yet. GEL_APP_ID and GEL_APP_PRIVATE_KEY are copied here by flisk-sh/secrets because this
+# workflow reads them (https://github.com/flisk-sh/secrets/blob/main/AGENTS.md). The job token cannot do this: pull
+# requests it opens start no workflows, so GEL would never report.
 name: sync tracker
 
 on:
@@ -11,9 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: write # start GEL on the sync commit
-  checks: read
+  contents: read
 
 concurrency:
   group: sync-tracker
@@ -34,12 +39,32 @@ jobs:
       - run: node scripts/sync-tracker.mjs --deployed
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Commit to master when the tracker changed
-        # master needs a passing "gel / GEL guards" check (ruleset "GEL required"). So: push the commit to a branch, run
-        # GEL on it, and when it passes move master to that same commit. No pull request, nobody has to merge.
+      - name: Changed?
+        id: changed
+        run: |
+          if git diff --quiet; then echo "up to date"; echo "yes=false" >> "$GITHUB_OUTPUT"; else echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+      - name: App secrets present
+        id: app_ok
+        if: steps.changed.outputs.yes == 'true'
+        env:
+          APP_ID: ${{ secrets.GEL_APP_ID }}
+        run: |
+          if [ -n "$APP_ID" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "::warning::No GEL_APP_ID yet. flisk-sh/secrets copies it within three hours; the next run opens the pull request."
+          echo "yes=false" >> "$GITHUB_OUTPUT"
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        if: steps.app_ok.outputs.yes == 'true'
+        with:
+          app-id: ${{ secrets.GEL_APP_ID }}
+          private-key: ${{ secrets.GEL_APP_PRIVATE_KEY }}
+          owner: flisk-sh
+          repositories: website
+      - name: Open the pull request and turn on auto-merge
+        if: steps.app_ok.outputs.yes == 'true'
         # Context values go through env, never into the script text (template injection).
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPO: ${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -47,9 +72,9 @@ jobs:
           if [ -z "$(git status --porcelain -- a.js h.js)" ]; then echo "up to date"; exit 0; fi
           node --test scripts/sync-tracker.test.mjs
           branch=chore/sync-tracker
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # The checkout keeps no credentials (persist-credentials: false), so push with the job token.
+          git config user.name "flisk-gel[bot]"
+          git config user.email "flisk-gel[bot]@users.noreply.github.com"
+          # The checkout keeps no credentials (persist-credentials: false), so push with the App token.
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
           git add a.js
           if [ -f h.js ]; then git add h.js; fi
@@ -58,16 +83,7 @@ jobs:
           # A fresh branch each time: drop a leftover one from a run that stopped.
           git push origin --delete "$branch" 2>/dev/null || true
           git push origin "HEAD:refs/heads/${branch}"
-          gh workflow run gel.yml --repo "$REPO" --ref "$branch"
-          # Wait up to 15 minutes for GEL on this commit.
-          got=
-          for _ in $(seq 1 90); do
-            sleep 10
-            got=$(gh api "repos/${REPO}/commits/${sha}/check-runs?check_name=gel%20%2F%20GEL%20guards" \
-              --jq '[.check_runs[] | select(.status == "completed") | .conclusion] | first // empty')
-            [ -n "$got" ] && break
-          done
-          [ "$got" = success ] || { echo "::error::GEL on ${sha} ended as '${got:-not finished}'; master not moved"; exit 1; }
-          # A fast-forward only: if master moved meanwhile, the next run (15 minutes) starts again from the new master.
-          git push origin "${sha}:refs/heads/${DEFAULT_BRANCH}"
-          git push origin --delete "$branch" || true
+          gh pr create --repo "$REPO" --base "$DEFAULT_BRANCH" --head "$branch" \
+            --title "chore(analytics): sync a.js from the deployed flisk-sh/analytics" \
+            --body "a.js from the last flisk-sh/analytics commit that deployed. Opened by the sync tracker workflow; merges itself when GEL passes. Do not edit a.js here: change the source."
+          gh pr merge "$branch" --repo "$REPO" --squash --auto --delete-branch
