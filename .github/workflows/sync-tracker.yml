@@ -1,16 +1,21 @@
 # a.js (https://flisk.sh/a.js) is the analytics tracker from flisk-sh/analytics public/a.js.
-# Daily, or on demand, copy it in and open a pull request when it changed.
-# Needs "Allow GitHub Actions to create and approve pull requests" under Settings > Actions > General.
+# Every 15 minutes, copy the a.js of the last analytics commit whose Deploy run passed, and commit it to master when it
+# changed. No pull request: the copy is checked here (size, opt-out, shape) and tested in analytics before it deploys,
+# and copying only deployed commits means flisk.sh never sends a beacon the analytics Worker cannot read yet.
 name: sync tracker
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: read
+
+concurrency:
+  group: sync-tracker
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -23,8 +28,11 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 22
-      - run: node scripts/sync-tracker.mjs
-      - name: Open a pull request when the tracker changed
+      - run: node --test scripts/sync-tracker.test.mjs
+      - run: node scripts/sync-tracker.mjs --deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit to master when the tracker changed
         # Context values go through env, never into the script text (template injection).
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,15 +40,11 @@ jobs:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if git diff --quiet; then echo "up to date"; exit 0; fi
-          branch=chore/sync-tracker
+          node --test scripts/sync-tracker.test.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The checkout keeps no credentials (persist-credentials: false), so push with the job token.
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
-          git checkout -B "$branch"
-          git commit -s -am "chore(analytics): sync a.js from flisk-sh/analytics"
-          git push --force origin "$branch"
-          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
-            --title "chore(analytics): sync a.js from flisk-sh/analytics" \
-            --body "public/a.js changed in flisk-sh/analytics. Do not edit a.js here: change the source." \
-            || gh pr edit "$branch" --body "Refreshed from flisk-sh/analytics public/a.js."
+          git commit -s -am "chore(analytics): sync a.js from the deployed flisk-sh/analytics"
+          # master may have moved since the checkout: rebase once and retry.
+          git push origin "HEAD:${DEFAULT_BRANCH}" || { git pull --rebase origin "$DEFAULT_BRANCH" && git push origin "HEAD:${DEFAULT_BRANCH}"; }
