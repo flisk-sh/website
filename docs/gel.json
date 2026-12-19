@@ -60,7 +60,8 @@
     "agent-surface": "report",
     "mcp-server": "report",
     "os-command-path": "report",
-    "js-regex-backtracking": "report"
+    "js-regex-backtracking": "report",
+    "directory-policy": "report"
   },
   "status": "active",
   "owner": "@odykyi",
