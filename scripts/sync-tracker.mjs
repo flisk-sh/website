@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Flisk Landscape contributors
 // SPDX-License-Identifier: MIT
-// Copies the analytics tracker into a.js (served at https://flisk.sh/a.js) from its one source, flisk-sh/analytics
-// public/a.js. The copy here was updated by hand and fell behind. Edit the tracker at the source; this script, CI
+// Copies the analytics tracker into a.js and h.js (served at https://flisk.sh/a.js and /h.js) from their one source,
+// flisk-sh/analytics public/. a.js counts the visit and loads h.js (clicks, the click map, scroll depth) next to itself. The copy here was updated by hand and fell behind. Edit the tracker at the source; this script, CI
 // (--check) and a job every 15 minutes that commits it to master keep the copy in step. The job copies the a.js of the
 // last flisk-sh/analytics commit whose Deploy run passed, so flisk.sh never serves a tracker the Worker cannot read yet.
 //   node scripts/sync-tracker.mjs               write a.js
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 export const SOURCE_URL = "https://raw.githubusercontent.com/flisk-sh/analytics/main/public/a.js";
 export const DEPLOYS_URL =
   "https://api.github.com/repos/flisk-sh/analytics/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=1";
-export const sourceAt = (sha) => `https://raw.githubusercontent.com/flisk-sh/analytics/${sha}/public/a.js`;
+export const sourceAt = (sha, file = "a.js") => `https://raw.githubusercontent.com/flisk-sh/analytics/${sha}/public/${file}`;
 
 // The commit of the newest Deploy run on analytics main that passed, from the Actions API answer. null if none.
 export function deployedSha(runs) {
@@ -37,11 +37,25 @@ export function trackerProblems(src) {
   return problems;
 }
 
-export function sync({ root, source, check = false }) {
-  const problems = trackerProblems(source);
-  if (problems.length) throw new Error(`the source ${problems.join("; ")}`);
-  const path = new URL(TARGET, root);
-  if (readFileSync(path, "utf8") === source) return false;
+// The same checks for h.js, which a.js loads: a whole script from analytics, not an error page or a cut-off file.
+export const EXTRA = "h.js";
+export function extraProblems(src) {
+  const problems = [];
+  if (!src.startsWith("/* Flisk Analytics")) problems.push('does not start with "/* Flisk Analytics"');
+  if (/<html|<!doctype/i.test(src)) problems.push("looks like an HTML page");
+  if (!src.trimEnd().endsWith("})(window.flisk);")) problems.push("does not end with the closing })(window.flisk);");
+  const gz = gzipSync(src, { level: 9 }).length;
+  if (gz >= 2048) problems.push(`is ${gz} bytes gzipped, over the 2 KB budget`);
+  return problems;
+}
+
+const current = (path) => { try { return readFileSync(path, "utf8"); } catch { return null; } };
+
+export function sync({ root, source, check = false, target = TARGET }) {
+  const problems = (target === EXTRA ? extraProblems : trackerProblems)(source);
+  if (problems.length) throw new Error(`the source ${target} ${problems.join("; ")}`);
+  const path = new URL(target, root);
+  if (current(path) === source) return false;
   if (!check) writeFileSync(path, source);
   return true;
 }
@@ -51,7 +65,7 @@ async function main() {
   const from = args.includes("--from") ? args[args.indexOf("--from") + 1] : null;
   const deployed = args.includes("--deployed");
   const check = args.includes("--check");
-  let source;
+  let source, extra = null, base = null;
   if (from) {
     source = readFileSync(from, "utf8");
   } else {
@@ -69,10 +83,19 @@ async function main() {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${url} answered ${res.status}`);
     source = await res.text();
+    // h.js sits next to a.js; an analytics commit from before the split has none (404), and then there is nothing to copy
+    const hUrl = url.replace(/a\.js$/, EXTRA);
+    const h = await fetch(hUrl);
+    if (h.ok) extra = await h.text();
+    else if (h.status !== 404) throw new Error(`${hUrl} answered ${h.status}`);
   }
-  const changed = sync({ root: new URL("../", import.meta.url), source, check });
-  if (!changed) return console.log("a.js is in step with flisk-sh/analytics");
-  console.log(check ? "a.js is out of step with flisk-sh/analytics: run node scripts/sync-tracker.mjs" : "a.js updated from flisk-sh/analytics");
+  const root = new URL("../", import.meta.url);
+  // check both before writing either, so flisk.sh never serves an a.js without the h.js it loads
+  if (extra !== null) { const p = extraProblems(extra); if (p.length) throw new Error(`the source ${EXTRA} ${p.join("; ")}`); }
+  let changed = sync({ root, source, check });
+  if (extra !== null) changed = sync({ root, source: extra, check, target: EXTRA }) || changed;
+  if (!changed) return console.log("the tracker is in step with flisk-sh/analytics");
+  console.log(check ? "the tracker is out of step with flisk-sh/analytics: run node scripts/sync-tracker.mjs" : `${extra !== null ? "a.js and h.js" : "a.js"} updated from flisk-sh/analytics`);
   if (check) process.exitCode = 1;
 }
 

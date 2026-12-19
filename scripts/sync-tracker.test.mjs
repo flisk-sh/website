@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { test } from "node:test";
-import { deployedSha, sourceAt, sync, trackerProblems } from "./sync-tracker.mjs";
+import { deployedSha, extraProblems, sourceAt, sync, trackerProblems } from "./sync-tracker.mjs";
 
 const SOURCE = "/* Flisk Analytics: no cookies. */\n(function () {\nif (location.hash == '#flisk-ignore') return;\n})();\n";
 
@@ -29,7 +29,7 @@ test("sync writes a stale a.js, then --check passes; --check on a stale copy wri
   assert.equal(sync({ root, source: SOURCE }), true);
   assert.equal(readFileSync(join(dir, "a.js"), "utf8"), SOURCE);
   assert.equal(sync({ root, source: SOURCE, check: true }), false);
-  assert.throws(() => sync({ root, source: "<html>oops</html>" }), /the source does not start/);
+  assert.throws(() => sync({ root, source: "<html>oops</html>" }), /the source a.js does not start/);
 });
 
 test("the a.js served here passes the same checks as a fresh copy", () => {
@@ -43,4 +43,20 @@ test("only the commit of a passing analytics deploy is copied", () => {
   assert.equal(deployedSha({ message: "API rate limit exceeded" }), null);
   assert.equal(deployedSha({ workflow_runs: [{ head_sha: "main" }] }), null);
   assert.equal(sourceAt(sha), `https://raw.githubusercontent.com/flisk-sh/analytics/${sha}/public/a.js`);
+  assert.equal(sourceAt(sha, "h.js"), `https://raw.githubusercontent.com/flisk-sh/analytics/${sha}/public/h.js`);
+});
+
+const EXTRA = "/* Flisk Analytics h.js */\n(function (f) {\nif (!f) return;\n})(window.flisk);\n";
+
+test("h.js, which a.js loads, is checked and written next to a.js; a missing one is made", () => {
+  assert.deepEqual(extraProblems(EXTRA), []);
+  assert.match(extraProblems("<!doctype html><p>404</p>").join(), /does not start/);
+  assert.match(extraProblems(EXTRA.replace("})(window.flisk);", "")).join(), /closing/);
+  const dir = mkdtempSync(join(tmpdir(), "tracker-"));
+  const root = pathToFileURL(`${dir}/`);
+  assert.equal(sync({ root, source: EXTRA, target: "h.js", check: true }), true);
+  assert.equal(sync({ root, source: EXTRA, target: "h.js" }), true);
+  assert.equal(readFileSync(join(dir, "h.js"), "utf8"), EXTRA);
+  assert.equal(sync({ root, source: EXTRA, target: "h.js", check: true }), false);
+  assert.throws(() => sync({ root, source: "<html>oops</html>", target: "h.js" }), /the source h.js does not start/);
 });

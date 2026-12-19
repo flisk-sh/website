@@ -1,3 +1,8 @@
+# a.js and h.js (https://flisk.sh/a.js, /h.js) are the analytics tracker from flisk-sh/analytics public/: a.js counts the
+# visit and loads h.js next to itself.
+# Every 15 minutes, copy both files of the last analytics commit whose Deploy run passed, and commit it to master when it
+# changed. No pull request: the copy is checked here (size, opt-out, shape) and tested in analytics before it deploys,
+# and copying only deployed commits means flisk.sh never sends a beacon the analytics Worker cannot read yet.
 # a.js (https://flisk.sh/a.js) is the analytics tracker from flisk-sh/analytics public/a.js.
 # Every 15 minutes, copy the a.js of the last analytics commit whose Deploy run passed. When it changed, open a pull
 # request as the flisk-gel App and turn on auto-merge: GEL runs on it (master needs "gel / GEL guards") and GitHub merges
@@ -63,15 +68,19 @@ jobs:
           REPO: ${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
+          # status, not diff: a new h.js is untracked, and diff does not see it
+          if [ -z "$(git status --porcelain -- a.js h.js)" ]; then echo "up to date"; exit 0; fi
           node --test scripts/sync-tracker.test.mjs
           branch=chore/sync-tracker
           git config user.name "flisk-gel[bot]"
           git config user.email "flisk-gel[bot]@users.noreply.github.com"
           # The checkout keeps no credentials (persist-credentials: false), so push with the App token.
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
-          git checkout -B "$branch"
-          git commit -s -am "chore(analytics): sync a.js from the deployed flisk-sh/analytics"
-          # A fresh branch each time: drop a leftover one (and its pull request) from an earlier run.
+          git add a.js
+          if [ -f h.js ]; then git add h.js; fi
+          git commit -s -m "chore(analytics): sync the tracker from the deployed flisk-sh/analytics"
+          sha=$(git rev-parse HEAD)
+          # A fresh branch each time: drop a leftover one from a run that stopped.
           git push origin --delete "$branch" 2>/dev/null || true
           git push origin "HEAD:refs/heads/${branch}"
           gh pr create --repo "$REPO" --base "$DEFAULT_BRANCH" --head "$branch" \
