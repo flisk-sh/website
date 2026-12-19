@@ -1,5 +1,6 @@
-# a.js (https://flisk.sh/a.js) is the analytics tracker from flisk-sh/analytics public/a.js.
-# Every 15 minutes, copy the a.js of the last analytics commit whose Deploy run passed, and commit it to master when it
+# a.js and h.js (https://flisk.sh/a.js, /h.js) are the analytics tracker from flisk-sh/analytics public/: a.js counts the
+# visit and loads h.js next to itself.
+# Every 15 minutes, copy both files of the last analytics commit whose Deploy run passed, and commit it to master when it
 # changed. No pull request: the copy is checked here (size, opt-out, shape) and tested in analytics before it deploys,
 # and copying only deployed commits means flisk.sh never sends a beacon the analytics Worker cannot read yet.
 name: sync tracker
@@ -39,12 +40,15 @@ jobs:
           REPO: ${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if git diff --quiet; then echo "up to date"; exit 0; fi
+          # status, not diff: a new h.js is untracked, and diff does not see it
+          if [ -z "$(git status --porcelain -- a.js h.js)" ]; then echo "up to date"; exit 0; fi
           node --test scripts/sync-tracker.test.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The checkout keeps no credentials (persist-credentials: false), so push with the job token.
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
-          git commit -s -am "chore(analytics): sync a.js from the deployed flisk-sh/analytics"
+          git add a.js
+          if [ -f h.js ]; then git add h.js; fi
+          git commit -s -m "chore(analytics): sync the tracker from the deployed flisk-sh/analytics"
           # master may have moved since the checkout: rebase once and retry.
           git push origin "HEAD:${DEFAULT_BRANCH}" || { git pull --rebase origin "$DEFAULT_BRANCH" && git push origin "HEAD:${DEFAULT_BRANCH}"; }
