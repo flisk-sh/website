@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { test } from "node:test";
-import { sync, trackerProblems } from "./sync-tracker.mjs";
+import { deployedSha, sourceAt, sync, trackerProblems } from "./sync-tracker.mjs";
 
 const SOURCE = "/* Flisk Analytics: no cookies. */\n(function () {\nif (location.hash == '#flisk-ignore') return;\n})();\n";
 
@@ -34,4 +34,13 @@ test("sync writes a stale a.js, then --check passes; --check on a stale copy wri
 
 test("the a.js served here passes the same checks as a fresh copy", () => {
   assert.deepEqual(trackerProblems(readFileSync(new URL("../a.js", import.meta.url), "utf8")), []);
+});
+
+test("only the commit of a passing analytics deploy is copied", () => {
+  const sha = "68c8253" + "0".repeat(33);
+  assert.equal(deployedSha({ workflow_runs: [{ head_sha: sha }] }), sha);
+  assert.equal(deployedSha({ workflow_runs: [] }), null);
+  assert.equal(deployedSha({ message: "API rate limit exceeded" }), null);
+  assert.equal(deployedSha({ workflow_runs: [{ head_sha: "main" }] }), null);
+  assert.equal(sourceAt(sha), `https://raw.githubusercontent.com/flisk-sh/analytics/${sha}/public/a.js`);
 });
