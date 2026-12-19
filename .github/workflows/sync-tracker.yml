@@ -11,7 +11,8 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write # start GEL on the sync commit
+  checks: read
 
 concurrency:
   group: sync-tracker
@@ -33,6 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Commit to master when the tracker changed
+        # master needs a passing "gel / GEL guards" check (ruleset "GEL required"). So: push the commit to a branch, run
+        # GEL on it, and when it passes move master to that same commit. No pull request, nobody has to merge.
         # Context values go through env, never into the script text (template injection).
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,10 +44,26 @@ jobs:
         run: |
           if git diff --quiet; then echo "up to date"; exit 0; fi
           node --test scripts/sync-tracker.test.mjs
+          branch=chore/sync-tracker
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The checkout keeps no credentials (persist-credentials: false), so push with the job token.
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
           git commit -s -am "chore(analytics): sync a.js from the deployed flisk-sh/analytics"
-          # master may have moved since the checkout: rebase once and retry.
-          git push origin "HEAD:${DEFAULT_BRANCH}" || { git pull --rebase origin "$DEFAULT_BRANCH" && git push origin "HEAD:${DEFAULT_BRANCH}"; }
+          sha=$(git rev-parse HEAD)
+          # A fresh branch each time: drop a leftover one from a run that stopped.
+          git push origin --delete "$branch" 2>/dev/null || true
+          git push origin "HEAD:refs/heads/${branch}"
+          gh workflow run gel.yml --repo "$REPO" --ref "$branch"
+          # Wait up to 15 minutes for GEL on this commit.
+          got=
+          for _ in $(seq 1 90); do
+            sleep 10
+            got=$(gh api "repos/${REPO}/commits/${sha}/check-runs?check_name=gel%20%2F%20GEL%20guards" \
+              --jq '[.check_runs[] | select(.status == "completed") | .conclusion] | first // empty')
+            [ -n "$got" ] && break
+          done
+          [ "$got" = success ] || { echo "::error::GEL on ${sha} ended as '${got:-not finished}'; master not moved"; exit 1; }
+          # A fast-forward only: if master moved meanwhile, the next run (15 minutes) starts again from the new master.
+          git push origin "${sha}:refs/heads/${DEFAULT_BRANCH}"
+          git push origin --delete "$branch" || true
