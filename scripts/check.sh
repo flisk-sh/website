@@ -19,14 +19,13 @@ node scripts/check-claims.mjs
 
 step "Ruby tests that read source files"
 ruby test/nav_data_test.rb
+ruby test/analytics_host_test.rb
 
 if [ "${SKIP_SYNC_CHECK:-}" = "1" ]; then
   step "Synced llms text (skipped: SKIP_SYNC_CHECK=1)"
 else
   step "Synced llms text matches demo.flisk.si"
   node scripts/sync-llms-demos.mjs --check
-  step "a.js matches flisk-sh/analytics public/a.js"
-  node scripts/sync-tracker.mjs --check
 fi
 
 step "Build site"
