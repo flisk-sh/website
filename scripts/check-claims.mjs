@@ -20,7 +20,7 @@ const NEAR = 200;
 export function pageText(html) {
   return html
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]*>/g, ' ')
+    .split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : ' ' + part.slice(part.indexOf(">") + 1))).join("")
     .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ');
 }
@@ -123,7 +123,7 @@ function main() {
     if (numbers.length && !source.includes("'/docs/claims/' | relative_url") && !source.includes('/docs/claims/')) {
       failures.push(`${label} has a numeric claim without a link to the claims registry`);
     }
-    if (label === 'homepage hero' && /from zero|under 5 seconds/i.test(source.replace(/<[^>]*>/g, ' '))) {
+    if (label === 'homepage hero' && /from zero|under 5 seconds/i.test(source.split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : ' ' + part.slice(part.indexOf(">") + 1))).join(""))) {
       failures.push('homepage hero uses forbidden or over-broad performance wording');
     }
   }
