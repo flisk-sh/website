@@ -15,6 +15,10 @@ name: sync tracker
 on:
   schedule:
     - cron: "*/15 * * * *"
+  # flisk-sh/analytics sends this right after a deploy (notify-website.yml). The schedule is the backstop: GitHub runs
+  # frequent schedules late, sometimes by hours.
+  repository_dispatch:
+    types: [analytics-deployed]
   workflow_dispatch:
 
 permissions:
