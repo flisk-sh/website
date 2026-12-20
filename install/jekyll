@@ -10,7 +10,7 @@ case "$DOMAIN" in *[!a-zA-Z0-9.-]*|.*|*.) echo "not a domain: $DOMAIN" >&2; exit
 
 mkdir -p _includes
 cat > _includes/flisk-analytics.html <<INC
-<script defer data-domain="$DOMAIN" src="https://flisk.sh/a.js"></script>
+<script defer data-domain="$DOMAIN" src="https://analytics.flisk.si/a.js"></script>
 INC
 echo "wrote _includes/flisk-analytics.html"
 
