@@ -18,6 +18,7 @@ jobs:
     with:
       url: https://flisk.sh
       directory: workers/apex-headers
+      test: echo workers/apex-headers has no tests, so the live check protects this deploy
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
