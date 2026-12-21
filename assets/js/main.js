@@ -134,6 +134,9 @@ function addCopyButtons() {
     button.style.cssText = 'position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.25rem 0.75rem; font-size: 0.75rem;';
     button.innerHTML = '<i class="bi bi-clipboard"></i>';
     button.setAttribute('aria-label', 'Copy to clipboard');
+    // A block tagged data-copy-cta names its copy click, so Flisk Analytics (h.js) counts which command people copied.
+    const tagged = pre.closest('[data-copy-cta]');
+    if (tagged) button.dataset.cta = tagged.dataset.copyCta;
 
     button.addEventListener('click', () => {
       const code = pre.querySelector('code');
@@ -199,7 +202,7 @@ function initCopyButtons() {
   });
 }
 
-// Sends [data-cta] clicks to an analytics tool that defines window.plausible. Flisk Analytics counts pageviews only, so this does nothing today.
+// Sends [data-cta] clicks to an analytics tool that defines window.plausible. Flisk Analytics needs nothing here: its h.js counts [data-cta] clicks itself.
 function initCtaEvents() {
   if (initCtaEvents.ready) return;
   initCtaEvents.ready = true;

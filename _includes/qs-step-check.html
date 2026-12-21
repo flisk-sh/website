@@ -1,0 +1,32 @@
+{%- comment -%}
+"Did this step work?" under a Quick Start step. Every button and reason is a data-cta, so Flisk Analytics counts
+where people get stuck (qs_s1_ok, qs_s1_stuck_windows, ...). No text the visitor types is sent: there is none.
+  {% include qs-step-check.html step="1" %}
+{%- endcomment -%}
+<div class="aw-qs-check" data-qs-check>
+  <span class="aw-qs-check-ask">Did this work?</span>
+  <button type="button" class="aw-qs-check-btn" data-qs-ok data-cta="qs_s{{ include.step }}_ok">Yes</button>
+  <button type="button" class="aw-qs-check-btn" data-qs-stuck data-cta="qs_s{{ include.step }}_stuck" aria-expanded="false">No, I'm stuck</button>
+  <span class="aw-qs-check-done" data-qs-done hidden>Good. Go on to the next step.</span>
+  <div class="aw-qs-check-why" data-qs-why hidden>
+    <p>What did you see?</p>
+    <ul>
+    {%- case include.step -%}
+    {%- when "1" -%}
+      <li><a href="#windows-setup" data-cta="qs_s1_stuck_windows"><code>curl</code> is not recognized, or I'm on Windows</a></li>
+      <li><a href="#fail-path" data-cta="qs_s1_stuck_not_found"><code>flisk: command not found</code></a></li>
+      <li><a href="{{ '/docs/troubleshooting/' | relative_url }}" data-cta="qs_s1_stuck_installer">The installer stopped with an error</a></li>
+    {%- when "2" -%}
+      <li><a href="#fail-docker" data-cta="qs_s2_stuck_docker">Docker is not running</a></li>
+      <li><a href="#fail-tilt" data-cta="qs_s2_stuck_tilt">Tilt CLI is not installed</a></li>
+      <li><a href="#windows-setup" data-cta="qs_s2_stuck_wsl">It says I need WSL2 Ubuntu</a></li>
+    {%- when "3" -%}
+      <li><a href="#fail-ports" data-cta="qs_s3_stuck_ports">Ports Flisk needs are taken</a></li>
+      <li><a href="{{ '/docs/troubleshooting/' | relative_url }}" data-cta="qs_s3_stuck_no_links">It never printed the links</a></li>
+      <li><a href="#fail-docker" data-cta="qs_s3_stuck_docker">A Docker error</a></li>
+    {%- endcase -%}
+      <li>{%- capture qs_ask -%}I am stuck at step {{ include.step }} of the Flisk Quick Start (https://flisk.sh/docs/quickstart/). I see: {%- endcapture -%}
+      <a href="https://chat.flisk.si/?q={{ qs_ask | url_encode }}&amp;utm_source=flisk.sh&amp;utm_medium=quickstart&amp;utm_campaign=stuck" target="_blank" rel="noopener" data-cta="qs_s{{ include.step }}_stuck_other">Something else: ask in chat</a></li>
+    </ul>
+  </div>
+</div>
