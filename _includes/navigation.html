@@ -50,7 +50,8 @@
 
       <div class="aw-nav-mobile-actions">
         <a class="aw-nav-cta aw-nav-cta-sales" href="{{ '/#waitlist' | relative_url }}">Contact sales</a>
-        <a class="aw-nav-cta" href="{{ '/docs/quickstart/' | relative_url }}" data-cta="nav_start_free">Start free</a>
+        {%- comment -%} On the Quick Start itself, Start free jumps to step 1 instead of reloading the page (a stuck Windows visitor clicked it 7 times, 2026-12-19). {%- endcomment -%}
+        <a class="aw-nav-cta" href="{% if page.url contains 'docs/quickstart/' %}#install{% else %}{{ '/docs/quickstart/' | relative_url }}{% endif %}" data-cta="{% if page.url contains 'docs/quickstart/' %}nav_start_free_here{% else %}nav_start_free{% endif %}">Start free</a>
       </div>
     </div>
 
@@ -83,7 +84,7 @@
       <a href="{{ '/docs/' | relative_url }}" class="aw-nav-text">Docs</a>
       <a href="https://github.com/sponsors/flisk-sh" class="aw-nav-text aw-nav-sponsor" target="_blank" rel="noopener" data-cta="nav_sponsor"><i class="bi bi-heart" aria-hidden="true"></i> Sponsor</a>
       <a href="{{ '/#waitlist' | relative_url }}" class="aw-nav-cta aw-nav-cta-sales" title="Request an Enterprise or Premium license">Contact sales</a>
-      <a href="{{ '/docs/quickstart/' | relative_url }}" class="aw-nav-cta" data-cta="nav_start_free">Start free</a>
+      <a href="{% if page.url contains 'docs/quickstart/' %}#install{% else %}{{ '/docs/quickstart/' | relative_url }}{% endif %}" class="aw-nav-cta" data-cta="{% if page.url contains 'docs/quickstart/' %}nav_start_free_here{% else %}nav_start_free{% endif %}">Start free</a>
       <button class="aw-nav-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="aw-nav-links">
         <span></span><span></span>
       </button>

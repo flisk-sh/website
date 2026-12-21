@@ -3855,3 +3855,31 @@ body:has(.aw) .page-content {
 @media (prefers-reduced-motion: reduce) {
   .aw-docs-body .aw-reveal, .aw-docs-figure.aw-reveal .aw-step { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Quick Start: Windows box and "Did this work?" ---------- */
+.aw-qs-windows ul { margin: 0.75rem 0 0; padding-left: 1.25rem; }
+.aw-qs-windows li { margin: 0.35rem 0; }
+.aw-qs-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.75rem 0 2rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.aw-qs-check-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius);
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+.aw-qs-check-btn:hover, .aw-qs-check-btn[aria-expanded="true"] { border-color: rgba(255, 255, 255, 0.7); }
+.aw-qs-check-done { color: #6ee7b7; }
+.aw-qs-check-why { flex-basis: 100%; }
+.aw-qs-check-why p { margin: 0.25rem 0; }
+.aw-qs-check-why ul { margin: 0; padding-left: 1.25rem; }
+.aw-qs-check-why li { margin: 0.3rem 0; }

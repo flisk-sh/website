@@ -19,12 +19,22 @@ description: "Install Flisk, check your computer with flisk doctor, and start a 
 
         <span id="install-options"></span><span id="simple-setup"></span>
         <h2 id="install">1. Install Flisk</h2>
-        <div class="aw-codeblock">
+        <div class="aw-callout aw-qs-windows" id="on-windows" data-qs-windows hidden>
+          <h4>You are on Windows</h4>
+          <p>The commands below are for macOS, Linux and Ubuntu in WSL2. They do not work in PowerShell or cmd, and plain Windows cannot start a Docker app. Pick one:</p>
+          <ul>
+            <li><a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md" data-cta="qs_win_wsl2">Run the full app: set up Ubuntu in WSL2</a>, then follow the steps below inside Ubuntu.</li>
+            <li><a href="#windows-setup" data-cta="qs_win_powershell">Install in PowerShell and run the demo</a> (no Docker app).</li>
+            <li><a href="{{ '/sandbox/' | relative_url }}" data-cta="qs_win_sandbox">Try Flisk in your browser</a>, with nothing to install.</li>
+          </ul>
+        </div>
+        <div class="aw-codeblock" data-copy-cta="qs_copy_install">
           <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
           <pre>curl -fsSL https://flisk.sh/install.sh | sh
 flisk --version</pre>
         </div>
-        <p><strong>You should see:</strong> A version number. If you see <code>command not found</code>, go to <a href="#if-it-fails">If it fails</a>.</p>
+        <p><strong>You should see:</strong> A version number. If you see <code>command not found</code>, go to <a href="#if-it-fails">If it fails</a>. On Windows this line does not work in PowerShell: see <a href="#windows-setup">Windows</a>.</p>
+        {% include qs-step-check.html step="1" %}
         <details class="aw-docs-details">
           <summary>Install another way (AI agent, npm, pnpm, bun)</summary>
         <div class="aw-install-tabs">
@@ -67,31 +77,34 @@ flisk --version</pre>
 
         <span id="before-you-run-it"></span>
         <h2 id="check">2. Check your computer</h2>
-        <div class="aw-codeblock">
+        <div class="aw-codeblock" data-copy-cta="qs_copy_doctor">
           <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
           <pre>flisk doctor</pre>
         </div>
         <p><strong>You should see:</strong> A list of checks. The last line starts with <code>Doctor passed</code>. Yellow lines are tips, not errors. If a check fails, doctor says what to install or start.</p>
+        {% include qs-step-check.html step="2" %}
 
         <span id="start-from-a-working-example"></span><span id="what-actually-happens-when-you-run-it"></span>
         <h2 id="run">3. Start the app</h2>
-        <div class="aw-codeblock">
+        <div class="aw-codeblock" data-copy-cta="qs_copy_up">
           <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
           <pre>git clone https://github.com/flisk-sh/flisk-example
 cd flisk-example
 flisk up</pre>
         </div>
         <p><strong>You should see:</strong> Flisk says what it is doing at each step, then prints links to the website and the API. Open one. Leave <code>flisk up</code> running. Lost the links? Run <code>flisk networks</code> in a second terminal. To stop everything, run <code>flisk down</code>.</p>
+        {% include qs-step-check.html step="3" %}
 
         <h2 id="if-it-fails">If it fails</h2>
         <div class="aw-docs-table-wrap">
           <table class="aw-docs-table">
             <thead><tr><th scope="col">You see</th><th scope="col">Do this</th></tr></thead>
             <tbody>
-              <tr><td><code>flisk: command not found</code></td><td>The installer printed an <code>export PATH=…</code> line. Run it, then open a new terminal.</td></tr>
-              <tr><td><code>Docker (or a compatible container runtime) is not running</code></td><td>Start Docker Desktop, or run <code>colima start</code>, or on Linux <code>sudo systemctl start docker</code>. Check with <code>docker ps</code>.</td></tr>
-              <tr><td><code>Tilt CLI is not installed</code></td><td>On macOS run <code>brew install tilt</code>. On Linux follow the <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt install page</a>. Check with <code>tilt version</code>.</td></tr>
-              <tr><td><code>Ports Flisk needs are taken</code></td><td>Another program uses the port. See <a href="{{ '/docs/troubleshooting/' | relative_url }}#ports">Ports</a>.</td></tr>
+              <tr id="fail-windows"><td><code>curl</code> or <code>sh</code> is not recognized (Windows PowerShell or cmd)</td><td>That line is for macOS, Linux and WSL2. Use the <a href="#windows-setup">Windows</a> steps.</td></tr>
+              <tr id="fail-path"><td><code>flisk: command not found</code></td><td>The installer printed an <code>export PATH=…</code> line. Run it, then open a new terminal.</td></tr>
+              <tr id="fail-docker"><td><code>Docker (or a compatible container runtime) is not running</code></td><td>Start Docker Desktop, or run <code>colima start</code>, or on Linux <code>sudo systemctl start docker</code>. Check with <code>docker ps</code>.</td></tr>
+              <tr id="fail-tilt"><td><code>Tilt CLI is not installed</code></td><td>On macOS run <code>brew install tilt</code>. On Linux follow the <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt install page</a>. Check with <code>tilt version</code>.</td></tr>
+              <tr id="fail-ports"><td><code>Ports Flisk needs are taken</code></td><td>Another program uses the port. See <a href="{{ '/docs/troubleshooting/' | relative_url }}#ports">Ports</a>.</td></tr>
               <tr><td>npm stops with <code>EEXIST: file already exists</code></td><td>You had the old <code>@tdk-landscape/tdk-cli-core</code> package. Run <code>npm uninstall -g @tdk-landscape/tdk-cli-core &amp;&amp; npm install -g @flisk-sh/flisk</code>.</td></tr>
             </tbody>
           </table>
@@ -102,7 +115,7 @@ flisk up</pre>
         <details class="aw-docs-details" id="just-look">
           <summary>No Docker? Run the one-line demo</summary>
           <p>Needs Node.js {{ site.data.flisk.prereq_node }}. Nothing to install. It starts a small app (a website and an API) and opens it in your browser.</p>
-          <div class="aw-codeblock">
+          <div class="aw-codeblock" data-copy-cta="qs_copy_demo">
             <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
             <pre>npx @flisk-sh/flisk demo</pre>
           </div>
@@ -132,7 +145,7 @@ flisk resource web --type frontend --framework vue --stack shop   <span class="c
           <summary>Windows</summary>
           <p>Best way: use Ubuntu in WSL2 and follow the three steps above. Here is the <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">WSL2 Ubuntu setup</a>.</p>
           <p>Plain Windows (AMD64) can install Flisk and run <code>flisk demo</code>. It cannot start a Docker app. Install from PowerShell:</p>
-          <div class="aw-codeblock">
+          <div class="aw-codeblock" data-copy-cta="qs_copy_win_install">
             <div class="aw-codeblock-head"><i></i><i></i><i></i><span>PowerShell</span></div>
             <pre>irm https://flisk.sh/install.ps1 | iex</pre>
           </div>
@@ -143,13 +156,13 @@ flisk resource web --type frontend --framework vue --stack shop   <span class="c
 powershell -ExecutionPolicy Bypass -File .\install-flisk.ps1</pre>
           </div>
           <p>Close PowerShell and open a new window. Then check:</p>
-          <div class="aw-codeblock">
+          <div class="aw-codeblock" data-copy-cta="qs_copy_win_check">
             <div class="aw-codeblock-head"><i></i><i></i><i></i><span>PowerShell</span></div>
             <pre>flisk --version
 flisk runtime --check-assets
 flisk doctor</pre>
           </div>
-          <p>On plain Windows, <code>flisk doctor</code> says that starting a Docker app needs WSL2 Ubuntu. That is expected. There is no Windows ARM64 build.</p>
+          <p>On plain Windows, <code>flisk doctor</code> says that starting a Docker app needs WSL2 Ubuntu. That is expected. Run <code>flisk demo</code> to see a small app start, or <a href="{{ '/sandbox/' | relative_url }}" data-cta="qs_win_sandbox_bottom">try Flisk in your browser</a>. There is no Windows ARM64 build.</p>
         </details>
 
         <details class="aw-docs-details">
@@ -225,6 +238,25 @@ docker compose run --rm flisk flisk project --yes</pre>
     if (target) target.style.display = '';
     var lbl = wrap.querySelector('.aw-install-tab-label');
     if (lbl) lbl.textContent = labels[key] || key;
+  });
+})();
+</script>
+
+<script>
+// Windows visitors see the Windows box first: the curl line does not work in PowerShell (a visitor reloaded this page
+// about 20 times on 2026-12-19). The step checks count, through data-cta, which step people get stuck on and why.
+(function () {
+  var ua = navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || navigator.userAgent || '';
+  var box = document.querySelector('[data-qs-windows]');
+  if (box && /win/i.test(ua) && !/darwin|mac/i.test(ua)) {
+    box.hidden = false;
+    var seen = function () { if (typeof window.flisk === 'function') window.flisk('qs_win_box_shown'); };
+    if (document.readyState === 'complete') seen(); else window.addEventListener('load', seen);
+  }
+  document.querySelectorAll('[data-qs-check]').forEach(function (c) {
+    var why = c.querySelector('[data-qs-why]'), done = c.querySelector('[data-qs-done]'), stuck = c.querySelector('[data-qs-stuck]');
+    c.querySelector('[data-qs-ok]').addEventListener('click', function () { why.hidden = true; done.hidden = false; stuck.setAttribute('aria-expanded', 'false'); });
+    stuck.addEventListener('click', function () { done.hidden = true; why.hidden = !why.hidden; stuck.setAttribute('aria-expanded', String(!why.hidden)); });
   });
 })();
 </script>
