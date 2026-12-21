@@ -31,5 +31,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const before = readFileSync(file, "utf8");
   const after = setCliVersion(before, version);
   if (after !== before) writeFileSync(file, after);
-  console.log(after === before ? `cli_version already ${version}` : `cli_version now ${version}`);
+  // The version is not echoed: it can come from the command line, and only fixed text goes to the log.
+  console.log(after === before ? "cli_version already current" : "cli_version updated in _data/flisk.yml");
 }
