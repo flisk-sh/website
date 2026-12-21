@@ -19,7 +19,7 @@ const NEAR = 200;
 
 export function pageText(html) {
   return html
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style\b[^>]*>/gi, ' ')
     .split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : ' ' + part.slice(part.indexOf(">") + 1))).join("")
     .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ');
