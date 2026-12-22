@@ -416,21 +416,6 @@ flisk connect claude{% endcapture %}
           </div>
           <p class="aw-price-footnote">Already know you want to pay? <a href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_premium">Request a paid license</a>.</p>
         </div>
-
-        <div class="aw-price-card">
-          <div class="aw-price-name">Enterprise</div>
-          <div class="aw-price-value">Custom</div>
-          <p class="aw-price-desc">For orgs that need SSO, an air gap or an SLA.</p>
-          <ul class="aw-price-list">
-            <li>Everything in Premium</li>
-            <li>Unlimited project IDs per license key</li>
-            <li>SSO, audit logs and air-gapped install</li>
-            <li>Custom terms and an SLA</li>
-            <li>A direct support line</li>
-          </ul>
-          <a class="aw-price-cta" href="{{ '/#waitlist' | relative_url }}" data-cta="pricing_enterprise">Contact us →</a>
-          <p class="aw-price-footnote">Pick Enterprise in the license request below and we reply with a quote.</p>
-        </div>
       </div>
 
       <div class="aw-why">
@@ -442,7 +427,7 @@ flisk connect claude{% endcapture %}
           </div>
           <div class="aw-why-item">
             <strong>What ${{ site.data.flisk.team_price }} adds</strong>
-            <p>The extras on the Premium card, for up to {{ site.data.flisk.premium_project_limit }} project IDs per key. SSO is on Enterprise.</p>
+            <p>The extras on the Premium card, for up to {{ site.data.flisk.premium_project_limit }} project IDs per key.</p>
           </div>
         </div>
       </div>
@@ -461,7 +446,7 @@ flisk connect claude{% endcapture %}
   <section class="aw-section aw-cta aw-cta-quiet" id="waitlist">
     <div class="aw-wrap">
       <h2>Get your<br />Premium license.</h2>
-      <p class="aw-cta-sub">Core stays free. Premium is a separate key for the paid extras; no key required to run <span class="aw-mono">flisk up</span>. Need SSO, air-gapped, or an SLA? Pick Enterprise.</p>
+      <p class="aw-cta-sub">Core stays free. Premium is a separate key for the paid extras; no key required to run <span class="aw-mono">flisk up</span>.</p>
 
       <details class="aw-license" data-license>
         <summary class="aw-btn aw-btn-ghost" data-cta="license_open">Request a license</summary>
@@ -472,7 +457,6 @@ flisk connect claude{% endcapture %}
         <label>Which license do you want?</label>
         <div class="aw-features">
           <label><input type="radio" name="license-plan" class="plan-radio" value="Premium — ${{ site.data.flisk.team_price }}/dev/month, up to {{ site.data.flisk.premium_project_limit }} project IDs per key" checked /> Premium, ${{ site.data.flisk.team_price }}/dev/mo</label>
-          <label><input type="radio" name="license-plan" class="plan-radio" value="Enterprise — custom pricing, unlimited project IDs, SSO/audit logs/air-gapped/SLA" /> Enterprise, custom</label>
         </div>
 
         <label>Which features interest you?</label>
@@ -485,7 +469,7 @@ flisk connect claude{% endcapture %}
         </div>
 
         <button type="submit" class="aw-btn aw-btn-solid" id="waitlist-submit-btn">Request my license →</button>
-        <p class="aw-form-note">Free needs no license key: install and run <span class="aw-mono">flisk up</span>. Premium/Enterprise requests are submitted directly, no mail client needed, no spam, unsubscribe anytime.</p>
+        <p class="aw-form-note">Free needs no license key: install and run <span class="aw-mono">flisk up</span>. Premium requests are submitted directly, no mail client needed, no spam, unsubscribe anytime.</p>
         <div class="aw-form-note aw-issued-key" id="waitlist-request-received" style="display:none;">
           Request received. We'll follow up by email. Thanks for your interest in Flisk!
         </div>
@@ -529,7 +513,7 @@ function calcRoi() {
 // Homepage no longer renders the ROI widget; initialize only when its controls exist.
 if (document.getElementById('roi-devs')) calcRoi();
 
-/* Premium and Enterprise requests are filed via the worker for manual follow-up.
+/* Premium requests are filed via the worker for manual follow-up.
    Free needs no license key; the quickstart is the path for free users.
    mailto is only a last-resort fallback if the worker itself is unreachable. */
 var REQUEST_LICENSE_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/request-license';

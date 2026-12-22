@@ -1,10 +1,10 @@
 {%- assign product_paths = '/features/,/layers/,/sandbox/,/agents/,/mcp/' | split: ',' %}
-{%- assign enterprise_paths = '/why/,/fit/,/migrate/,/waiting/,/no-lock-in/,/compare/,/docs/with-helm/,/docs/claims/' | split: ',' %}
+{%- assign why_paths = '/why/,/fit/,/migrate/,/waiting/,/no-lock-in/,/compare/,/docs/with-helm/,/docs/claims/' | split: ',' %}
 {%- assign resource_paths = '/docs/,/blog/,/benchmarks/' | split: ',' %}
-{%- assign in_product = false %}{% assign in_enterprise = false %}{% assign in_resources = false %}
+{%- assign in_product = false %}{% assign in_why = false %}{% assign in_resources = false %}
 {%- for p in product_paths %}{% if page.url contains p %}{% assign in_product = true %}{% endif %}{% endfor %}
-{%- for p in enterprise_paths %}{% if page.url contains p %}{% assign in_enterprise = true %}{% endif %}{% endfor %}
-{%- unless in_enterprise %}{% for p in resource_paths %}{% if page.url contains p %}{% assign in_resources = true %}{% endif %}{% endfor %}{% endunless %}
+{%- for p in why_paths %}{% if page.url contains p %}{% assign in_why = true %}{% endif %}{% endfor %}
+{%- unless in_why %}{% for p in resource_paths %}{% if page.url contains p %}{% assign in_resources = true %}{% endif %}{% endfor %}{% endunless %}
 <nav class="aw-nav" aria-label="Main navigation">
   <div class="aw-nav-bar">
     <a class="aw-brand" href="{{ '/' | relative_url }}" aria-label="Flisk CLI home">
@@ -12,13 +12,13 @@
     </a>
 
     <div class="aw-nav-links" id="aw-nav-links">
-      {%- assign menus = "products,enterprise,resources" | split: "," %}
+      {%- assign menus = "products,why,resources" | split: "," %}
       {%- for key in menus %}
       {%- assign groups = site.data.nav[key] %}
       {%- assign link_count = 0 %}{% for g in groups %}{% assign link_count = link_count | plus: g.links.size %}{% endfor %}
       {%- assign menu_active = false %}
       {%- if key == "products" and in_product %}{% assign menu_active = true %}{% endif %}
-      {%- if key == "enterprise" and in_enterprise %}{% assign menu_active = true %}{% endif %}
+      {%- if key == "why" and in_why %}{% assign menu_active = true %}{% endif %}
       {%- if key == "resources" and in_resources %}{% assign menu_active = true %}{% endif %}
       <details class="aw-nav-more{% if menu_active %} is-active{% endif %}">
         <summary>{{ key | capitalize }} <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
@@ -49,7 +49,7 @@
       <a class="aw-nav-link aw-nav-sponsor-mobile" href="https://github.com/sponsors/flisk-sh" target="_blank" rel="noopener">Sponsor</a>
 
       <div class="aw-nav-mobile-actions">
-        <a class="aw-nav-cta aw-nav-cta-sales" href="{{ '/#waitlist' | relative_url }}">Contact sales</a>
+        <a class="aw-nav-cta aw-nav-cta-sales" href="{{ '/#waitlist' | relative_url }}">Premium license</a>
         {%- comment -%} On the Quick Start itself, Start free jumps to step 1 instead of reloading the page (a stuck Windows visitor clicked it 7 times, 2026-12-19). {%- endcomment -%}
         <a class="aw-nav-cta" href="{% if page.url contains 'docs/quickstart/' %}#install{% else %}{{ '/docs/quickstart/' | relative_url }}{% endif %}" data-cta="{% if page.url contains 'docs/quickstart/' %}nav_start_free_here{% else %}nav_start_free{% endif %}">Start free</a>
       </div>
@@ -83,7 +83,7 @@
       </details>
       <a href="{{ '/docs/' | relative_url }}" class="aw-nav-text">Docs</a>
       <a href="https://github.com/sponsors/flisk-sh" class="aw-nav-text aw-nav-sponsor" target="_blank" rel="noopener" data-cta="nav_sponsor"><i class="bi bi-heart" aria-hidden="true"></i> Sponsor</a>
-      <a href="{{ '/#waitlist' | relative_url }}" class="aw-nav-cta aw-nav-cta-sales" title="Request an Enterprise or Premium license">Contact sales</a>
+      <a href="{{ '/#waitlist' | relative_url }}" class="aw-nav-cta aw-nav-cta-sales" title="Request a Premium license">Premium</a>
       <a href="{% if page.url contains 'docs/quickstart/' %}#install{% else %}{{ '/docs/quickstart/' | relative_url }}{% endif %}" class="aw-nav-cta" data-cta="{% if page.url contains 'docs/quickstart/' %}nav_start_free_here{% else %}nav_start_free{% endif %}">Start free</a>
       <button class="aw-nav-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="aw-nav-links">
         <span></span><span></span>

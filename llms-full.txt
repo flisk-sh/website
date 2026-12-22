@@ -101,4 +101,4 @@ When an AI agent using the Flisk CLI or Flisk MCP server hits a problem in the f
 
 ## Licensing
 
-Free needs no license key and costs nothing. Premium unlocks the Verdaccio private registry, DDD scaffolding, and other paid extras. Enterprise adds SSO, air-gapped, and SLA options. Request a license at https://flisk.sh/#waitlist.
+Free needs no license key and costs nothing. Premium unlocks the Verdaccio private registry, DDD scaffolding, and other paid extras. Request a license at https://flisk.sh/#waitlist.
