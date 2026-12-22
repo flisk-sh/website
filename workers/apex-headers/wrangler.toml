@@ -7,3 +7,9 @@ routes = [
   { pattern = "flisk.sh/*", zone_name = "flisk.sh" },
   { pattern = "www.flisk.sh/*", zone_name = "flisk.sh" },
 ]
+
+# Workers Free allows 100,000 requests a day for the whole account, so files skip this Worker. The flisk.sh zone has two
+# settings that wrangler cannot write; keep them when you change the routes above:
+#   - Workers route `flisk.sh/assets/*` with no Worker: scripts, styles and images go straight to GitHub Pages.
+#   - Response header rule "flisk.sh/assets security headers": the same headers src/index.js sets. When you change CSP or
+#     HEADERS there, change this rule too.
