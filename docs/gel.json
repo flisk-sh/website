@@ -80,7 +80,8 @@
     "docker-pip-binary": "report",
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",
-    "shared-files": "report"
+    "shared-files": "report",
+    "third-party-hosts": "report"
   },
   "status": "active",
   "owner": "@odykyi",
