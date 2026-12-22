@@ -58,5 +58,7 @@ test("fonts come from this site: the CSP names no Google host and the layout lin
 });
 
 test("font-src allows the shared bar's fonts from flisk.si", async () => {
-  assert.ok(directive(await cspOf("/"), "font-src").includes("https://flisk.si"));
+  const barFontHost = new URL("https://flisk.si/assets/fonts/bar/").origin;
+  const sources = directive(await cspOf("/"), "font-src");
+  assert.ok(sources.includes(barFontHost), `font-src must list ${barFontHost}, got ${sources.join(" ")}`);
 });
