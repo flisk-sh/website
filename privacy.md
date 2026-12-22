@@ -28,7 +28,7 @@ permalink: /privacy/
       <p>The site is a set of static files hosted on GitHub Pages, with Cloudflare in front of the <code>flisk.sh</code> domain to add security headers and content negotiation. GitHub and Cloudflare process ordinary request data such as IP address, user agent and requested URL to deliver the site and protect it from abuse, under their own privacy terms. We do not build user profiles from those logs.</p>
 
       <h2>Third-party resources</h2>
-      <p>Pages load fonts and icons from Google Fonts, Fontshare and jsDelivr, and badges from Product Hunt, Toolradar and DevHunt. Those services see the request your browser makes, including your IP address, as with any embedded resource. The Flisk CLI installer and npm packages are separate downloads with their own behaviour; the CLI runs on your machine and does not send your project's code to us.</p>
+      <p>Pages load the Satoshi typeface from Fontshare and icons and scripts from jsDelivr and cdnjs; the other fonts are served from this site, and badges from Product Hunt, Toolradar and DevHunt. Those services see the request your browser makes, including your IP address, as with any embedded resource. The Flisk CLI installer and npm packages are separate downloads with their own behaviour; the CLI runs on your machine and does not send your project's code to us.</p>
 
       <h2>Email</h2>
       <p>If you write to <a href="mailto:hello@flisk.sh">hello@flisk.sh</a>, we receive your email address and whatever you include in the message, and we use it to answer you. We do not add you to a mailing list without asking.</p>
