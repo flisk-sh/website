@@ -18,7 +18,7 @@ permalink: /contact/
       <p class="aw-lead">Email is the direct route for anything that is not already a public issue: <a href="mailto:hello@flisk.sh">hello@flisk.sh</a>.</p>
 
       <h2>Email</h2>
-      <p>Write to <a href="mailto:hello@flisk.sh">hello@flisk.sh</a> for general questions, licensing, Premium and Enterprise enquiries, or anything you would rather not post in public. Include your Flisk version (run <code>flisk --version</code>) and your operating system when you report a problem; the reproduction steps and the output of <code>flisk doctor</code> make a fix much faster.</p>
+      <p>Write to <a href="mailto:hello@flisk.sh">hello@flisk.sh</a> for general questions, licensing, Premium enquiries, or anything you would rather not post in public. Include your Flisk version (run <code>flisk --version</code>) and your operating system when you report a problem; the reproduction steps and the output of <code>flisk doctor</code> make a fix much faster.</p>
 
       <h2>GitHub</h2>
       <p>The source code, issue tracker and documentation live in the <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">flisk-sh GitHub organization</a>. Open a bug report or feature request in the <a href="https://github.com/flisk-sh/flisk-cli/issues" target="_blank" rel="noopener">flisk-cli issue tracker</a>, or send a pull request when you already have a fix. Contributions follow the repository's contribution guide.</p>

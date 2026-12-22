@@ -33,10 +33,9 @@ apps:
       - { name: "command comparer", desc: "the same task in flisk, compose and tilt", href: "https://cmd.flisk.si/", icon: products/command-comparer }
       - { name: "personal demos", desc: "a running demo stack made from your post on x", href: "https://demo.flisk.si/", icon: products/personal-demos }
 
-enterprise:
-  - label: Enterprise
+why:
+  - label: Why Flisk
     links:
-      - { name: "enterprise license", desc: "sso, air-gapped installs and an sla", href: "/#waitlist", icon: site/enterprise-license }
       - { name: "who uses flisk", desc: "teams that agreed to be listed", href: "/#adopters", icon: site/who-uses-flisk }
       - { name: "flisk with helm", desc: "flisk on laptops, helm in your cluster", href: /docs/with-helm/, icon: site/flisk-with-helm }
       - { name: "no lock-in", desc: "every generated file is plain docker and starlark", href: /no-lock-in/, icon: site/no-lock-in }

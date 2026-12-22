@@ -200,14 +200,14 @@ docker compose run --rm flisk flisk project --yes</pre>
         </details>
 
         <details class="aw-docs-details">
-          <summary>I have a Premium or Enterprise key</summary>
+          <summary>I have a Premium key</summary>
           <p>Flisk is free and needs no key. A key is only for paid extras, such as Verdaccio (a local npm registry) and Sablier (stops services nobody is using). Playwright, C4 and AGENTS.md are free when generated in your repo. A key is needed only to download their implementations.</p>
           <p>Run this before <code>flisk up</code>:</p>
           <div class="aw-codeblock">
             <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
             <pre>export FLISK_LICENSE_KEY=&lt;your-license-key&gt;</pre>
           </div>
-          <p>To keep it, add that line to <code>~/.zshrc</code> or <code>~/.bashrc</code>. One key covers up to {{ site.data.flisk.premium_project_limit }} projects. Enterprise has no limit. If the key is missing, expired or cannot be checked, Flisk keeps running with the free engine.</p>
+          <p>To keep it, add that line to <code>~/.zshrc</code> or <code>~/.bashrc</code>. One key covers up to {{ site.data.flisk.premium_project_limit }} projects. If the key is missing, expired or cannot be checked, Flisk keeps running with the free engine.</p>
         </details>
 
         <p id="next"><strong>Next:</strong> <a href="{{ '/docs/examples/' | relative_url }}">copy another ready-made app</a>, <a href="{{ '/docs/configuration/' | relative_url }}">see every setting in <code>service.json</code></a>, or <a href="{{ '/docs/cli/' | relative_url }}">see every command on one page</a>.</p>

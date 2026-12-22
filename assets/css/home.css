@@ -1212,9 +1212,9 @@ button.aw-gen-node:focus-visible,
 /* ---------------- Pricing ---------------- */
 .aw-pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
-  max-width: min(72rem, 100%);
+  max-width: min(48rem, 100%);
   margin: 0 auto;
 }
 

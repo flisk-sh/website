@@ -164,7 +164,7 @@ Current skills include:
 
 ## Licensing
 
-Free needs no license key and costs nothing, ever — `flisk up` runs with zero setup. Premium unlocks the Verdaccio private registry, DDD scaffolding, and other paid extras, up to {{ site.data.flisk.premium_project_limit }} project IDs per key. Enterprise adds SSO, air-gapped, and SLA options.
+Free needs no license key and costs nothing, ever — `flisk up` runs with zero setup. Premium unlocks the Verdaccio private registry, DDD scaffolding, and other paid extras, up to {{ site.data.flisk.premium_project_limit }} project IDs per key.
 
 - [Request a license]({{ '/#waitlist' | absolute_url }})
 

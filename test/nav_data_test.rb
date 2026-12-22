@@ -5,7 +5,7 @@ require "yaml"
 
 # The header menus come from _data/nav.yml. An unquoted comma inside a
 # flow mapping silently splits a value into a new key, which cut menu
-# descriptions short ("enterprise license: sso"). Guard every entry.
+# descriptions short ("a map of local dev tools"). Guard every entry.
 class NavDataTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
   KEYS = %w[name desc desc_from href icon bi].freeze
