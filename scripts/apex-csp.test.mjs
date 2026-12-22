@@ -46,3 +46,13 @@ test("script-src stays a list of named hosts, with no wildcard", async () => {
   const sources = directive(await cspOf("/"), "script-src");
   assert.ok(!sources.some((s) => s === "*" || s === "https:" || s.includes("*")), `no wildcard in ${sources.join(" ")}`);
 });
+
+test("fonts come from this site: the CSP names no Google host and the layout links the self-hosted stylesheet", async () => {
+  const csp = await cspOf("/");
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(csp), "the CSP must not list Google Fonts hosts");
+  const layout = readFileSync(new URL("../_layouts/default.html", import.meta.url), "utf8");
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(layout), "the layout must not request Google Fonts");
+  const css = layout.match(/'(\/fonts\/fonts-[0-9a-f]+\.css)' \| relative_url/)?.[1];
+  assert.ok(css, "the layout links /fonts/fonts-<hash>.css through relative_url, so it resolves from every folder");
+  assert.ok(readFileSync(new URL(`..${css}`, import.meta.url), "utf8").includes("font-display: swap"));
+});
