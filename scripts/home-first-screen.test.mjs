@@ -76,8 +76,8 @@ test("only the English home page takes the light family look", () => {
   const block = layout.slice(layout.indexOf("{% if page.url == '/' %}\n  <!-- The English home page"));
   assert.match(block.slice(0, 600), /home-light\.css/);
   assert.match(layout, /\{% else %\} class="aw-light"\{% endif %\}>/);
-  assert.ok(existsSync(join(root, "assets/fonts/Mona-Sans.woff2")), "the family font is self-hosted");
-  assert.ok(existsSync(join(root, "assets/fonts/Mona-Sans.OFL.txt")), "with its licence");
+  assert.ok(existsSync(join(root, "assets/fonts/flisk-sans/flisk-sans-latin.woff2")), "the family font is self-hosted");
+  assert.ok(existsSync(join(root, "assets/fonts/flisk-sans/OFL.txt")), "with its licence");
   assert.ok(existsSync(join(root, "assets/img/home/light.webp")), "the green light picture is a local file");
   const css = read("assets/css/home-light.css");
   assert.ok(!/fonts\.googleapis|https?:\/\//.test(css), "the light look loads nothing from other hosts");

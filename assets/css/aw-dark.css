@@ -1,5 +1,5 @@
 /* ============================================================
-   Flisk — shared dark design system for subpages (Satoshi)
+   Flisk — shared dark design system for subpages (Flisk Sans)
    Scoped under .aw wrapper; body tinted only when .aw present
    ============================================================ */
 
@@ -97,9 +97,9 @@ body:has(.aw) .page-content {
   margin: 0;
   color: #fff;
   font-size: clamp(3rem, 5.5vw, 5.75rem);
-  font-weight: 700;
+  font-weight: 450;
   line-height: 0.98;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.016em;
   text-wrap: balance;
 }
 
@@ -241,7 +241,7 @@ body:has(.aw) .page-content {
 }
 
 .aw {
-  font-family: 'Satoshi', 'Space Grotesk', sans-serif;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   color: #ececf1;
   background: #0a0a0e;
   -webkit-font-smoothing: antialiased;
@@ -294,8 +294,8 @@ body:has(.aw) .page-content {
   max-width: 72rem;
   font-size: clamp(2.75rem, 5vw, 5rem);
   line-height: 1.03;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   color: #fff;
   margin: 0;
 }
@@ -366,8 +366,8 @@ body:has(.aw) .page-content {
 
 .aw-head h2 {
   font-size: clamp(2rem, 3.6vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   line-height: 1.06;
   color: #fff;
   margin: 0 0 1rem;
@@ -401,8 +401,8 @@ body:has(.aw) .page-content {
 .aw-card h3,
 .aw-card h4 {
   font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   color: #fff;
   margin: 0 0 0.5rem;
 }
@@ -439,8 +439,8 @@ body:has(.aw) .page-content {
 
 .aw-cat-head h3 {
   font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   color: #fff;
   margin: 0;
 }
@@ -493,8 +493,8 @@ body:has(.aw) .page-content {
 
 .aw-story-left h2 {
   font-size: clamp(2.25rem, 4vw, 3.75rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   line-height: 1.05;
   color: #fff;
   margin: 0 0 1.5rem;
@@ -1138,8 +1138,8 @@ body:has(.aw) .page-content {
 
 .aw-docs-body h1 {
   font-size: clamp(2.25rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   color: #fff;
   margin: 0 0 1.25rem;
 }
@@ -1159,15 +1159,15 @@ body:has(.aw) .page-content {
 
 .aw-docs-body h2 {
   font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   color: #fff;
   margin: 3.5rem 0 1.25rem;
 }
 
 .aw-docs-body h3 {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 450;
   color: #fff;
   margin: 2.5rem 0 0.875rem;
 }
@@ -1271,7 +1271,7 @@ body:has(.aw) .page-content {
 .aw-blog-kicker strong {
   display: block;
   margin-bottom: 0.75rem;
-  font-family: 'Satoshi', 'Space Grotesk', sans-serif;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 1rem;
   color: #fff;
   letter-spacing: -0.015em;
@@ -1606,7 +1606,7 @@ body:has(.aw) .page-content {
 
 /* ---------------- Blog index ---------------- */
 .aw-blog-index {
-  font-family: 'Satoshi', 'Space Grotesk', sans-serif;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
 }
 
 .aw-blog-hero {
@@ -1650,9 +1650,9 @@ body:has(.aw) .page-content {
   max-width: 16ch;
   margin: 0 auto;
   font-size: clamp(3.4rem, 7vw, 7.4rem);
-  font-weight: 600;
+  font-weight: 450;
   line-height: 0.94;
-  letter-spacing: 0;
+  letter-spacing: -0.016em;
   color: #fff;
   text-wrap: balance;
 }
@@ -1740,9 +1740,9 @@ body:has(.aw) .page-content {
   margin: 0;
   color: #fff;
   font-size: clamp(2.8rem, 5vw, 5.4rem);
-  font-weight: 600;
+  font-weight: 450;
   line-height: 0.98;
-  letter-spacing: 0;
+  letter-spacing: -0.016em;
 }
 
 .aw-blog-section-head p {
@@ -2311,8 +2311,8 @@ body:has(.aw) .page-content {
 
 .aw-band h2 {
   font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   color: #fff;
   margin: 0 0 1.25rem;
 }
@@ -2332,8 +2332,8 @@ body:has(.aw) .page-content {
 .aw-statement h2 {
   font-size: clamp(2rem, 4vw, 3.75rem);
   line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   max-width: 72rem;
   margin: 0 auto;
   color: #fff;
@@ -2793,9 +2793,9 @@ body:has(.aw) .page-content {
 .aw-docs-body .aw-example-copy h3 {
   margin: 0 0 1rem;
   font-size: clamp(1.75rem, 2.6vw, 2.4rem);
-  font-weight: 800;
+  font-weight: 450;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.016em;
   color: #fff;
   text-wrap: balance;
 }
@@ -3109,9 +3109,9 @@ body:has(.aw) .page-content {
 
 /* Mono headings with tight tracking; card titles keep the sans face. */
 .aw-inner :is(.aw-subhero h1, .aw-head h2, .aw-band h2, .aw-cat-head h3, .aw-blog-section-head h2) {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-weight: 400;
-  letter-spacing: -0.06em;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -3120,9 +3120,9 @@ body:has(.aw) .page-content {
 
 /* Docs: mono titles, with "# docs" above the page title. */
 .aw-inner .aw-docs-body > :is(h1, h2) {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-weight: 400;
-  letter-spacing: -0.05em;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-weight: 450;
+  letter-spacing: -0.016em;
 }
 
 .aw-inner .aw-docs-body > h1::before {
@@ -3607,7 +3607,7 @@ body:has(.aw) .page-content {
   border-radius: var(--radius);
   background: transparent;
   color: rgba(236, 236, 241, 0.7);
-  font: 600 0.85rem 'Satoshi', sans-serif;
+  font: 600 0.85rem 'Flisk Sans', system-ui, sans-serif;
   cursor: pointer;
 }
 .aw-mcp-client:hover { color: #ececf1; border-color: rgba(255, 255, 255, 0.28); }
@@ -3638,7 +3638,7 @@ body:has(.aw) .page-content {
 .aw-mcp-copy {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.45rem;
   padding: 0.55rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.08); color: #ececf1; font: 600 0.8rem 'Satoshi', sans-serif; cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); color: #ececf1; font: 600 0.8rem 'Flisk Sans', system-ui, sans-serif; cursor: pointer;
   transition: background 180ms ease, transform 180ms ease;
 }
 .aw-mcp-copy:hover { background: rgba(255, 255, 255, 0.14); }
