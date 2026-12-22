@@ -197,7 +197,7 @@ footer a{color:var(--dim)}
 (() => {
   const DEFAULT = "https://raw.githubusercontent.com/flisk-sh/flisk/benchmarks-data/stack-timings/latest.json";
   const qd = new URLSearchParams(location.search).get("data");
-  const DATA = qd && /^(https:\/\/raw\.githubusercontent\.com\/flisk-sh\/|\/)/.test(qd) ? qd : DEFAULT;
+  const DATA = qd && /^(https:\/\/raw\.githubusercontent\.com\/flisk-sh\/|\/)/.test(qd) && !qd.startsWith("//") && !qd.startsWith("/\\") ? qd : DEFAULT;
   const RUNS = "https://github.com/flisk-sh/flisk-cli/actions/workflows/e2e-resource-types.yml";
   const ICON_CDN = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/";
   const NAMES = { bun: "Bun", python: "Python", go: "Go", rust: "Rust", node: "Node.js", hono: "Hono", express: "Express", elysia: "Elysia", fastify: "Fastify", h3: "h3", koa: "Koa", nestjs: "NestJS", react: "React", vue: "Vue", svelte: "Svelte", preact: "Preact", lit: "Lit", solid: "Solid", qwik: "Qwik", vanilla: "Vanilla JS", "tanstack-router": "TanStack Router", next: "Next.js", library: "Library", sdk: "SDK", worker: "Worker", migrator: "Migrator", mcp: "MCP server", agent: "Agent", database: "Database", prisma: "Prisma", drizzle: "Drizzle", byo: "BYO container", "byo-jobs": "BYO jobs", "byo-pair": "BYO pair", monitoring: "Monitoring", elk: "ELK", debezium: "Debezium", golden_image: "Golden image", verdaccio: "Verdaccio" };
