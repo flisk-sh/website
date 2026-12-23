@@ -13,3 +13,8 @@ routes = [
 #   - Workers route `flisk.sh/assets/*` with no Worker: scripts, styles and images go straight to GitHub Pages.
 #   - Response header rule "flisk.sh/assets security headers": the same headers src/index.js sets. When you change CSP or
 #     HEADERS there, change this rule too.
+
+# Stored logs: errors and console lines, not a record of every request (invocation_logs).
+[observability.logs]
+enabled = true
+invocation_logs = false
