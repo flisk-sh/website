@@ -28,8 +28,8 @@
   --color-info: #3b82f6;
 
   /* Typography */
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Flisk Sans', system-ui, sans-serif;
+  --font-body: 'Flisk Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Spacing */
@@ -89,8 +89,8 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 450;
+  letter-spacing: -0.016em;
   line-height: 1.2;
 }
 
@@ -528,7 +528,7 @@ html {
   border-bottom: 1px solid transparent;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  font-family: 'Satoshi', system-ui, sans-serif;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
 }
 
@@ -579,7 +579,7 @@ html {
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius);
   color: rgba(236, 236, 241, 0.64);
-  font: 500 0.875rem/1.5 'Satoshi', system-ui, sans-serif;
+  font: 500 0.875rem/1.5 'Flisk Sans', system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
   transition: color 140ms ease, background 140ms ease;
@@ -684,7 +684,7 @@ html {
   gap: 0.4rem;
   padding: 0.25rem 0.5rem;
   color: rgba(236, 236, 241, 0.64);
-  font: 500 0.875rem 'Satoshi', system-ui, sans-serif;
+  font: 500 0.875rem 'Flisk Sans', system-ui, sans-serif;
   text-decoration: none;
 }
 
@@ -703,7 +703,7 @@ html {
   border-radius: var(--radius);
   background: transparent;
   color: #ececf1;
-  font: 500 0.875rem/1.5 'Satoshi', system-ui, sans-serif;
+  font: 500 0.875rem/1.5 'Flisk Sans', system-ui, sans-serif;
   text-decoration: none;
   white-space: nowrap;
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -795,15 +795,15 @@ html {
   }
 }
 /* ---------------- One h1 face across the site ----------------
-   Every page's main heading uses the same mono face, weight, tracking and size
-   scale (after warp.dev). Page stylesheets set their own h1 rules with higher
+   Every page's main heading uses the same face (Flisk Sans), weight (450), tracking
+   (-0.016em) and size scale. Text is 400 with normal spacing; code stays JetBrains Mono. Page stylesheets set their own h1 rules with higher
    specificity, so these four properties are pinned here; colour, accent spans
    and layout stay per page. */
 h1 {
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
-  font-weight: 400 !important;
+  font-family: 'Flisk Sans', system-ui, sans-serif !important;
+  font-weight: 450 !important;
   font-size: clamp(2.25rem, 4.4vw, 3.5rem) !important;
-  letter-spacing: -0.06em !important;
+  letter-spacing: -0.016em !important;
   line-height: 1.2;
 }
 

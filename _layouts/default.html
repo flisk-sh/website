@@ -26,22 +26,13 @@
   <!-- Bootstrap 5.3.2 CSS, trimmed to the classes the site uses and served from this origin. Regenerate with scripts/purge-bootstrap.sh after adding Bootstrap classes. -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/bootstrap.purged.min.css?v={{ site.time | date: '%s' }}" />
   
-  <!-- Bootstrap Icons and web fonts load without blocking the first paint (media=print swap); fonts use display=swap. Satoshi is the display face; Cabinet Grotesk loads only on /sandbox/. -->
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <!-- Bootstrap Icons load without blocking the first paint (media=print swap). Text and headings are Flisk Sans, code is JetBrains Mono, both served from this origin (assets/fonts/flisk-sans is copied by GEL's sync script, never by hand). -->
+  <link rel="preload" href="{{ '/assets/fonts/flisk-sans/flisk-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{{ '/assets/css/bootstrap-icons.subset.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="{{ '/fonts/fonts-bbc4aba3.css' | relative_url }}">
-{% if page.url contains '/sandbox/' %}
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  {% endif %}
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="{{ '/assets/fonts/flisk-sans/flisk-sans.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/fonts/jetbrainsmono.css' | relative_url }}">
   <noscript>
     <link rel="stylesheet" href="{{ '/assets/css/bootstrap-icons.subset.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
-    <link rel="stylesheet" href="{{ '/fonts/fonts-bbc4aba3.css' | relative_url }}">
-    {% if page.url contains '/sandbox/' %}
-    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" />
-    {% endif %}
-    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
   </noscript>
   
   <!-- Custom CSS -->
@@ -51,8 +42,7 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/home.css?v={{ site.time | date: '%s' }}" />
   {% endif %}
   {% if page.url == '/' %}
-  <!-- The English home page uses the light look of the Flisk family (control.flisk.si, flisk.si): Mona Sans, mint page, green light. -->
-  <link rel="preload" href="{{ site.baseurl }}/assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- The English home page uses the light look of the Flisk family (control.flisk.si, flisk.si): mint page, green light. -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/home-light.css?v={{ site.time | date: '%s' }}" />
   {% endif %}
   

@@ -35,10 +35,10 @@ near-black calm, one green signal light, monospace evidence everywhere.
 
 ## 3. Typography Rules
 
-- **Display:** Satoshi (700/800, letter-spacing -0.02em to -0.04em). Hero
+- **Display:** Flisk Sans (450, letter-spacing -0.016em). Hero
   `clamp(3rem, 5.5vw, 5.75rem)`, section heads `clamp(2rem, 4vw, 3.75rem)`.
   Hierarchy through weight and color, never raw scale alone.
-- **Body:** Satoshi (300/400), relaxed leading 1.6-1.7, muted steel.
+- **Body:** Flisk Sans (400, normal spacing), relaxed leading 1.6-1.7, muted steel.
 - **Mono:** JetBrains Mono — code, terminal, calculator outputs, cost figures,
   file names. All money and metric numerals set in mono.
 - **Banned:** Inter, generic system stacks, generic serifs. No serif anywhere
@@ -68,7 +68,7 @@ near-black calm, one green signal light, monospace evidence everywhere.
 - **Carousel:** Arrow buttons (square 4px, hairline) plus dot indicators. Never
   numeric "1 / 5" pagination.
 - **Nav:** the second row, under the shared Flisk bar, so it stays quiet:
-  Satoshi, sentence case, muted, no version or live counts, a border only once
+  Flisk Sans, sentence case, muted, no version or live counts, a border only once
   the page is scrolled. Collapses to a burger.
 
 ## 5. Layout Principles
@@ -90,7 +90,7 @@ near-black calm, one green signal light, monospace evidence everywhere.
   side rails from 1024px up, with a small cross where they meet the rules.
 - Homepage look: the English home page is light, in the Flisk family look that
   control.flisk.si and flisk.si use (mint page #f4faf6, ink #10251f, one green
-  #137a52, Mona Sans headings, the green light picture `assets/img/home/light.webp`).
+  #137a52, Flisk Sans headings, the green light picture `assets/img/home/light.webp`).
   `assets/css/home-light.css` holds it, scoped to `body.aw-light`. Every other
   page, and the translated home pages, keep the dark look.
 - Homepage first screen: the headline (two lines), one sentence and the one

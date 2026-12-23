@@ -1,16 +1,8 @@
 /* Light look for the English home page only (body.aw-light, set in _layouts/default.html).
    It follows the Flisk family that control.flisk.si and flisk.si use: a mint-white page,
-   ink text, Mona Sans headings, one green, and the green light picture behind the product.
+   ink text, Flisk Sans headings, one green, and the green light picture behind the product.
    Part 1 maps the dark home colours to that palette, rule by rule. Part 2 tunes the first
    screen, the menu and the headings by hand. Other pages keep the dark look. */
-
-@font-face {
-  font-family: 'Mona Sans';
-  src: url('../fonts/Mona-Sans.woff2') format('woff2');
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
 
 body.aw-light {
   --page: #f4faf6;
@@ -236,12 +228,12 @@ body.aw-light .aw-home > .aw-section,
 body.aw-light #pricing { background: transparent; }
 
 /* One heading face, as on the other Flisk sites. */
-body.aw-light .aw-home { --font-display: 'Mona Sans', system-ui, sans-serif; }
+body.aw-light .aw-home { --font-display: 'Flisk Sans', system-ui, sans-serif; }
 body.aw-light .aw-home h1,
 body.aw-light .aw-home h2,
-body.aw-light .aw-home h3 { font-family: 'Mona Sans', system-ui, sans-serif !important; color: var(--ink); }
-body.aw-light .aw-home h2 { font-weight: 600 !important; letter-spacing: -0.042em !important; }
-body.aw-light .aw-home h3 { font-weight: 620 !important; letter-spacing: -0.015em !important; }
+body.aw-light .aw-home h3 { font-family: 'Flisk Sans', system-ui, sans-serif !important; color: var(--ink); }
+body.aw-light .aw-home h2 { font-weight: 450 !important; letter-spacing: -0.016em !important; }
+body.aw-light .aw-home h3 { font-weight: 450 !important; letter-spacing: -0.016em !important; }
 
 /* Our own menu: white, quiet, under the shared bar. */
 body.aw-light .aw-nav { background: rgba(244, 250, 246, 0.86); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
@@ -253,9 +245,9 @@ body.aw-light .aw-lead { padding-top: 6rem; }
 body.aw-light .aw-lead h1 {
   max-width: 13.5em;
   color: var(--ink);
-  font-weight: 600 !important;
+  font-weight: 450 !important;
   font-size: clamp(2.75rem, 6vw, 5.5rem) !important;
-  letter-spacing: -0.045em !important;
+  letter-spacing: -0.016em !important;
   line-height: 0.98;
 }
 body.aw-light .aw-lead-sub { max-width: 36rem; color: var(--soft); font-size: 1.3125rem; line-height: 1.5; }
@@ -324,7 +316,7 @@ body.aw-light .aw-proof .aw-wrap { max-width: 80rem; margin-inline: auto; }
 body.aw-light .aw-proof-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
 body.aw-light .aw-proof-stats li { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.75rem 1.5rem; }
 body.aw-light .aw-proof-stats li + li { border-left: 1px solid var(--line); }
-body.aw-light .aw-proof-stats strong { color: var(--ink); font: 600 clamp(2.5rem, 4.6vw, 4rem)/1 'Mona Sans', system-ui, sans-serif; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+body.aw-light .aw-proof-stats strong { color: var(--ink); font: 450 clamp(2.5rem, 4.6vw, 4rem)/1 'Flisk Sans', system-ui, sans-serif; letter-spacing: -0.016em; font-variant-numeric: tabular-nums; }
 body.aw-light .aw-proof-stats span { color: var(--soft); font-size: 1rem; }
 body.aw-light .aw-proof-note { margin: 0.9rem 0 0; color: var(--soft); font-size: 0.875rem; }
 body.aw-light .aw-proof-note a { color: var(--ink); }
@@ -399,7 +391,7 @@ body.aw-light .aw-lead-bar i:nth-child(3) { background: #28c840; }
   body.aw-light .aw-tour { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
   body.aw-light .aw-tour-tile { overflow: hidden; padding: 1.6rem 1.4rem 0; border-radius: var(--radius); background: #1c1c1f; }
   body.aw-light .aw-tour-tile.is-green { background: #137a52; }
-  body.aw-light .aw-tour-title { margin: 0 0 1.4rem; color: rgba(255, 255, 255, 0.6); font: 600 1.6rem/1.15 'Mona Sans', system-ui, sans-serif; letter-spacing: -0.035em; }
+  body.aw-light .aw-tour-title { margin: 0 0 1.4rem; color: rgba(255, 255, 255, 0.6); font: 450 1.6rem/1.15 'Flisk Sans', system-ui, sans-serif; letter-spacing: -0.016em; }
   body.aw-light .aw-tour-title span { display: block; color: #fff; }
   body.aw-light .aw-tour-tile.is-green .aw-tour-title { color: rgba(255, 255, 255, 0.75); }
   body.aw-light .aw-tour-crop {
