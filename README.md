@@ -101,7 +101,7 @@ The site uses a custom design system with:
 - Text: `#18181b` (Near black)
 
 ### Typography
-- Display and body: Flisk Sans (flisk-sh/flisk-themes, copied by GEL's `scripts/sync-flisk-sans.mjs`; headlines 450, letter-spacing -0.016em)
+- Display and body: Flisk Sans (flisk-sh/flisk-themes, linked from `https://flisk.si/assets/fonts/flisk-sans.css`, no copy here; headlines 450, letter-spacing -0.016em)
 - Mono: JetBrains Mono
 
 ### Components

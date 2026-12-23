@@ -97,6 +97,5 @@
     "measure": "node docs/north-star/north-star.mjs",
     "max_age_days": 30
   },
-  "five_second": {},
-  "flisk_sans": { "dir": "assets/fonts/flisk-sans" }
+  "five_second": {}
 }

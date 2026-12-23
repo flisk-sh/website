@@ -5,7 +5,7 @@
 import { jsonNotFound, markdownNotFound, mergeVary, wantsMarkdown } from "./negotiate.js";
 
 // script-src lists analytics.flisk.si: every page loads the tracker (a.js, then h.js) from there (_includes/flisk-analytics.html).
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://flisk.si https://flisk.sh https://analytics.flisk.si; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://flisk.si https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; frame-ancestors 'self' https://analytics.flisk.si; base-uri 'self'; form-action 'self' https:";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://flisk.si https://flisk.sh https://analytics.flisk.si; style-src 'self' 'unsafe-inline' https://flisk.si https://cdn.jsdelivr.net; font-src 'self' data: https://flisk.si https://raw.githubusercontent.com https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; frame-ancestors 'self' https://analytics.flisk.si; base-uri 'self'; form-action 'self' https:";
 const HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
