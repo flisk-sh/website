@@ -13,18 +13,20 @@ description: "How long Flisk takes to scaffold and bring up every language, fram
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/fonts/fonts-d74486ef.css">
+<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
+<link rel="stylesheet" href="/fonts/jetbrainsmono.css">
 <style>
-:root{--bg:#0b0b0d;--panel:#101013;--line:#222228;--ink:#ececf1;--dim:#8a8a96;--faint:#55555f;--green:#3ddc84;--mono:'Geist Mono',ui-monospace,Menlo,monospace;--sans:Geist,system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{--bg:#0b0b0d;--panel:#101013;--line:#222228;--ink:#ececf1;--dim:#8a8a96;--faint:#55555f;--green:#3ddc84;--mono:'JetBrains Mono',monospace;--sans:'Flisk Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
+button,input,select,textarea{font-family:inherit}h1,h2,h3{font-weight:450!important;letter-spacing:-.016em!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);font-feature-settings:'ss01','tnum';-webkit-font-smoothing:antialiased}
 a{color:inherit}
 code{font:12.5px var(--mono);color:var(--ink)}
 .hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;height:56px;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(11,11,13,.92);backdrop-filter:blur(8px)}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 21px/1 var(--sans);letter-spacing:-.04em;white-space:nowrap}
-.brand .mk{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--green);color:#0b0b0d;font:600 10px/1 var(--mono);letter-spacing:-.05em}
-.sw{display:flex;padding:3px;gap:2px;border:1px solid var(--line);background:var(--panel);font:500 12.5px/1 var(--mono);white-space:nowrap}
+.brand .mk{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--green);color:#0b0b0d;font:600 10px/1 var(--sans);letter-spacing:-.05em}
+.sw{display:flex;padding:3px;gap:2px;border:1px solid var(--line);background:var(--panel);font:500 12.5px/1 var(--sans);white-space:nowrap}
 .sw a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--dim);padding:7px 12px}
 .sw a:hover{color:var(--ink)}.sw a.on{background:var(--ink);color:var(--bg)}
 .sw a i{width:6px;height:6px;border-radius:50%;background:var(--faint)}.sw a.on i{background:var(--green)}
@@ -35,7 +37,7 @@ code{font:12.5px var(--mono);color:var(--ink)}
 .tools{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--dim);white-space:nowrap}
 .tools label{display:flex;align-items:center;gap:7px;cursor:pointer}
 .tools input{accent-color:var(--green)}
-.ib{background:none;border:1px solid var(--line);color:var(--dim);font:12px/1 var(--mono);padding:7px 9px;cursor:pointer;text-decoration:none;display:inline-block}
+.ib{background:none;border:1px solid var(--line);color:var(--dim);font:12px/1 var(--sans);padding:7px 9px;cursor:pointer;text-decoration:none;display:inline-block}
 .ib:hover{color:var(--ink);border-color:var(--faint)}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 300px}
 main{min-width:0;border-right:1px solid var(--line)}
@@ -45,7 +47,7 @@ main{min-width:0;border-right:1px solid var(--line)}
 .intro p{margin:6px 0 0;color:var(--dim);font-size:13.5px;max-width:720px}
 .caveat{margin:12px 0 0;max-width:760px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid #ffc94d;background:var(--panel);color:var(--dim);font-size:13px}.caveat b{color:var(--ink)}
 .kp{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:12.5px;color:var(--dim)}
-.kp b{display:block;font:500 18px/1.2 var(--mono);color:var(--ink)}
+.kp b{display:block;font:500 18px/1.2 var(--sans);color:var(--ink)}
 .chart{padding:22px 26px 26px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .ch h2{margin:0;font:600 17px/1.2 var(--sans)}
@@ -53,13 +55,13 @@ main{min-width:0;border-right:1px solid var(--line)}
 .seg{display:flex;gap:2px;font-size:12.5px;flex-wrap:wrap}
 .seg button{background:none;border:0;border-bottom:1.5px solid transparent;color:var(--dim);padding:4px 7px;cursor:pointer;font:inherit}
 .seg button:hover{color:var(--ink)}.seg button.on{color:var(--green);border-bottom-color:var(--green)}
-.cap{color:var(--dim);font:11.5px var(--mono);margin:12px 0 4px}
+.cap{color:var(--dim);font:11.5px var(--sans);margin:12px 0 4px}
 .plot svg{display:block;width:100%;overflow:visible}
 .grid{stroke:var(--line);stroke-dasharray:2 4}
-.tick{fill:var(--dim);font:11.5px var(--mono)}
+.tick{fill:var(--dim);font:11.5px var(--sans)}
 .axis{fill:var(--dim);font:12px var(--sans)}
 .lbl{font:600 13px var(--sans)}
-.val{fill:var(--ink);font:500 12px var(--mono)}
+.val{fill:var(--ink);font:500 12px var(--sans)}
 .nobar{fill:none;stroke-dasharray:4 3}
 .grow{transform-box:fill-box;transform-origin:left;animation:grow .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
@@ -67,12 +69,12 @@ main{min-width:0;border-right:1px solid var(--line)}
 .note b{font-weight:500}
 .tbl{display:grid;gap:8px;margin-top:12px}
 .trow{display:grid;grid-template-columns:190px repeat(3,minmax(0,1fr));gap:10px;align-items:center}
-.trow.th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.trow.th{font:500 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
 .tn{display:flex;align-items:center;gap:10px;min-width:0}.tn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tn .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--mono);color:#0b0b0d}
+.tn .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--sans);color:#0b0b0d}
 .tc{position:relative;height:30px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
 .tc i{position:absolute;left:0;top:0;bottom:0;opacity:.4}
-.tc em{position:relative;display:block;font:500 12.5px/30px var(--mono);font-style:normal;padding:0 10px;color:var(--ink)}
+.tc em{position:relative;display:block;font:500 12.5px/30px var(--sans);font-style:normal;padding:0 10px;color:var(--ink)}
 .tc.none em{text-align:right;color:var(--faint)}
 [hidden]{display:none!important}
 @media (max-width:600px){.trow{grid-template-columns:96px repeat(3,minmax(0,1fr));gap:6px}.tn .bd{display:none}.tc em{padding:0 6px;font-size:11.5px}}
@@ -80,8 +82,8 @@ main{min-width:0;border-right:1px solid var(--line)}
 .wait b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
 aside{padding:20px 20px 30px;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto}
 .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.sh h3{margin:0;font:600 16px var(--sans)}.sh h3 small{color:var(--faint);font:400 12px var(--mono);margin-left:6px}
-.find{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:0 10px;height:34px;color:var(--faint);font:12px var(--mono)}
+.sh h3{margin:0;font:600 16px var(--sans)}.sh h3 small{color:var(--faint);font:400 12px var(--sans);margin-left:6px}
+.find{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:0 10px;height:34px;color:var(--faint);font:12px var(--sans)}
 .find input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:13px var(--sans)}
 .sub{display:flex;justify-content:space-between;margin:18px 0 8px;font-size:13px;font-weight:600}
 .sub small{color:var(--faint);font-weight:400;font-size:12px}
@@ -92,9 +94,9 @@ aside{padding:20px 20px 30px;position:sticky;top:56px;align-self:start;max-heigh
 .list{display:grid;gap:2px}
 .it{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--ink);font:13.5px var(--sans);padding:6px 4px;cursor:pointer;text-align:left}
 .it:hover{background:var(--panel)}
-.it .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--mono);color:#0b0b0d}.it .bd img{display:block}
+.it .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--sans);color:#0b0b0d}.it .bd img{display:block}
 .it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.it .st{font:500 10px var(--mono);letter-spacing:.06em;color:var(--faint)}
+.it .st{font:500 10px var(--sans);letter-spacing:.06em;color:var(--faint)}
 .it .st.ok{color:var(--dim)}
 .it .dt{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .it.off{opacity:.35}
@@ -209,7 +211,7 @@ footer a{color:var(--dim)}
       add(parent, "image", { href: ICON_CDN + s.icon + ".svg", x: x + 3, y: y + 3, width: size - 6, height: size - 6 });
     } else {
       add(parent, "rect", { x, y, width: size, height: size, fill: st.color[s.key] });
-      add(parent, "text", { x: x + size / 2, y: y + size / 2 + 3.5, "text-anchor": "middle", fill: "#0b0b0d", "font-size": "9", "font-weight": "700", "font-family": "Geist Mono, monospace" }, initials(s.name));
+      add(parent, "text", { x: x + size / 2, y: y + size / 2 + 3.5, "text-anchor": "middle", fill: "#0b0b0d", "font-size": "9", "font-weight": "700", "font-family": "Flisk Sans, system-ui, sans-serif" }, initials(s.name));
     }
   }
   function tileEl(s) {

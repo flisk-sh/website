@@ -95,8 +95,32 @@ h6 {
 }
 
 code,
-pre {
+pre,
+kbd,
+samp {
   font-family: var(--font-mono);
+}
+
+/* Two text families. Bootstrap's own system stacks point at them, and form controls inherit instead of taking the
+   browser's default face. */
+:root {
+  --bs-font-sans-serif: 'Flisk Sans', system-ui, sans-serif;
+  --bs-font-monospace: 'JetBrains Mono', monospace;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Section headings share the h1 weight and tracking. */
+h2:not(.aw-mono),
+h3:not(.aw-products-group h3) {
+  font-family: 'Flisk Sans', system-ui, sans-serif !important;
+  font-weight: 450 !important;
+  letter-spacing: -0.016em !important;
 }
 
 /* Skip Link */
@@ -405,21 +429,21 @@ pre code {
   background: #0a0a0e;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
   color: rgba(236, 236, 241, 0.55);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
 }
 
 .sf-wrap { width: min(80rem, 100%); margin: 0 auto; padding: 4rem 1.5rem 2rem; }
 .sf-top { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 3.2fr); gap: 3rem; }
-.sf-brand p { margin: 1rem 0 0.75rem; font-size: 0.8rem; line-height: 1.6; }
+.sf-brand p { margin: 1rem 0 0.75rem; font-size: 0.8125rem; line-height: 1.6; }
 .sf-brand .aw-brand { color: #fff; text-decoration: none; }
-.site-footer .sf-mail { color: rgba(236, 236, 241, 0.75); font-size: 0.8rem; }
+.site-footer .sf-mail { color: rgba(236, 236, 241, 0.75); font-size: 0.8125rem; }
 
 .sf-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
-.sf-label { margin: 0 0 0.9rem; color: #ececf1; font-size: 0.72rem; font-weight: 500; }
-.sf-cols a { display: block; padding: 0.22rem 0; color: rgba(236, 236, 241, 0.55); font-size: 0.78rem; text-decoration: none; text-transform: lowercase; transition: color 140ms ease; }
+.sf-label { margin: 0 0 0.9rem; color: #ececf1; font-size: 0.75rem; font-weight: 500; }
+.sf-cols a { display: block; padding: 0.22rem 0; color: rgba(236, 236, 241, 0.55); font-size: 0.75rem; text-decoration: none; text-transform: lowercase; transition: color 140ms ease; }
 .sf-cols a:hover, .site-footer .sf-mail:hover { color: #6EE7A0; }
-.sf-cols a span { color: rgba(236, 236, 241, 0.3); font-size: 0.68rem; }
-.sf-apps-label { margin: 1.75rem 0 0.6rem !important; color: rgba(236, 236, 241, 0.4); font: 500 0.66rem 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.sf-cols a span { color: rgba(236, 236, 241, 0.3); font-size: 0.6875rem; }
+.sf-apps-label { margin: 1.75rem 0 0.6rem !important; color: rgba(236, 236, 241, 0.4); font: 500 0.6875rem 'Flisk Sans', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 .sf-apps { display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 17rem; }
 .sf-apps a { display: block; border-radius: var(--radius); opacity: 0.85; transition: opacity 140ms ease, transform 140ms ease; }
 .sf-apps a:hover, .sf-apps a:focus-visible { opacity: 1; transform: translateY(-1px); }
@@ -427,7 +451,7 @@ pre code {
 .sf-apps img { display: block; width: 28px; height: 28px; border-radius: var(--radius); }
 
 .sf-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-.sf-bottom p { margin: 0; font-size: 0.72rem; }
+.sf-bottom p { margin: 0; font-size: 0.75rem; }
 .sf-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .sf-badges img { display: block; height: 44px; width: auto; }
 .site-footer a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
@@ -563,10 +587,10 @@ html {
   border-radius: var(--radius);
   background: #22C55E;
   color: #0a0a0e;
-  font: 700 0.72rem/1 'JetBrains Mono', monospace;
+  font: 700 0.75rem/1 'JetBrains Mono', monospace;
 }
 
-.aw-brand-wordmark { font: 600 0.95rem 'JetBrains Mono', monospace; letter-spacing: -0.04em; color: rgba(236, 236, 241, 0.85); }
+.aw-brand-wordmark { font: 600 0.9375rem 'JetBrains Mono', monospace; letter-spacing: -0.04em; color: rgba(236, 236, 241, 0.85); }
 
 .aw-nav-links { display: flex; align-items: center; gap: 0.25rem; flex: 1; }
 
@@ -601,7 +625,7 @@ html {
 
 .aw-nav-more summary { list-style: none; }
 .aw-nav-more summary::-webkit-details-marker { display: none; }
-.aw-nav-more summary i { font-size: 0.6rem; transition: transform 160ms ease; }
+.aw-nav-more summary i { font-size: 0.6875rem; transition: transform 160ms ease; }
 .aw-nav-more[open] summary i { transform: rotate(180deg); }
 
 /* Dropdown panel: header strip, then columns of grey labels and lowercase links */
@@ -622,7 +646,7 @@ html {
   padding: 0.55rem 0.9rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   color: rgba(236, 236, 241, 0.56);
-  font: 400 0.66rem 'JetBrains Mono', monospace;
+  font: 400 0.6875rem 'Flisk Sans', system-ui, sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -637,7 +661,7 @@ html {
 .aw-nav-menu-label {
   margin: 0 0 0.5rem;
   color: rgba(236, 236, 241, 0.56);
-  font: 500 0.66rem 'JetBrains Mono', monospace;
+  font: 500 0.6875rem 'Flisk Sans', system-ui, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -646,12 +670,12 @@ html {
   display: block;
   padding: 0.3rem 0;
   color: #ececf1;
-  font: 400 0.82rem 'JetBrains Mono', monospace;
+  font: 400 0.8125rem 'Flisk Sans', system-ui, sans-serif;
   text-decoration: none;
 }
 
 .aw-nav-menu a:hover { color: #6EE7A0; }
-.aw-nav-menu a small { display: block; color: rgba(236, 236, 241, 0.56); font-size: 0.7rem; }
+.aw-nav-menu a small { display: block; color: rgba(236, 236, 241, 0.56); font-size: 0.6875rem; }
 
 /* Each menu link: a flisk-emoji tile or a glyph, then the name and one line on what it does */
 /* Language switch: a small dropdown on every page, so the header is the same everywhere and stays narrow. */
@@ -669,11 +693,11 @@ html {
 .aw-nav-menu a.aw-nav-item:hover { background: rgba(255, 255, 255, 0.04); }
 .aw-nav-menu a.aw-nav-item:focus-visible { outline: 2px solid #6EE7A0; outline-offset: 1px; }
 .aw-nav-icon { flex: none; width: 28px; height: 28px; margin-top: 0.1rem; border-radius: var(--radius); }
-.aw-nav-glyph { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-top: 0.1rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); color: rgba(236, 236, 241, 0.7); font-size: 0.85rem; }
+.aw-nav-glyph { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-top: 0.1rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); color: rgba(236, 236, 241, 0.7); font-size: 0.875rem; }
 .aw-nav-menu a.aw-nav-item:hover .aw-nav-glyph { color: #6EE7A0; border-color: rgba(110, 231, 160, 0.4); }
 .aw-nav-text-block { min-width: 0; }
 .aw-nav-name { display: block; line-height: 1.3; }
-.aw-nav-ext { color: rgba(236, 236, 241, 0.56); font-size: 0.7rem; }
+.aw-nav-ext { color: rgba(236, 236, 241, 0.56); font-size: 0.6875rem; }
 .aw-nav-menu a.aw-nav-item small { line-height: 1.35; margin-top: 0.1rem; }
 
 .aw-nav-actions { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
