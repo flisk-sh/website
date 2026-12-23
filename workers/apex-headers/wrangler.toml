@@ -10,9 +10,10 @@ routes = [
 
 # Workers Free allows 100,000 requests a day for the whole account, so files skip this Worker. The flisk.sh zone has two
 # settings that wrangler cannot write; keep them when you change the routes above:
-#   - Workers route `flisk.sh/assets/*` with no Worker: scripts, styles and images go straight to GitHub Pages.
-#   - Response header rule "flisk.sh/assets security headers": the same headers src/index.js sets. When you change CSP or
-#     HEADERS there, change this rule too.
+#   - Workers routes `flisk.sh/assets/*`, `flisk.sh/favicon.ico` and `flisk.sh/favicon.svg` with no Worker: scripts, styles,
+#     images and the icon go straight to GitHub Pages. A browser asks for the icon on every page load.
+#   - Response header rule "flisk.sh /assets and favicon security headers": the same headers src/index.js sets. When you
+#     change CSP or HEADERS there, change this rule too.
 
 # Stored logs: errors and console lines, not a record of every request (invocation_logs).
 [observability.logs]
