@@ -47,21 +47,18 @@ test("script-src stays a list of named hosts, with no wildcard", async () => {
   assert.ok(!sources.some((s) => s === "*" || s === "https:" || s.includes("*")), `no wildcard in ${sources.join(" ")}`);
 });
 
-test("fonts come from this site: the CSP names no Google host and the layout links the self-hosted stylesheet", async () => {
+test("fonts come from the one shared stylesheet: no Google host in the CSP, no second font link", async () => {
   const csp = await cspOf("/");
   assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(csp), "the CSP must not list Google Fonts hosts");
   const layout = readFileSync(new URL("../_layouts/default.html", import.meta.url), "utf8");
   assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(layout), "the layout must not request Google Fonts");
   assert.ok(!/fontshare/.test(csp + layout), "no Fontshare host in the CSP or the layout");
-  assert.ok(layout.includes('href="https://flisk.si/assets/fonts/flisk-sans.css?v=1"'), "the layout links the shared Flisk Sans stylesheet");
+  assert.ok(layout.includes('href="https://flisk.si/assets/fonts/flisk-sans.css?v=2"'), "the layout links the shared Flisk Sans stylesheet");
   const sheetHost = new URL("https://flisk.si/assets/fonts/flisk-sans.css").origin;
   assert.ok(directive(csp, "style-src").includes(sheetHost), "style-src allows that stylesheet");
   const fileHost = new URL("https://raw.githubusercontent.com/").origin;
   assert.ok(directive(csp, "font-src").includes(fileHost), "font-src allows its font files");
-  for (const css of ["/fonts/jetbrainsmono.css"]) {
-    assert.ok(layout.includes(`'${css}' | relative_url`), `the layout links ${css} through relative_url, so it resolves from every folder`);
-    assert.ok(readFileSync(new URL(`..${css}`, import.meta.url), "utf8").includes("font-display: swap"));
-  }
+  assert.ok(!/<link[^>]*jetbrains/i.test(layout), "the code face comes with the shared stylesheet, not a second link");
 });
 
 test("font-src allows the shared bar's fonts from flisk.si", async () => {
