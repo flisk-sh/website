@@ -67,3 +67,10 @@ test('the guard sees each way of naming a face', () => {
 test('the exceptions still exist', () => {
   for (const name of Object.keys(EXCEPTIONS)) assert.ok(readFileSync(join(ROOT, name), 'utf8').length, name);
 });
+
+test('JetBrains Mono draws arrows and box lines itself at every weight', () => {
+  const css = readFileSync(join(ROOT, 'fonts/jetbrainsmono.css'), 'utf8');
+  const faces = css.match(/@font-face\s*\{[^}]*jetbrainsmono-symbols\.woff2[^}]*\}/g) ?? [];
+  assert.deepEqual(faces.map((face) => /font-weight: (\d+)/.exec(face)[1]), ['400', '500', '600']);
+  assert.ok(readFileSync(join(ROOT, 'fonts/jetbrainsmono-symbols.woff2')).length);
+});
