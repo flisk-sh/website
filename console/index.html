@@ -24,7 +24,7 @@
     <style>
       :root {
         color-scheme: dark;
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+        font-family: 'Flisk Sans', system-ui, sans-serif;
         font-size: 13px;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
@@ -167,19 +167,19 @@
       .back-link { border: 0; padding: 0; margin-bottom: 12px; color: var(--secondary); background: none; font-size: 11px; }
       .back-link:hover { color: var(--accent); }
       .detail-title h1 { overflow-wrap: anywhere; margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.035em; font-weight: 650; }
-      .detail-path { display: block; margin-top: 6px; color: var(--secondary); font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+      .detail-path { display: block; margin-top: 6px; color: var(--secondary); font: 11px/1.45 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
       .detail-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
       .detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; margin: 14px 0 20px; color: var(--secondary); font-size: 11px; }
       .meta-item { display: inline-flex; align-items: center; gap: 6px; }
       .ports { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 19px; }
-      .port-chip { border: 1px solid var(--line-soft); border-radius: 8px; padding: 4px 7px; color: var(--secondary); background: var(--surface); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .port-chip { border: 1px solid var(--line-soft); border-radius: 8px; padding: 4px 7px; color: var(--secondary); background: var(--surface); font: 10px 'JetBrains Mono', monospace; }
       .port-chip.conflict { border-color: color-mix(in srgb, var(--amber) 37%, var(--line)); color: var(--amber); background: var(--amber-wash); }
       .conflicts { margin: 0 0 19px; border: 1px solid var(--line-soft); border-radius: 11px; background: var(--surface); }
       .conflicts summary { cursor: pointer; padding: 9px 11px; color: var(--amber); font-size: 11px; font-weight: 550; }
       .conflict-body { display: grid; gap: 6px; padding: 0 11px 10px; color: var(--secondary); font-size: 10px; }
       .conflict-claimants { display: grid; gap: 3px; margin: 3px 0 0; padding: 0; list-style: none; }
       .conflict-claimants li { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
-      .conflict-claimants code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+      .conflict-claimants code { font-family: 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
       .section-label { display: flex; align-items: center; justify-content: space-between; margin: 21px 0 8px; color: var(--secondary); font-size: 10px; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; }
       .stack-list { display: grid; gap: 7px; }
       .stack { overflow: hidden; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface); box-shadow: 0 1px 2px #00000006; }
@@ -198,7 +198,7 @@
       .resource-row:first-child { margin-top: 0; }
       .resource-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--label); font-size: 11px; font-weight: 550; }
       .resource-type { display: block; overflow: hidden; margin-top: 2px; color: var(--tertiary); font-size: 9px; font-weight: 400; text-overflow: ellipsis; }
-      .resource-url { overflow: hidden; color: var(--accent); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+      .resource-url { overflow: hidden; color: var(--accent); font: 10px 'JetBrains Mono', monospace; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
       .resource-url:hover { text-decoration: underline; }
       .resource-actions { display: flex; justify-content: flex-end; gap: 3px; }
       .resource-actions .button { min-height: 24px; padding: 0 7px; border-color: transparent; background: transparent; box-shadow: none; color: var(--secondary); font-size: 10px; }
@@ -217,7 +217,7 @@
       .copy-icon { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--secondary); }
       .copy-icon:hover { background: var(--surface-alt); color: var(--label); }
       .copy-icon svg { width: 16px; height: 16px; }
-      .modal pre { max-height: calc(80vh - 48px); margin: 0; padding: 14px; overflow: auto; color: var(--secondary); font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+      .modal pre { max-height: calc(80vh - 48px); margin: 0; padding: 14px; overflow: auto; color: var(--secondary); font: 11px/1.6 'JetBrains Mono', monospace; white-space: pre-wrap; }
       @media (max-width: 840px) {
         :root { --sidebar-width: 216px; }
         .toolbar { padding-inline: 18px; }
@@ -254,9 +254,9 @@
       /* Theme: Codex layout, Claude warmth and type. Sizes and contrast chosen for readability. */
       :root {
         color-scheme: dark;
-        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-        --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
-        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+        --sans: 'Flisk Sans', system-ui, sans-serif;
+        --serif: 'Flisk Sans', system-ui, sans-serif;
+        --mono: 'JetBrains Mono', monospace;
         font-family: var(--sans);
         font-size: 15px;
         --canvas: #faf9f5; --sidebar: #f0eee6; --surface: #ffffff; --surface-alt: #f3f1ea; --raised: #fff;
@@ -607,7 +607,7 @@
       .ring.none { --ring-a: #8e8e93; --ring-b: #aeaeb2; }
       .ring-fill { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--ring-a) 45%, transparent)); transition: stroke-dasharray .6s cubic-bezier(.2, .8, .3, 1); }
       .ring-track { stroke: var(--track); }
-      .ring-num { fill: var(--label); font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+      .ring-num { fill: var(--label); font-family: 'Flisk Sans', system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
       .ring-sub { fill: var(--secondary); font-weight: 500; }
       .gauges { gap: 14px; }
       .gauge { display: grid; justify-items: center; gap: 4px; padding: 20px 16px 18px; text-align: center; border-radius: 20px; }
@@ -1067,6 +1067,8 @@
       .gauge-copy { min-width: 0; }
       .gauge-copy span { white-space: normal; overflow: visible; }
     </style>
+    <link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1" />
+    <link rel="stylesheet" href="/fonts/jetbrainsmono.css" />
   </head>
   <body>
     <div class="app">

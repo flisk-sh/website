@@ -31,7 +31,7 @@ body:has(.aw) .page-content {
   padding: 0.35rem 0;
   border-bottom: 1px solid rgba(110, 231, 160, 0.4);
   color: #6EE7A0;
-  font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.75rem 'Flisk Sans', system-ui, sans-serif;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
@@ -113,7 +113,7 @@ body:has(.aw) .page-content {
 .aw-hero-sub {
   color: rgba(236, 236, 241, 0.83);
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
 }
 
@@ -149,8 +149,8 @@ body:has(.aw) .page-content {
 
 .aw-marquee-item {
   color: rgba(236, 236, 241, 0.77);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -311,7 +311,7 @@ body:has(.aw) .page-content {
   font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   line-height: 1.65;
   color: rgba(236, 236, 241, 0.8);
-  font-weight: 300;
+  font-weight: 400;
   margin: 0;
 }
 
@@ -379,7 +379,7 @@ body:has(.aw) .page-content {
   color: rgba(236, 236, 241, 0.7);
   max-width: 42rem;
   margin: 0;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* ---------------- Cards & rows ---------------- */
@@ -416,7 +416,7 @@ body:has(.aw) .page-content {
 
 /* Feature index number */
 .aw-idx {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
   color: rgba(110, 231, 160, 0.65);
   display: block;
@@ -553,7 +553,7 @@ body:has(.aw) .page-content {
 .aw-story-step .aw-story-cost {
   display: inline-block;
   margin-top: 0.875rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.8125rem;
   color: #86EFAC;
 }
@@ -663,8 +663,8 @@ body:has(.aw) .page-content {
 .aw-install-tab {
   all: unset;
   cursor: pointer;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-size: 0.8125rem;
   padding: 0.7rem 1.25rem;
   color: rgba(236, 236, 241, 0.5);
   border-bottom: 2px solid transparent;
@@ -707,7 +707,7 @@ body:has(.aw) .page-content {
 .aw-quickstart-kicker {
   display: inline-block;
   margin-bottom: 0.875rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
   color: #4dd0ff;
 }
@@ -770,7 +770,7 @@ body:has(.aw) .page-content {
   border-radius: var(--radius);
   background: rgba(77, 208, 255, 0.13);
   color: #9eeaff;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
 }
 
@@ -797,19 +797,19 @@ body:has(.aw) .page-content {
 .aw-setup-step span {
   display: inline-block;
   margin-bottom: 1.25rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
   color: rgba(77, 208, 255, 0.8);
 }
 
 .aw-docs-body .aw-setup-step h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 
 .aw-docs-body .aw-setup-step p {
   margin: 0;
-  font-size: 0.925rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: rgba(236, 236, 241, 0.7);
 }
@@ -1151,7 +1151,7 @@ body:has(.aw) .page-content {
 .aw-docs-body>.aw-lead {
   font-size: 1.1875rem;
   color: rgba(236, 236, 241, 0.75);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   margin: 0 0 3rem;
   max-width: 44rem;
@@ -1262,7 +1262,7 @@ body:has(.aw) .page-content {
 
 .aw-blog-kicker p {
   margin: 0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.8125rem;
   line-height: 1.75;
   color: rgba(236, 236, 241, 0.72);
@@ -1306,7 +1306,7 @@ body:has(.aw) .page-content {
   border-radius: var(--radius);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 0.45rem 0.75rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
   color: rgba(236, 236, 241, 0.73);
 }
@@ -1355,7 +1355,7 @@ body:has(.aw) .page-content {
 .aw-article-body p {
   margin: 0 0 1.25rem;
   color: rgba(236, 236, 241, 0.81);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.82;
 }
 
@@ -1372,7 +1372,7 @@ body:has(.aw) .page-content {
   margin: 0 0 1.25rem;
   padding-left: 1.25rem;
   color: rgba(236, 236, 241, 0.81);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.82;
 }
 
@@ -1401,7 +1401,7 @@ body:has(.aw) .page-content {
   padding: 0;
   background: transparent;
   color: rgba(236, 236, 241, 0.9);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.7;
 }
 
@@ -1411,7 +1411,7 @@ body:has(.aw) .page-content {
   border: 1px solid rgba(110, 231, 160, 0.25);
   background: rgba(34, 197, 94, 0.08);
   padding: 1.25rem 1.5rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   color: rgba(236, 236, 241, 0.75);
   font-size: 0.875rem;
   line-height: 1.75;
@@ -1441,7 +1441,7 @@ body:has(.aw) .page-content {
 .aw-blog-side-card p,
 .aw-blog-side-card li {
   color: rgba(236, 236, 241, 0.73);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.65;
 }
 
@@ -1508,16 +1508,16 @@ body:has(.aw) .page-content {
 
 .aw-matter span {
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   color: #6EE7A0;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   line-height: 1.55;
 }
 
 .aw-matter p {
   margin: 0.75rem 0 0;
   color: rgba(236, 236, 241, 0.71);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -1574,7 +1574,7 @@ body:has(.aw) .page-content {
   gap: 0.75rem;
   margin-bottom: 1.25rem;
   color: rgba(236, 236, 241, 0.59);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .aw-library-meta span:last-child {
@@ -1595,7 +1595,7 @@ body:has(.aw) .page-content {
 .aw-library-card p {
   margin: 0;
   color: rgba(236, 236, 241, 0.71);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -1706,8 +1706,8 @@ body:has(.aw) .page-content {
   display: flex;
   align-items: center;
   color: rgba(255, 255, 255, 0.77);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -1825,8 +1825,8 @@ body:has(.aw) .page-content {
 .aw-featured-category {
   margin-bottom: 0.75rem;
   color: #c8b5ff;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
@@ -1845,7 +1845,7 @@ body:has(.aw) .page-content {
   max-width: 38rem;
   margin-top: 0.8rem;
   color: rgba(255, 255, 255, 0.81);
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
@@ -1855,7 +1855,7 @@ body:has(.aw) .page-content {
   gap: 0.55rem;
   margin-top: 1.2rem;
   color: #fff;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -1963,15 +1963,15 @@ body:has(.aw) .page-content {
 .aw-library-statement {
   margin: 1.6rem 0 0;
   color: rgba(236, 236, 241, 0.77);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.75;
 }
 
 .aw-library-count {
   margin-top: 2.2rem;
   color: rgba(236, 236, 241, 0.6);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
 }
 
 .aw-library-count strong {
@@ -2070,7 +2070,7 @@ body:has(.aw) .page-content {
 .aw-blog-index .aw-library-meta {
   margin-bottom: auto;
   color: #c8b5ff;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
 }
 
 .aw-blog-index .aw-library-meta span {
@@ -2160,7 +2160,7 @@ body:has(.aw) .page-content {
 
 .aw-quote-controls span {
   color: rgba(255, 255, 255, 0.67);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
 }
 
@@ -2670,7 +2670,7 @@ body:has(.aw) .page-content {
 
 .aw-docs-body .aw-doc-cards-featured h3 {
   margin: 0 0 0.6rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 1.0625rem;
   letter-spacing: -0.01em;
 }
@@ -2742,7 +2742,7 @@ body:has(.aw) .page-content {
   background: rgba(34, 197, 94, 0.14);
   border: 1px solid rgba(110, 231, 160, 0.35);
   color: #6EE7A0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.05rem;
   line-height: 1;
@@ -2750,7 +2750,7 @@ body:has(.aw) .page-content {
 
 .aw-erp-badge small {
   margin-top: 0.15rem;
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   color: rgba(236, 236, 241, 0.55);
 }
@@ -2883,8 +2883,8 @@ body:has(.aw) .page-content {
 
 .aw-restaurant-panel span,
 .aw-erp-panel span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-size: 0.8125rem;
   color: rgba(236, 236, 241, 0.7);
 }
 
@@ -2977,13 +2977,13 @@ body:has(.aw) .page-content {
 .aw-restaurant-resource-grid span,
 .aw-erp-domain-grid span {
   color: rgba(236, 236, 241, 0.62);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .aw-erp-domain-grid .aw-domain-count {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
+  font-size: 0.8125rem;
   color: #6EE7A0;
 }
 
@@ -3098,7 +3098,7 @@ body:has(.aw) .page-content {
 /* Small square buttons: mono, uppercase, no hover lift. */
 .aw-inner .aw-btn {
   padding: 0.6rem 1.15rem;
-  font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.75rem 'Flisk Sans', system-ui, sans-serif;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -3130,7 +3130,7 @@ body:has(.aw) .page-content {
   display: block;
   margin-bottom: 1rem;
   color: rgba(236, 236, 241, 0.85);
-  font: 500 0.69rem/1.4 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.6875rem/1.4 'Flisk Sans', system-ui, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -3144,7 +3144,7 @@ body:has(.aw) .page-content {
   display: block;
   margin-bottom: 1rem;
   color: rgba(236, 236, 241, 0.85);
-  font: 500 0.69rem/1.4 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.6875rem/1.4 'Flisk Sans', system-ui, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   -webkit-text-fill-color: currentColor;
@@ -3197,7 +3197,7 @@ body:has(.aw) .page-content {
   gap: 1.5rem;
   padding: 1.15rem 0.25rem;
   color: #ececf1;
-  font: 400 0.95rem 'JetBrains Mono', monospace;
+  font: 400 0.9375rem 'Flisk Sans', system-ui, sans-serif;
   list-style: none;
   cursor: pointer;
   transition: color 140ms ease;
@@ -3206,21 +3206,21 @@ body:has(.aw) .page-content {
 .aw-faq-item summary:hover { color: #fff; }
 .aw-faq-q { display: flex; gap: 0.75rem; }
 .aw-faq-caret { color: #22C55E; }
-.aw-faq-sign { flex: none; color: rgba(236, 236, 241, 0.55); font: 400 0.85rem 'JetBrains Mono', monospace; }
+.aw-faq-sign { flex: none; color: rgba(236, 236, 241, 0.55); font: 400 0.875rem 'Flisk Sans', system-ui, sans-serif; }
 .aw-faq-sign::before { content: "[+]"; }
 .aw-faq-item[open] .aw-faq-sign::before { content: "[\2212]"; color: #6EE7A0; }
 .aw-faq-a {
   max-width: 52rem;
   padding: 0 0.25rem 1.4rem 1.85rem;
   color: rgba(236, 236, 241, 0.62);
-  font: 400 0.85rem/1.75 'JetBrains Mono', monospace;
+  font: 400 0.875rem/1.75 'Flisk Sans', system-ui, sans-serif;
 }
 .aw-faq-a a { color: #6EE7A0; }
 .aw-faq-item summary:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
 
 @media (max-width: 768px) {
-  .aw-faq-item summary { font-size: 0.85rem; }
-  .aw-faq-a { padding-left: 0.25rem; font-size: 0.8rem; }
+  .aw-faq-item summary { font-size: 0.875rem; }
+  .aw-faq-a { padding-left: 0.25rem; font-size: 0.8125rem; }
 }
 
 /* Docs search (assets/js/aw-docs-search.js): the sidebar button and the
@@ -3347,7 +3347,7 @@ body:has(.aw) .page-content {
 
 .aw-docs-search-source {
   color: #6EE7A0;
-  font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.75rem 'Flisk Sans', system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -3535,7 +3535,7 @@ body:has(.aw) .page-content {
 .aw-docs-ai-cite {
   margin-left: 0.125rem;
   color: #6EE7A0;
-  font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.75rem 'Flisk Sans', system-ui, sans-serif;
   text-decoration: none;
 }
 
@@ -3570,7 +3570,7 @@ body:has(.aw) .page-content {
 
 .aw-docs-pager span {
   color: rgba(236, 236, 241, 0.55);
-  font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 0.75rem 'Flisk Sans', system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -3607,13 +3607,13 @@ body:has(.aw) .page-content {
   border-radius: var(--radius);
   background: transparent;
   color: rgba(236, 236, 241, 0.7);
-  font: 600 0.85rem 'Flisk Sans', system-ui, sans-serif;
+  font: 600 0.875rem 'Flisk Sans', system-ui, sans-serif;
   cursor: pointer;
 }
 .aw-mcp-client:hover { color: #ececf1; border-color: rgba(255, 255, 255, 0.28); }
 .aw-mcp-client.is-active { background: #22c55e; border-color: #22c55e; color: #0a0a0e; }
 .aw-mcp-client:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
-.aw-mcp-hint { margin: 0 0 1.5rem; color: rgba(236, 236, 241, 0.55); font-size: 0.9rem; }
+.aw-mcp-hint { margin: 0 0 1.5rem; color: rgba(236, 236, 241, 0.55); font-size: 0.875rem; }
 /* minmax(0, 1fr): an auto column grows to the longest one-line command and pushes the Copy button off a phone screen. */
 .aw-mcp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 52rem; }
 .aw-mcp-item, .aw-mcp-local {
@@ -3632,20 +3632,20 @@ body:has(.aw) .page-content {
 }
 .aw-mcp-bar code {
   min-width: 0; padding: 0; background: none; overflow-x: auto; white-space: pre;
-  scrollbar-width: none; color: #ececf1; font: 500 0.85rem/1.6 'JetBrains Mono', monospace;
+  scrollbar-width: none; color: #ececf1; font: 500 0.875rem/1.6 'JetBrains Mono', monospace;
 }
 .aw-mcp-bar code::-webkit-scrollbar { display: none; }
 .aw-mcp-copy {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.45rem;
   padding: 0.55rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.08); color: #ececf1; font: 600 0.8rem 'Flisk Sans', system-ui, sans-serif; cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); color: #ececf1; font: 600 0.8125rem 'Flisk Sans', system-ui, sans-serif; cursor: pointer;
   transition: background 180ms ease, transform 180ms ease;
 }
 .aw-mcp-copy:hover { background: rgba(255, 255, 255, 0.14); }
 .aw-mcp-copy:active { transform: scale(0.97); }
 .aw-mcp-copy:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 3px; }
-.aw-mcp-prompts { margin: 0.7rem 0 0; color: rgba(236, 236, 241, 0.5); font-size: 0.85rem; }
-.aw-mcp-note { max-width: 52rem; margin-top: 1.5rem; color: rgba(236, 236, 241, 0.5); font-size: 0.85rem; }
+.aw-mcp-prompts { margin: 0.7rem 0 0; color: rgba(236, 236, 241, 0.5); font-size: 0.875rem; }
+.aw-mcp-note { max-width: 52rem; margin-top: 1.5rem; color: rgba(236, 236, 241, 0.5); font-size: 0.875rem; }
 .aw-mcp-note a { color: #4dd0ff; }
 .aw-mcp-prompts code { background: none; padding: 0; color: rgba(236, 236, 241, 0.7); }
 
@@ -3670,7 +3670,7 @@ body:has(.aw) .page-content {
 .aw-docs-body a.aw-docs-row:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
 .aw-docs-label {
   margin: 1.5rem 0 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3723,9 +3723,9 @@ body:has(.aw) .page-content {
 .aw-docs-side nav a:hover { background: rgba(255, 255, 255, 0.05); }
 .aw-docs-side nav a.is-active { color: #6EE7A0; background: rgba(34, 197, 94, 0.12); border-left-color: #22C55E; font-weight: 600; }
 .aw-docs-side nav a span[aria-hidden] { color: rgba(236, 236, 241, 0.4); font-size: 0.75rem; }
-.aw-docs-side-label { margin: 0; font: 500 0.6875rem 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; color: rgba(236, 236, 241, 0.55); }
+.aw-docs-side-label { margin: 0; font: 500 0.6875rem 'Flisk Sans', system-ui, sans-serif; letter-spacing: 0.08em; color: rgba(236, 236, 241, 0.55); }
 /* New / Updated tags in the left menu (docs-tag.html, _data/docs_labels.yml) */
-.aw-docs-tag { flex: none; margin-left: auto; padding: 0.0625rem 0.375rem; border-radius: var(--radius); font: 600 0.625rem/1.4 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.aw-docs-tag { flex: none; margin-left: auto; padding: 0.0625rem 0.375rem; border-radius: var(--radius); font: 600 0.6875rem/1.4 'Flisk Sans', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
 .aw-docs-tag--new { color: #6EE7A0; background: rgba(34, 197, 94, 0.14); }
 .aw-docs-tag--updated { color: #4dd0ff; background: rgba(77, 208, 255, 0.12); }
 .aw-docs-side nav a.aw-docs-side-all { margin-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 0.75rem; font-size: 0.8125rem; color: rgba(236, 236, 241, 0.5); }
@@ -3739,7 +3739,7 @@ body:has(.aw) .page-content {
   .aw-docs.has-rail { grid-template-columns: 14rem minmax(0, 1fr) 13rem; gap: clamp(2rem, 3.5vw, 4rem); }
   .aw-docs-rail { display: block; position: sticky; top: 7.5rem; max-height: calc(100vh - 9rem); overflow-y: auto; scrollbar-width: thin; }
 }
-.aw-docs-rail-title { display: block; margin: 0 0 0.625rem; padding-left: 0.875rem; font: 500 0.6875rem 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(236, 236, 241, 0.55); }
+.aw-docs-rail-title { display: block; margin: 0 0 0.625rem; padding-left: 0.875rem; font: 500 0.6875rem 'Flisk Sans', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(236, 236, 241, 0.55); }
 .aw-docs-rail-list { display: flex; flex-direction: column; border-left: 1px solid rgba(255, 255, 255, 0.12); }
 .aw-docs-rail a { display: block; margin-left: -1px; padding: 0.3125rem 0.875rem; border-left: 1px solid transparent; font-size: 0.8125rem; line-height: 1.4; color: rgba(236, 236, 241, 0.6); text-decoration: none; transition: color 0.2s ease, border-color 0.2s ease; }
 .aw-docs-rail a:hover { color: #fff; border-left-color: rgba(255, 255, 255, 0.4); }

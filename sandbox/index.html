@@ -45,12 +45,12 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     border: 1px solid rgba(34, 197, 94, 0.35);
     border-radius: var(--radius);
     padding: 0.6rem 1.3rem;
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     color: var(--sb-dim);
   }
   .sb-beta-chip {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.72rem; font-weight: 700;
+    font-family: 'Flisk Sans', system-ui, sans-serif;
+    font-size: 0.75rem; font-weight: 700;
     letter-spacing: 0.12em;
     color: #0b0c10;
     background: var(--sb-accent);
@@ -58,8 +58,8 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     padding: 0.28rem 0.7rem;
   }
   .sb-eyebrow {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
+    font-family: 'Flisk Sans', system-ui, sans-serif;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     color: var(--sb-accent);
     text-transform: uppercase;
@@ -83,7 +83,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-btn {
     display: inline-flex; align-items: center; gap: 0.6rem;
     font-family: "Flisk Sans", system-ui, sans-serif;
-    font-weight: 600; font-size: 1.02rem;
+    font-weight: 600; font-size: 1rem;
     padding: 1.02rem 1.9rem;
     border-radius: var(--radius);
     border: 1px solid transparent;
@@ -96,7 +96,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-btn--ghost:hover { transform: translateY(-2px) scale(1.02); background: rgba(255, 255, 255, 0.08); }
   .sb-btn--accent { background: var(--sb-accent); color: var(--sb-ink); }
   .sb-btn--accent:hover { background: #8d63ff; transform: translateY(-2px) scale(1.02); }
-  .sb-btn--small { padding: 0.62rem 1.25rem; font-size: 0.88rem; }
+  .sb-btn--small { padding: 0.62rem 1.25rem; font-size: 0.875rem; }
 
   .sb-pill {
     display: inline-flex; align-items: center; gap: 0.7rem;
@@ -106,8 +106,8 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     background: rgba(34, 197, 94, 0.12);
     border: 1px solid rgba(34, 197, 94, 0.38);
     color: var(--sb-accent);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.82rem;
+    font-family: 'Flisk Sans', system-ui, sans-serif;
+    font-size: 0.8125rem;
   }
 
   /* Splash terminal */
@@ -128,32 +128,32 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     padding: 0.95rem 0.85rem;
   }
   .sb-files-head {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.67rem; letter-spacing: 0.14em;
+    font-family: 'Flisk Sans', system-ui, sans-serif;
+    font-size: 0.6875rem; letter-spacing: 0.14em;
     color: var(--sb-faint); text-transform: uppercase;
     padding: 0 0 0.6rem;
   }
   .sb-files-dir {
     display: flex; align-items: center; gap: 0.45rem;
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--sb-dim);
     padding: 0.3rem 0.5rem;
   }
   .sb-files-dir--root { color: var(--sb-ink); font-weight: 600; }
-  .sb-files-dir i { font-size: 0.82rem; color: #fbbf24; flex: 0 0 auto; }
+  .sb-files-dir i { font-size: 0.8125rem; color: #fbbf24; flex: 0 0 auto; }
   .sb-files-dir--root i { color: var(--sb-accent); }
   .sb-file-row {
     display: flex; align-items: center; gap: 0.45rem;
     width: 100%; text-align: left;
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem; color: var(--sb-ink);
+    font-size: 0.75rem; color: var(--sb-ink);
     background: transparent; border: none;
     padding: 0.32rem 0.5rem 0.32rem 1.15rem;
     border-radius: var(--radius); cursor: pointer;
     white-space: nowrap; overflow: hidden;
   }
-  .sb-file-row i { font-size: 0.85rem; flex: 0 0 auto; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sb-file-row i { font-size: 0.875rem; flex: 0 0 auto; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
   .sb-file-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sb-file-row:hover { background: rgba(34, 197, 94, 0.12); color: #fff; }
   .sb-file-row:hover i { transform: scale(1.2) rotate(5deg); filter: brightness(1.25); }
@@ -190,7 +190,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-file-head {
     display: flex; align-items: center; gap: 0.6rem;
     padding: 0.7rem 1rem;
-    font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+    font-family: "JetBrains Mono", monospace; font-size: 0.8125rem;
     background: rgba(255, 255, 255, 0.04);
     border-bottom: 1px solid var(--sb-line);
   }
@@ -200,7 +200,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .sb-file-close {
-    font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+    font-family: "JetBrains Mono", monospace; font-size: 0.75rem;
     color: var(--sb-ink);
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -210,21 +210,21 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     flex: 1; overflow: auto; margin: 0;
     padding: 1rem 1.15rem;
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.8rem; line-height: 1.62;
+    font-size: 0.8125rem; line-height: 1.62;
     color: #cdd3de; white-space: pre;
   }
   .sb-term-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.1rem; background: rgba(255, 255, 255, 0.04); }
   .sb-term-dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
   .sb-term-title {
-    flex: 1; font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--sb-dim);
+    flex: 1; font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; color: var(--sb-dim);
   }
   .sb-term-status {
-    font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--sb-accent-2);
+    font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--sb-accent-2);
   }
   .sb-term-body {
     flex: 1 1 auto;
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.86rem; line-height: 1.66;
+    font-size: 0.875rem; line-height: 1.66;
     padding: 1.3rem 1.4rem;
     white-space: pre-wrap; word-break: break-word;
     min-height: 210px;
@@ -238,19 +238,19 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-caret { display: inline-block; width: 8px; height: 1.05em; background: var(--sb-accent); animation: sb-blink 0.9s steps(2, end) infinite; vertical-align: text-bottom; }
   @keyframes sb-blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
   .sb-term-controls { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.35rem; border-top: 1px solid var(--sb-line); padding: 0.9rem 1rem 1.15rem; }
-  .sb-run-hint { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--sb-faint); }
+  .sb-run-hint { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--sb-faint); }
   .sb-term-stack {
     display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.9rem;
     padding: 0.85rem 1.1rem;
     border-top: 1px solid var(--sb-line);
-    font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+    font-family: "JetBrains Mono", monospace; font-size: 0.75rem;
   }
   .sb-term-stack strong {
     display: inline-flex; align-items: center; gap: 0.45rem;
     color: #6ee7b7; font-weight: 600; white-space: nowrap;
   }
   .sb-term-stack strong i {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     background: linear-gradient(135deg, #6ee7b7, #34d399);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
@@ -271,7 +271,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     font-weight: 650; font-size: clamp(1.9rem, 2.6vw, 2.7rem);
     letter-spacing: -0.018em; line-height: 1.12;
   }
-  .sb-split-title p { color: var(--sb-dim); margin-top: 1.1rem; font-size: 1.02rem; max-width: 34ch; }
+  .sb-split-title p { color: var(--sb-dim); margin-top: 1.1rem; font-size: 1rem; max-width: 34ch; }
   .sb-step {
     display: flex; gap: 1.15rem; align-items: flex-start;
     padding: 1.7rem 1.5rem;
@@ -283,14 +283,14 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   }
   .sb-step:hover { transform: translateY(-3px); border-color: rgba(34, 197, 94, 0.5); }
   .sb-step-num {
-    font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--sb-faint);
+    font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.8125rem; color: var(--sb-faint);
     min-width: 2.6rem;
   }
   .sb-step h3 { font-family: "Flisk Sans", system-ui, sans-serif; font-weight: 450; font-size: 1.16rem; }
-  .sb-step p { color: var(--sb-dim); font-size: 0.94rem; margin-top: 0.35rem; }
+  .sb-step p { color: var(--sb-dim); font-size: 0.9375rem; margin-top: 0.35rem; }
   .sb-step code {
     display: block; margin-top: 0.9rem;
-    font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+    font-family: "JetBrains Mono", monospace; font-size: 0.8125rem;
     color: var(--sb-accent-2); background: rgba(35, 200, 168, 0.08);
     padding: 0.5rem 0.8rem; border-radius: var(--radius);
     white-space: pre-wrap;
@@ -314,10 +314,10 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   #bento-b, #bento-d { grid-column: span 2; }
   #bento-e { grid-column: span 4; }
   .sb-bento-card h3 { font-family: "Flisk Sans", system-ui, sans-serif; font-weight: 450; font-size: 1.22rem; }
-  .sb-bento-card p { color: var(--sb-dim); font-size: 0.94rem; margin-top: 0.6rem; }
+  .sb-bento-card p { color: var(--sb-dim); font-size: 0.9375rem; margin-top: 0.6rem; }
   .sb-bento-tag {
     position: absolute; top: 1.15rem; right: 1.15rem;
-    font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--sb-faint);
+    font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.6875rem; color: var(--sb-faint);
     letter-spacing: 0.05em;
   }
   .sb-bento-img {
@@ -352,12 +352,12 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-hacc--closed p,
   .sb-hacc--closed pre { display: none; }
   .sb-hacc h4 {
-    font-family: "JetBrains Mono", monospace; font-size: 0.82rem; color: var(--sb-ink);
+    font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.8125rem; color: var(--sb-ink);
     white-space: nowrap; letter-spacing: 0.06em; text-transform: uppercase; margin: 0;
   }
-  .sb-hacc p { font-size: 0.9rem; color: var(--sb-dim); line-height: 1.6; margin: 0.55rem 0 0; }
+  .sb-hacc p { font-size: 0.875rem; color: var(--sb-dim); line-height: 1.6; margin: 0.55rem 0 0; }
   .sb-hacc pre {
-    font-family: "JetBrains Mono", monospace; font-size: 0.76rem; line-height: 1.55;
+    font-family: "JetBrains Mono", monospace; font-size: 0.75rem; line-height: 1.55;
     color: var(--sb-dim);
     border: 1px solid var(--sb-line); border-radius: var(--radius);
     padding: 0.85rem 0.95rem; margin: 0.9rem 0 0;
@@ -397,11 +397,11 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     border: 1px solid var(--sb-line);
     border-radius: var(--radius);
     padding: 1rem 1.1rem;
-    font-family: "JetBrains Mono", monospace; font-size: 0.84rem; color: var(--sb-ink);
+    font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; color: var(--sb-ink);
   }
   .sb-copy { flex: 1; min-width: min(320px, 100%); overflow-wrap: anywhere; }
   .sb-copy-btn {
-    font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
+    font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.75rem;
     color: #0b0c10; background: var(--sb-ink);
     border: none; border-radius: var(--radius); padding: 0.55rem 1rem; cursor: pointer;
   }
@@ -539,7 +539,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
             <span class="sb-bento-tag">gate</span>
             <h3>Validate configs</h3>
             <p><code>flisk project --check</code> lints layouts, ports and dependencies before a single container starts.</p>
-            <pre style="font-family:'JetBrains Mono',monospace; font-size:0.76rem; color:var(--sb-dim); padding:0.6rem 0.7rem; border-radius:var(--radius); border:1px solid var(--sb-line); margin-top:0.7rem;">✓ Project configuration is valid</pre>
+            <pre style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--sb-dim); padding:0.6rem 0.7rem; border-radius:var(--radius); border:1px solid var(--sb-line); margin-top:0.7rem;">✓ Project configuration is valid</pre>
           </div>
           <div class="sb-bento-card" id="bento-e" data-reveal>
             <span class="sb-bento-tag">run</span>

@@ -339,8 +339,8 @@ body.aw-light .aw-trust-faces a:focus-visible { outline: 2px solid var(--green);
 body.aw-light .aw-trust-more a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid var(--card); border-radius: 50%; background: var(--tint); color: var(--ink); text-decoration: none; }
 body.aw-light .aw-trust-card { position: absolute; bottom: calc(100% + 0.5rem); left: 50%; z-index: 3; display: none; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 12px 30px -12px rgba(16, 37, 31, 0.3); transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
 body.aw-light .aw-trust-card img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
-body.aw-light .aw-trust-card strong { display: block; color: var(--ink); font-size: 0.9rem; }
-body.aw-light .aw-trust-card small { display: block; color: var(--soft); font-size: 0.8rem; }
+body.aw-light .aw-trust-card strong { display: block; color: var(--ink); font-size: 0.875rem; }
+body.aw-light .aw-trust-card small { display: block; color: var(--soft); font-size: 0.8125rem; }
 body.aw-light .aw-trust-faces li:hover .aw-trust-card,
 body.aw-light .aw-trust-faces li:focus-within .aw-trust-card { display: flex; }
 
