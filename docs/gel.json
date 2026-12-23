@@ -81,7 +81,8 @@
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",
     "shared-files": "report",
-    "third-party-hosts": "report"
+    "third-party-hosts": "report",
+    "shared-legal-pages": "report"
   },
   "status": "active",
   "owner": "@odykyi",
