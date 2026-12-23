@@ -54,8 +54,10 @@ test("fonts come from this site: the CSP names no Google host and the layout lin
   assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(layout), "the layout must not request Google Fonts");
   assert.ok(!/fontshare/.test(csp + layout), "no Fontshare host in the CSP or the layout");
   assert.ok(layout.includes('href="https://flisk.si/assets/fonts/flisk-sans.css?v=1"'), "the layout links the shared Flisk Sans stylesheet");
-  assert.ok(directive(csp, "style-src").includes("https://flisk.si"), "style-src allows that stylesheet");
-  assert.ok(directive(csp, "font-src").includes("https://raw.githubusercontent.com"), "font-src allows its font files");
+  const sheetHost = new URL("https://flisk.si/assets/fonts/flisk-sans.css").origin;
+  assert.ok(directive(csp, "style-src").includes(sheetHost), "style-src allows that stylesheet");
+  const fileHost = new URL("https://raw.githubusercontent.com/").origin;
+  assert.ok(directive(csp, "font-src").includes(fileHost), "font-src allows its font files");
   for (const css of ["/fonts/jetbrainsmono.css"]) {
     assert.ok(layout.includes(`'${css}' | relative_url`), `the layout links ${css} through relative_url, so it resolves from every folder`);
     assert.ok(readFileSync(new URL(`..${css}`, import.meta.url), "utf8").includes("font-display: swap"));
