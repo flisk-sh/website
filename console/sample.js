@@ -155,7 +155,7 @@
       const note = document.createElement('a');
       note.href = '/';
       note.textContent = 'FliskOS demo with sample data. Back to flisk.sh';
-      note.style.cssText = 'position:fixed;right:1rem;bottom:1rem;z-index:99;padding:0.5rem 0.9rem;border-radius:999px;background:#22C55E;color:#0a0a0e;font:600 0.8125rem system-ui,sans-serif;text-decoration:none';
+      note.style.cssText = 'position:fixed;right:1rem;bottom:1rem;z-index:99;padding:0.5rem 0.9rem;border-radius:999px;background:#22C55E;color:#0a0a0e;font:600 0.8125rem var(--sans);text-decoration:none';
       document.body.appendChild(note);
     });
   }
