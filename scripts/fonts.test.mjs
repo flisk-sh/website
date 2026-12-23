@@ -32,8 +32,8 @@ function families(text, extension) {
   const css = text.replace(/\/\*[\s\S]*?\*\//g, '');
   for (const match of css.matchAll(/(?<![\w-])font-family["']?\s*:\s*([^;{}\n]+)/g)) found.push(match[1].replace(/^["'](?=['"A-Za-z])/, ''));
   for (const match of css.matchAll(/(?<![\w-])font-family="([^"]+)"/g)) found.push(match[1]);
-  // Markdown prose says "font:" too, and scripts set canvas fonts differently: the shorthand is CSS only.
-  if (extension === 'css' || extension === 'html') {
+  // Markdown prose says "font:" too, so it is not read. Scripts write CSS in strings (style.cssText).
+  if (extension !== 'md' && extension !== 'svg') {
     for (const match of css.matchAll(/(?<![\w-])font\s*:\s*([^;{}"\n]+)/g)) {
       const shorthand = match[1].match(/(?:clamp\([^)]*\)|[\d.]+(?:px|rem|em|%|vw))(?:\s*\/\s*[\d.]+(?:px|rem|em)?)?\s+(.+)$/);
       if (shorthand) found.push(shorthand[1]);
