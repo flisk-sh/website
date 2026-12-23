@@ -1,7 +1,7 @@
 // flisk.sh has two text families: Flisk Sans for text and headings, JetBrains Mono for code and terminal output
 // (flisk-sh/flisk-themes ADR 0001). This reads every page and stylesheet in the source and fails on a third one.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -68,9 +68,8 @@ test('the exceptions still exist', () => {
   for (const name of Object.keys(EXCEPTIONS)) assert.ok(readFileSync(join(ROOT, name), 'utf8').length, name);
 });
 
-test('JetBrains Mono draws arrows and box lines itself at every weight', () => {
-  const css = readFileSync(join(ROOT, 'fonts/jetbrainsmono.css'), 'utf8');
-  const faces = css.match(/@font-face\s*\{[^}]*jetbrainsmono-symbols\.woff2[^}]*\}/g) ?? [];
-  assert.deepEqual(faces.map((face) => /font-weight: (\d+)/.exec(face)[1]), ['400', '500', '600']);
-  assert.ok(readFileSync(join(ROOT, 'fonts/jetbrainsmono-symbols.woff2')).length);
+test('no font file or @font-face here: the one shared stylesheet brings both families', () => {
+  const own = files(ROOT).filter((path) => !EXCEPTIONS[relative(ROOT, path)] && /@font-face\s*\{[^}]*(Flisk Sans|JetBrains Mono)/.test(readFileSync(path, 'utf8')));
+  assert.deepEqual(own.map((path) => relative(ROOT, path)), []);
+  assert.ok(!existsSync(join(ROOT, 'fonts')), 'fonts/ is back');
 });

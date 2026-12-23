@@ -102,7 +102,7 @@ The site uses a custom design system with:
 
 ### Typography
 - Display and body: Flisk Sans (flisk-sh/flisk-themes, linked from `https://flisk.si/assets/fonts/flisk-sans.css`, no copy here; headlines 450, letter-spacing -0.016em)
-- Mono: JetBrains Mono
+- Mono: JetBrains Mono, from the same stylesheet (flisk-themes ADR 0003)
 
 ### Components
 - Cards with hover effects

@@ -3,8 +3,7 @@
 const SANS = "'Flisk Sans', system-ui, sans-serif";
 const MONO = "'JetBrains Mono', monospace";
 export const FONT_LINKS = [
-  '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1" />',
-  '<link rel="stylesheet" href="/fonts/jetbrainsmono.css" />',
+  '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2" />',
 ];
 
 export function useSiteFonts(html) {
