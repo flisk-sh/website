@@ -14,7 +14,7 @@ curl --proto =https -fsSL -o "$work/bootstrap.min.css" \
   https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css
 expected="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
 actual="sha384-$(openssl dgst -sha384 -binary "$work/bootstrap.min.css" | openssl base64 -A)"
-[ "$actual" = "$expected" ] || { echo "bootstrap.min.css hash mismatch: $actual" >&2; exit 1; }
+[[ "$actual" = "$expected" ]] || { echo "bootstrap.min.css hash mismatch: $actual" >&2; exit 1; }
 
 cat > "$work/purgecss.config.cjs" <<CONFIG
 module.exports = {
