@@ -1,0 +1,32 @@
+// Run after each deploy (deploy.yml, after_deploy). The account's free plan stops every Worker at 100,000 requests a day. The site behind
+// this one is GitHub Pages, so past the limit its routes "fail open": Cloudflare passes a visitor on to the site instead of answering error
+// 1027 (developers.cloudflare.com/workers/platform/limits/). What the Worker adds, such as headers and Markdown, is missing until 00:00 UTC.
+// `wrangler deploy` writes the routes again and cannot set this, so it is set after every deploy, and read back.
+// Needs CLOUDFLARE_API_TOKEN (Workers Routes Write, Zone Read). Usage: node fail-open.mjs <zone> <worker>
+const API = "https://api.cloudflare.com/client/v4";
+
+/** Turns fail open on for every route of the Worker in the zone; returns their patterns. */
+export async function failOpen(zone, worker, { token, fetchFn = fetch } = {}) {
+  const cf = async (path, init = {}) => {
+    const res = await fetchFn(API + path, { ...init, headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, signal: AbortSignal.timeout(20_000) });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.success) throw new Error(`Cloudflare answered ${res.status}: ${(json.errors ?? []).map((e) => e.message).join("; ")}`);
+    return json.result;
+  };
+  const zones = await cf(`/zones?name=${encodeURIComponent(zone)}`);
+  if (zones.length !== 1) throw new Error(`Zone ${zone}: expected one, found ${zones.length}`);
+  const routes = async () => (await cf(`/zones/${zones[0].id}/workers/routes`)).filter((r) => r.script === worker);
+  const found = await routes();
+  if (!found.length) throw new Error(`${worker} has no route on ${zone}`);
+  for (const { id, pattern } of found.filter((r) => r.request_limit_fail_open !== true))
+    await cf(`/zones/${zones[0].id}/workers/routes/${id}`, { method: "PUT", body: JSON.stringify({ pattern, script: worker, request_limit_fail_open: true }) });
+  const after = await routes();
+  const closed = after.filter((r) => r.request_limit_fail_open !== true);
+  if (after.length !== found.length || closed.length) throw new Error(`Not fail open after the change: ${closed.map((r) => r.pattern).join(", ") || "a route is gone"}`);
+  return after.map((r) => r.pattern);
+}
+
+if (import.meta.main ?? process.argv[1]?.endsWith("fail-open.mjs")) {
+  const [zone, worker] = process.argv.slice(2);
+  console.log(`fail open: ${(await failOpen(zone, worker, { token: process.env.CLOUDFLARE_API_TOKEN })).join(", ")}`);
+}
