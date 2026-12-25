@@ -57,6 +57,7 @@ resources:
     links:
       - { name: "docs", desc: "every command and file explained", href: /docs/, icon: site/docs }
       - { name: "quickstart", desc: "install flisk and run your first stack", href: /docs/quickstart/, icon: site/quickstart }
+      - { name: "node and react course", desc: "build, test and ship one app, free, with a certificate", href: "https://learn.flisk.si/courses/node-react", icon: products/learn-ai }
       - { name: "faq", desc: "short answers to common questions", href: "/#faq", icon: site/faq }
       - { name: "field notes", desc: "articles from the flisk team", href: /blog/, icon: site/field-notes }
       - { name: "benchmarks", desc: "start times for every stack, measured nightly", href: /benchmarks/, icon: site/benchmarks }
