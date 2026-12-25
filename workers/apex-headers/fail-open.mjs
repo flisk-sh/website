@@ -2,7 +2,7 @@
 // this one is GitHub Pages, so past the limit its routes "fail open": Cloudflare passes a visitor on to the site instead of answering error
 // 1027 (developers.cloudflare.com/workers/platform/limits/). What the Worker adds, such as headers and Markdown, is missing until 00:00 UTC.
 // `wrangler deploy` writes the routes again and cannot set this, so it is set after every deploy, and read back.
-// Needs CLOUDFLARE_API_TOKEN (Workers Routes Write, Zone Read). Usage: node fail-open.mjs <zone> <worker>
+// Needs CLOUDFLARE_API_TOKEN (Workers Routes Write, Zone Read).
 const API = "https://api.cloudflare.com/client/v4";
 
 /** Turns fail open on for every route of the Worker in the zone; returns their patterns. */
@@ -27,6 +27,5 @@ export async function failOpen(zone, worker, { token, fetchFn = fetch } = {}) {
 }
 
 if (import.meta.main ?? process.argv[1]?.endsWith("fail-open.mjs")) {
-  const [zone, worker] = process.argv.slice(2);
-  console.log(`fail open: ${(await failOpen(zone, worker, { token: process.env.CLOUDFLARE_API_TOKEN })).join(", ")}`);
+  console.log(`fail open: ${(await failOpen("flisk.sh", "flisk-apex-headers", { token: process.env.CLOUDFLARE_API_TOKEN })).join(", ")}`);
 }
