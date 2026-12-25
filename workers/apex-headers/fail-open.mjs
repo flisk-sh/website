@@ -5,6 +5,12 @@
 // Needs CLOUDFLARE_API_TOKEN (Workers Routes Write, Zone Read).
 const API = "https://api.cloudflare.com/client/v4";
 
+/** An id from an answer goes into the next address, so it has to look like one of Cloudflare's. */
+const safeId = (id) => {
+  if (!/^[0-9a-f]{32}$/.test(id)) throw new Error("Cloudflare answered an id that is not 32 hex characters");
+  return encodeURIComponent(id);
+};
+
 /** Turns fail open on for every route of the Worker in the zone; returns their patterns. */
 export async function failOpen(zone, worker, { token, fetchFn = fetch } = {}) {
   const cf = async (path, init = {}) => {
@@ -15,11 +21,12 @@ export async function failOpen(zone, worker, { token, fetchFn = fetch } = {}) {
   };
   const zones = await cf(`/zones?name=${encodeURIComponent(zone)}`);
   if (zones.length !== 1) throw new Error(`Zone ${zone}: expected one, found ${zones.length}`);
-  const routes = async () => (await cf(`/zones/${zones[0].id}/workers/routes`)).filter((r) => r.script === worker);
+  const base = `/zones/${safeId(zones[0].id)}/workers/routes`;
+  const routes = async () => (await cf(base)).filter((r) => r.script === worker);
   const found = await routes();
   if (!found.length) throw new Error(`${worker} has no route on ${zone}`);
   for (const { id, pattern } of found.filter((r) => r.request_limit_fail_open !== true))
-    await cf(`/zones/${zones[0].id}/workers/routes/${id}`, { method: "PUT", body: JSON.stringify({ pattern, script: worker, request_limit_fail_open: true }) });
+    await cf(`${base}/${safeId(id)}`, { method: "PUT", body: JSON.stringify({ pattern, script: worker, request_limit_fail_open: true }) });
   const after = await routes();
   const closed = after.filter((r) => r.request_limit_fail_open !== true);
   if (after.length !== found.length || closed.length) throw new Error(`Not fail open after the change: ${closed.map((r) => r.pattern).join(", ") || "a route is gone"}`);
