@@ -18,6 +18,8 @@ jobs:
     with:
       url: https://flisk.sh
       directory: workers/apex-headers
+      # past the free plan's daily limit the site stays readable without its Worker
+      after_deploy: node workers/apex-headers/fail-open.mjs
       test: echo workers/apex-headers has no tests, so the live check protects this deploy
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
