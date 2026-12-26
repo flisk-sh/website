@@ -11,7 +11,7 @@ description: "Short answers to the questions people ask first about Flisk: Kuber
 
       <div class="aw-docs-body aw-docs-body--tight">
         <h1>Questions and answers</h1>
-        <p class="aw-lead">Short answers to what people ask first. Each one points to the page that has the detail.</p>
+        <p class="aw-lead">Short answers to what people ask first. Each one points to the page that has the detail. Ready to try it? Start with the <a href="{{ '/docs/quickstart/' | relative_url }}" data-cta="faq_quickstart">Quick Start</a>.</p>
 
         <nav class="aw-docs-jump" aria-label="On this page">
           <a href="#getting-started">Getting started</a>
@@ -22,6 +22,10 @@ description: "Short answers to the questions people ask first about Flisk: Kuber
 
         <h2 id="getting-started">Getting started</h2>
         <div class="aw-faq-list">
+          <details class="aw-faq-item">
+            <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Does Flisk work on Windows?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+            <div class="aw-faq-a">Yes, with one limit: a project that uses Docker needs Ubuntu on WSL2. On plain Windows, <code>flisk demo</code> works, and so does a project where every service sets a <code>command</code>; <code>flisk up</code> refuses a Docker project there. There is no Windows ARM64 build. See the <a href="{{ '/docs/quickstart/#windows-setup' | relative_url }}" data-cta="faq_windows">Windows steps</a>, or <a href="{{ '/sandbox/' | relative_url }}" data-cta="faq_sandbox">try Flisk in your browser</a> with nothing to install.</div>
+          </details>
           <details class="aw-faq-item">
             <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Do I need Kubernetes to run Flisk?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
             <div class="aw-faq-a">No. Flisk runs on your computer with Docker and Tilt, and a service that sets a <code>command</code> runs as a plain local process with no Docker at all. Flisk does not write Kubernetes manifests by default. Production stays with the tools you already use. See <a href="{{ '/docs/with-helm/' | relative_url }}">Use with Helm</a> for how the two sit side by side.</div>

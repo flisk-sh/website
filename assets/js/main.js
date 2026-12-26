@@ -34,6 +34,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
     if (target) {
+      // This click never changes the address, so a page's own hashchange listener cannot open a folded section.
+      const folded = target.closest('details');
+      if (folded) folded.open = true;
       target.scrollIntoView({
         behavior: prefersReducedMotion() ? 'instant' : 'smooth',
         block: 'start',
