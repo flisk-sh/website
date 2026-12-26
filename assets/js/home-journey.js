@@ -195,11 +195,22 @@
       tab.addEventListener('focus', () => { if (tab.getAttribute('aria-selected') === 'true') show(); });
     });
     const steps = Array.from(guide.querySelectorAll('[data-stage-step]'));
+    const send = (name) => frame.contentWindow.postMessage({ fliskDemo: name }, window.location.origin);
+    /* The demo drops what it gets before its projects are drawn. The last step pressed until then is sent when it says it is ready. */
+    let ready = false;
+    let waiting = '';
+    window.addEventListener('message', (event) => {
+      if (event.source !== frame.contentWindow || event.origin !== window.location.origin || !event.data?.fliskDemoReady) return;
+      ready = true;
+      if (waiting) send(waiting);
+      waiting = '';
+    });
     guide.addEventListener('click', (event) => {
       const button = event.target.closest('[data-stage-step]');
       if (!button) return;
       const name = button.dataset.stageStep;
-      frame.contentWindow.postMessage({ fliskDemo: name }, window.location.origin);
+      if (!ready) waiting = name;
+      send(name);
       steps.forEach((step) => step.classList.toggle('is-active', step === button && name !== 'reset'));
       if (name === 'reset') steps.forEach((step) => step.classList.remove('is-done'));
       else button.classList.add('is-done');
