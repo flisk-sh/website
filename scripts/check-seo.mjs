@@ -53,7 +53,7 @@ export function seoMetadataProblems(html, sitemapUrl) {
   return problems;
 }
 
-const OTHER_SITE = /^https:\/\/(?:[a-z0-9-]+\.)?flisk\.si$/;
+const OTHER_SITE = /^https:\/\/(?:(?:[a-z0-9-]+\.)?flisk\.si|(?!www\.)[a-z0-9-]+\.flisk\.sh)$/;
 
 export function checkBuiltSite(siteDir) {
   const sitemapPath = join(siteDir, 'sitemap.xml');
