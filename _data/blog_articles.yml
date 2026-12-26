@@ -428,3 +428,7 @@
   slug: "no-docker-is-a-valid-answer"
   category: "Local Dev"
   summary: "When a Flisk project can run entirely as local processes with no Docker or Tilt, and when containers, a gateway and parity are worth the cost."
+- title: "100 Services and Tools We Built at Flisk"
+  slug: "100-services-and-tools-we-built-at-flisk"
+  category: "Tooling"
+  summary: "A map of what Flisk makes, one line each: checks for your repository, everyday web apps, places to run AI agents, templates and whole example systems."
