@@ -143,8 +143,21 @@
     },
   };
 
+  /* A step needs the project list. Before it is drawn a step would do nothing, so the page is told when it can send one. */
+  let ready = false;
+  const isDrawn = () => Boolean(document.querySelector(`[data-select-project="${ORDERS.id}"]`));
+  if (window.parent !== window) {
+    const watch = new MutationObserver(() => {
+      if (!isDrawn()) return;
+      watch.disconnect();
+      ready = true;
+      window.parent.postMessage({ fliskDemoReady: true }, window.location.origin);
+    });
+    watch.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   window.addEventListener('message', (event) => {
-    if (event.origin !== window.location.origin) return;
+    if (event.origin !== window.location.origin || !ready) return;
     const step = steps[event.data?.fliskDemo];
     if (step) step();
   });
