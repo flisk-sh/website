@@ -151,3 +151,28 @@ test("HTML passes through unchanged with the security headers", async () => {
     restore();
   }
 });
+
+test("a new sitemap shows within 10 minutes, past the 4 hours Cloudflare keeps the old one", async (t) => {
+  const asked = [];
+  const restore = installFetch((url) => {
+    asked.push(url);
+    return new Response("<urlset/>", { headers: { "Content-Type": "application/xml", "Cache-Control": "max-age=14400" } });
+  });
+  t.mock.timers.enable({ apis: ["Date"], now: 1_800_000_000_000 });
+  try {
+    const first = await worker.fetch(request("/sitemap.xml"));
+    assert.equal(first.headers.get("Cache-Control"), "public, max-age=600");
+    assert.equal(await first.text(), "<urlset/>");
+    await worker.fetch(request("/sitemap.xml"));
+    t.mock.timers.tick(600_000);
+    await worker.fetch(request("/sitemap.xml"));
+    assert.match(asked[0], /^https:\/\/flisk\.sh\/sitemap\.xml\?v=\d+$/);
+    assert.equal(asked[1], asked[0]);
+    assert.notEqual(asked[2], asked[0]);
+    const page = await worker.fetch(request("/about/"));
+    assert.equal(asked[3], "https://flisk.sh/about/");
+    assert.equal(page.headers.get("Cache-Control"), "max-age=14400");
+  } finally {
+    restore();
+  }
+});
