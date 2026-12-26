@@ -52,3 +52,14 @@ test('built-site check reports when a sitemap URL has no corresponding HTML file
   writeFileSync(join(siteDir, 'sitemap.xml'), `<urlset><url><loc>${pageUrl}</loc></url></urlset>`);
   assert.deepEqual(checkBuiltSite(siteDir), [`${pageUrl}: built HTML file is missing`]);
 });
+
+test('the other Flisk sites in the sitemap are not looked for in this build; a double is a problem', () => {
+  const siteDir = mkdtempSync(join(tmpdir(), 'flisk-seo-sites-'));
+  mkdirSync(join(siteDir, 'console'), { recursive: true });
+  writeFileSync(join(siteDir, 'console', 'index.html'), completePage);
+  const map = (...urls) => writeFileSync(join(siteDir, 'sitemap.xml'), `<urlset>${urls.map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>`);
+  map(pageUrl, 'https://games.flisk.si/', 'https://flisk.si/about/');
+  assert.deepEqual(checkBuiltSite(siteDir), []);
+  map(pageUrl, 'https://games.flisk.si/', 'https://games.flisk.si/');
+  assert.deepEqual(checkBuiltSite(siteDir), ['https://games.flisk.si/: listed twice']);
+});

@@ -53,6 +53,8 @@ export function seoMetadataProblems(html, sitemapUrl) {
   return problems;
 }
 
+const OTHER_SITE = /^https:\/\/(?:[a-z0-9-]+\.)?flisk\.si$/;
+
 export function checkBuiltSite(siteDir) {
   const sitemapPath = join(siteDir, 'sitemap.xml');
   if (!existsSync(sitemapPath)) throw new Error(`Missing ${sitemapPath}; build the site first.`);
@@ -63,6 +65,7 @@ export function checkBuiltSite(siteDir) {
 
   const root = resolve(siteDir);
   const problems = [];
+  const seen = new Set();
   for (const pageUrl of pageUrls) {
     let parsedUrl;
     try {
@@ -71,6 +74,10 @@ export function checkBuiltSite(siteDir) {
       problems.push(`${pageUrl}: invalid sitemap URL`);
       continue;
     }
+    if (seen.has(pageUrl)) problems.push(`${pageUrl}: listed twice`);
+    seen.add(pageUrl);
+    // The other live Flisk sites (_data/flisk_sites.json) are not built here.
+    if (OTHER_SITE.test(parsedUrl.origin)) continue;
 
     let pathname;
     try {

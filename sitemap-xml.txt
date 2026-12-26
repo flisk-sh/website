@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment -%}
+  This site's own pages, then every other live Flisk site: front pages first. GEL writes _data/flisk_sites.json (flisk-sh/gel ADR 0066).
+  Keep it plain XML: with a stylesheet or a comment in it Chrome shows something other than the tree.
+{%- endcomment -%}
+{%- assign collections = site.collections | where_exp: "c", "c.output != false" -%}
+{%- for collection in collections -%}
+{%- assign docs = collection.docs | where_exp: "d", "d.sitemap != false" -%}
+{%- for doc in docs %}
+  <url><loc>{{ doc.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>{% if doc.last_modified_at or doc.date %}<lastmod>{{ doc.last_modified_at | default: doc.date | date_to_xmlschema }}</lastmod>{% endif %}</url>
+{%- endfor -%}
+{%- endfor -%}
+{%- assign pages = site.html_pages | where_exp: "p", "p.sitemap != false" | where_exp: "p", "p.url != '/404.html'" -%}
+{%- for p in pages %}
+  <url><loc>{{ p.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>{% if p.last_modified_at %}<lastmod>{{ p.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}</url>
+{%- endfor -%}
+{%- assign files = site.static_files | where: "extname", ".html" | where_exp: "f", "f.sitemap != false" | where_exp: "f", "f.name != '404.html'" -%}
+{%- for f in files %}
+  <url><loc>{{ f.path | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc></url>
+{%- endfor -%}
+{%- for address in site.data.flisk_sites %}
+  <url><loc>{{ address | xml_escape }}</loc></url>
+{%- endfor %}
+</urlset>
