@@ -1368,7 +1368,8 @@ body:has(.aw) .page-content {
   font-weight: 600;
 }
 
-.aw-article-body ul {
+.aw-article-body ul,
+.aw-article-body ol {
   margin: 0 0 1.25rem;
   padding-left: 1.25rem;
   color: rgba(236, 236, 241, 0.81);
