@@ -6,7 +6,7 @@ sitemap: false
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- comment -%}
-  This site's own pages, then every other live Flisk site: front pages first. GEL writes _data/flisk_sites.json (flisk-sh/gel ADR 0067).
+  This site's own pages, then every other live Flisk site: front pages first. GEL writes _data/flisk_sites.json (flisk-sh/gel ADR 0066).
   Keep it plain XML: with a stylesheet or a comment in it Chrome shows something other than the tree.
 {%- endcomment -%}
 {%- assign collections = site.collections | where_exp: "c", "c.output != false" -%}
