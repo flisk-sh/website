@@ -34,6 +34,8 @@ html = replaceOnce(html, '__FLISK_CENTER_TOKEN__', 'demo');
 html = replaceOnce(html, '<script src="/inspect.js" defer></script>', `<script src="sample-data.js?v=${commit}"></script>\n    <script src="sample.js?v=${commit}"></script>\n    <script src="inspect.js?v=${commit}" defer></script>`);
 html = replaceOnce(html, '<script src="/app.js" defer></script>', `<script src="app.js?v=${commit}" defer></script>`);
 html = replaceOnce(html, '<script src="/os.js" defer></script>', `<script src="os.js?v=${commit}" defer></script>`);
+if (!html.includes('"/logo.svg"')) throw new Error('index.html no longer contains: "/logo.svg"');
+html = html.replaceAll('"/logo.svg"', '"logo.svg"'); // console/logo.svg is delivered from flisk-sh/flisk-emoji by GEL
 html = html.replaceAll('@media (prefers-color-scheme: dark)', '@media all');
 html = html.replaceAll('color-scheme: light dark;', 'color-scheme: dark;');
 html = replaceOnce(html, '<head>', `<head>\n    <!-- FliskOS frontend from flisk-sh/fliskos@${commit}, copied by scripts/sync-console.mjs. Do not edit here. -->\n    <meta name="robots" content="noindex" />`);
