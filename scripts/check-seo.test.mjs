@@ -58,8 +58,10 @@ test('the other Flisk sites in the sitemap are not looked for in this build; a d
   mkdirSync(join(siteDir, 'console'), { recursive: true });
   writeFileSync(join(siteDir, 'console', 'index.html'), completePage);
   const map = (...urls) => writeFileSync(join(siteDir, 'sitemap.xml'), `<urlset>${urls.map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>`);
-  map(pageUrl, 'https://games.flisk.si/', 'https://flisk.si/about/');
+  map(pageUrl, 'https://games.flisk.si/', 'https://flisk.si/about/', 'https://mcp.flisk.sh/');
   assert.deepEqual(checkBuiltSite(siteDir), []);
+  map(pageUrl, 'https://www.flisk.sh/');
+  assert.equal(checkBuiltSite(siteDir).length, 1);
   map(pageUrl, 'https://games.flisk.si/', 'https://games.flisk.si/');
   assert.deepEqual(checkBuiltSite(siteDir), ['https://games.flisk.si/: listed twice']);
 });
