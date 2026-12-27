@@ -1,5 +1,5 @@
 /* The English home page, in the look the Flisk sites share: warm paper, large light headings, one pixel word, soft cards.
-   docs/adr/0001-the-home-page-in-the-shared-style.md says why. Loaded on "/" only, after style.css (menu, footer links).
+   docs/adr/0002-the-home-page-in-the-shared-style.md says why. Loaded on "/" only, after style.css (menu, footer links).
    Classes that start with fr- are new here; aw- classes are older parts whose scripts and tests know them. */
 @font-face { font-family: Handjet; src: url('../fonts/handjet.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 

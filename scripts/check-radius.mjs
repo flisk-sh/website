@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // true circle (50%). Only the English home page has four more. Anything else is a "weird border" and fails CI.
 const ALLOWED_PART = /^(?:0|0px|50%|var\(--radius\)|inherit)$/;
 const TOKEN_FILE = 'assets/css/style.css';
-// The English home page has softer corners in four tokens of its own (docs/adr/0001-the-home-page-in-the-shared-style.md).
+// The English home page has softer corners in four tokens of its own (docs/adr/0002-the-home-page-in-the-shared-style.md).
 const HOME_FILE = 'assets/css/front.css';
 const HOME_PART = /^var\(--r-[1-4]\)$/;
 

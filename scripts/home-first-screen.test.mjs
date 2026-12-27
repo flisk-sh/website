@@ -23,7 +23,7 @@ test("the first screen holds one headline, one sentence, the command and the par
 });
 
 test("sections keep their anchors and come in the agreed order", () => {
-  const order = ["top", "adopters", "parts", "file", "agent-loop", "play", "paths", "tools", "scale", "starters", "limits", "faq", "pricing", "sponsor", "waitlist", "try"];
+  const order = ["top", "paths", "adopters", "parts", "file", "agent-loop", "play", "tools", "scale", "starters", "limits", "faq", "pricing", "sponsor", "waitlist", "try"];
   const at = order.map((id) => home.indexOf(`id="${id}"`));
   at.forEach((position, i) => assert.ok(position > -1, `#${order[i]} exists`));
   assert.deepEqual([...at].sort((a, b) => a - b), at, "sections are in order");

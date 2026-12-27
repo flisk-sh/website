@@ -89,7 +89,7 @@ near-black calm, one green signal light, monospace evidence everywhere.
   `clamp(4rem, 7vw, 6.5rem)` padding above and below it. `/features/` keeps two
   side rails from 1024px up, with a small cross where they meet the rules.
 - Homepage look: the English home page is in the look the Flisk sites share
-  ([ADR 0001](docs/adr/0001-the-home-page-in-the-shared-style.md)): warm paper
+  ([ADR 0002](docs/adr/0002-the-home-page-in-the-shared-style.md)): warm paper
   (#fcfbf8, dark #10110f) with a dot grid, light headings, one pixel word per
   heading (Handjet), one green (#13803f, dark #6ee7a0), coloured wires and soft
   cards. It follows the visitor's light or dark setting. `assets/css/front.css`
@@ -98,6 +98,8 @@ near-black calm, one green signal light, monospace evidence everywhere.
 - Homepage first screen: the headline, one sentence and the one command to copy
   on the left. Under them the mark, and on the right the nine parts it starts.
   One part breaks and the agent fixes it. No counters, faces or customer logos.
+  "Run your own app" (`#paths`) comes right below it, so a visitor can say what
+  they have before the proof (docs/adr/0001).
 - Every page ends with the shared Flisk footer (`footer.js` from flisk.si). Our
   own footer above it holds only links to flisk.sh pages, badges and copyright.
 - Homepage try-it window (`#play`): a window frame with lights, an address line

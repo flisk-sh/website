@@ -1,6 +1,6 @@
 // flisk.sh has two text families: Flisk Sans for text and headings, JetBrains Mono for code and terminal output
 // (flisk-sh/flisk-themes ADR 0001). This reads every page and stylesheet in the source and fails on a third one.
-// The English home page adds Handjet for one word per heading (docs/adr/0001-the-home-page-in-the-shared-style.md).
+// The English home page adds Handjet for one word per heading (docs/adr/0002-the-home-page-in-the-shared-style.md).
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';

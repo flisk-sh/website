@@ -1,4 +1,4 @@
-# ADR 0001: The home page in the shared Flisk style
+# ADR 0002: The home page in the shared Flisk style
 
 - Status: accepted
 - Date: 2026-12-27
@@ -22,7 +22,7 @@ The home page was mint green with a screenshot at the top. A visitor could read 
 
 ## What did not change
 
-Texts about the license, the limits, the price, the trial and the sponsor. The live FliskOS window, the terminal replay and their measured numbers. The inner pages and the Chinese, German and French home pages keep the dark look; they get the shared footer.
+The order of ADR 0001: "Run your own app" stays right below the first screen. Texts about the license, the limits, the price, the trial and the sponsor. The live FliskOS window, the terminal replay and their measured numbers. The inner pages and the Chinese, German and French home pages keep the dark look; they get the shared footer.
 
 ## Consequences
 
@@ -37,4 +37,4 @@ Texts about the license, the limits, the price, the trial and the sponsor. The l
 - **Moving every page at once.** The site has more than 40 pages with their own layouts; the change could not be reviewed in one go.
 - **Loading fonts and three.js from a CDN.** The page would tell another company about each visitor.
 
-Pictures of the first screen before and after are in [0001-pictures](0001-pictures/).
+Pictures of the first screen before and after are in [0002-pictures](0002-pictures/).
