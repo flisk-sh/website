@@ -1,5 +1,6 @@
 // flisk.sh has two text families: Flisk Sans for text and headings, JetBrains Mono for code and terminal output
 // (flisk-sh/flisk-themes ADR 0001). This reads every page and stylesheet in the source and fails on a third one.
+// The English home page adds Handjet for one word per heading (docs/adr/0001-the-home-page-in-the-shared-style.md).
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -9,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SKIP_DIRS = new Set(['.git', '_site', 'node_modules', 'vendor', '.jekyll-cache', '.bundle', 'scripts', 'test']);
 const ALLOWED = ['Flisk Sans', 'JetBrains Mono', 'bootstrap-icons'];
+const ONLY_IN = { Handjet: 'assets/css/front.css' };
 // File -> why it may name another face. Keep this short.
 const EXCEPTIONS = {
   'assets/css/bootstrap.purged.min.css': 'vendor file; style.css points its two font variables at the site families',
@@ -38,7 +40,7 @@ function families(text, extension) {
       const shorthand = match[1].match(/(?:clamp\([^)]*\)|[\d.]+(?:px|rem|em|%|vw))(?:\s*\/\s*[\d.]+(?:px|rem|em)?)?\s+(.+)$/);
       if (shorthand) found.push(shorthand[1]);
     }
-    for (const match of css.matchAll(/--(?:font-[\w-]*(?:body|display|mono|sans-serif|monospace)|bs-font-[\w-]+|sans|serif|mono)\s*:\s*([^;{}\n]+)/g)) found.push(match[1]);
+    for (const match of css.matchAll(/--(?:font-[\w-]*(?:body|display|mono|sans-serif|monospace)|bs-font-[\w-]+|sans|serif|mono|pixel)\s*:\s*([^;{}\n]+)/g)) found.push(match[1]);
   }
   return found;
 }
@@ -50,7 +52,7 @@ test('pages and stylesheets use only Flisk Sans and JetBrains Mono', () => {
     if (EXCEPTIONS[name]) continue;
     const text = readFileSync(path, 'utf8');
     for (const stack of families(text, name.split('.').pop())) {
-      if (!fine(first(stack))) wrong.push(`${name}: ${stack.trim().slice(0, 80)}`);
+      if (!fine(first(stack)) && ONLY_IN[first(stack)] !== name) wrong.push(`${name}: ${stack.trim().slice(0, 80)}`);
     }
     if (/fonts\.(googleapis|gstatic)\.com\/(css|s\/)/.test(text) && /<link|@import|url\(/.test(text)) {
       if (/(<link[^>]*|@import[^;]*|url\()[^>;)]*fonts\.(googleapis|gstatic)\.com\/(css|s\/)/.test(text)) wrong.push(`${name}: loads Google Fonts`);

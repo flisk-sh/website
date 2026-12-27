@@ -7,52 +7,57 @@ title: "Flisk: run your whole app locally with one command"
 description: Run your whole multi-service app locally with one command. An MCP server lets Claude Code, Cursor and Codex start it, read its logs and fix it. Free, MIT.
 image: /assets/images/flisk-social-card.png?v=2
 ---
-
+{%- assign home = site.data.home -%}
+{%- assign tool_count = 0 %}{% for g in home.tools %}{% assign tool_count = tool_count | plus: g.items.size %}{% endfor -%}
+{%- assign block_count = home.types.size | plus: home.starters_all.size | plus: tool_count %}{% for g in home.blocks %}{% assign block_count = block_count | plus: g.items.size %}{% endfor -%}
 
 <div class="aw aw-home">
 
-  <!-- ================= FIRST SCREEN: one headline, one sentence, one command, one real picture ================= -->
-  <section class="aw-lead" id="top">
-    <div class="aw-lead-copy">
-      <h1>Your AI agent runs your app and sees why it broke.</h1>
-      <p class="aw-lead-sub">One command starts your whole app, and Claude Code, Cursor or Codex reads its health and logs.</p>
-      {% include demo-box.html source="hero" compact=true %}
-    </div>
-
-    <figure class="aw-lead-shot">
-      <a class="aw-lead-window" href="#play" data-cta="hero_picture">
-        <span class="aw-lead-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-        <picture>
-          <img src="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }}" srcset="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }} 1360w, {{ '/assets/img/home/fliskos-agent-2720.webp' | relative_url }} 2720w" sizes="(max-width: 1328px) calc(100vw - 2rem), 1280px" width="2720" height="1600" alt="FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json" fetchpriority="high">
-        </picture>
-      </a>
-      <div class="aw-tour" style="--shot: url({{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }})">
-        <div class="aw-tour-tile">
-          <p class="aw-tour-title">All your local apps <span>in one place.</span></p>
-          <span class="aw-tour-crop" style="--x: 0; --y: 135; --w: 258; --h: 325" role="img" aria-label="The FliskOS side bar: Overview, Agents, Apps and two local projects"></span>
+  <!-- ================= FIRST SCREEN: one command starts nine parts, one breaks, the agent fixes it. assets/js/front.js moves it; without scripts it stands still. ================= -->
+  <section class="aw-lead fr-hero" id="top">
+    <div class="aw-wrap">
+      <div class="fr-stage" id="fr-stage">
+        <svg class="fr-wires" aria-hidden="true"></svg>
+        <div class="fr-copy">
+          <h1>Run your whole app with <span class="fr-px">one command</span></h1>
+          <p class="aw-lead-sub">Claude Code, Cursor or Codex can start it too, read its health and logs, and fix what breaks.</p>
+          {% include demo-box.html source="hero" compact=true %}
         </div>
-        <div class="aw-tour-tile is-green">
-          <p class="aw-tour-title">Your agent reads the logs <span>with Flisk tools.</span></p>
-          <span class="aw-tour-crop" style="--x: 622; --y: 190; --w: 380; --h: 170" role="img" aria-label="Claude Code loads the Flisk MCP tools and lists the app's services"></span>
+        <div class="fr-flow">
+          <div class="fr-node">
+            <span class="fr-ball" id="fr-who"><svg width="36" height="36" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l7 7-7 7M17 25h10"/></svg></span>
+            <b id="fr-name">You</b><span class="fr-cap" id="fr-role">or your agent</span>
+          </div>
+          <span class="fr-chip" id="fr-chip">flisk up</span>
+          <span class="fr-tile" id="fr-tile"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="190" height="190"></span>
         </div>
-        <div class="aw-tour-tile">
-          <p class="aw-tour-title">Then it tells you <span>the one fix.</span></p>
-          <span class="aw-tour-crop" style="--x: 622; --y: 490; --w: 445; --h: 100" role="img" aria-label="The answer: add one field to api/service.json, then run flisk up"></span>
-        </div>
+        <p class="fr-say" id="fr-say"><b>{{ home.parts.size }} of {{ home.parts.size }} ready</b> in this example. Tap a part to break it.</p>
+        <ul class="fr-parts" id="fr-parts" aria-label="An example app with {{ home.parts.size }} parts. Press a part to break it and see it fixed.">
+          {%- for p in home.parts %}
+          <li><button type="button" class="fr-part is-ok" style="--c: {{ p.color }}" data-id="{{ p.id }}" data-bad="{{ p.bad | escape }}" data-cta="hero_break_{{ p.id }}">
+            <span class="fr-led"></span><span class="fr-part-name">{{ p.name }}</span><span class="fr-state">ready</span>
+            <span class="fr-drift" aria-hidden="true"><span style="--t: {{ p.logos.size | times: 5 | at_least: 24 }}s">
+              {%- comment %} The row is drawn twice so that it can move without a seam; a short list is repeated until it fills the row. {% endcomment -%}
+              {%- assign row = p.logos %}{% if p.logos.size < 3 %}{% assign row = p.logos | concat: p.logos | concat: p.logos %}{% endif %}{% if row.size < 5 %}{% assign row = row | concat: row %}{% endif -%}
+              {%- for pass in (1..2) %}{% for l in row %}{% include tool-logo.html logo=l %}{% endfor %}{% endfor -%}
+            </span></span>
+          </button></li>
+          {%- endfor %}
+        </ul>
       </div>
-      <figcaption>A real Claude Code run in FliskOS, the Flisk console, on sample data. <a href="{{ '/docs/claims/' | relative_url }}#console">How it was captured</a></figcaption>
-    </figure>
+    </div>
   </section>
 
-  <!-- ================= PROOF: who uses it, one quiet block ================= -->
-  <section class="aw-proof" id="adopters">
+  <!-- ================= PROOF: who builds it and who uses it ================= -->
+  <section class="aw-section aw-proof is-alt" id="adopters">
     <div class="aw-wrap">
-      <ul class="aw-proof-stats" aria-label="Last 30 days">
-        <li><strong>{{ site.data.flisk.prs_merged_30d }}</strong><span>pull requests merged</span></li>
-        <li><strong>{{ site.data.flisk.releases_30d }}</strong><span>releases shipped</span></li>
-        <li><strong>{{ site.data.flisk.npm_downloads_30d }}</strong><span>npm downloads</span></li>
+      <h2>Built in the open, <em>every day</em></h2>
+      <ul class="aw-proof-stats fr-strip" aria-label="Last 30 days">
+        <li><strong>{{ site.data.flisk.prs_merged_30d }}</strong><p>pull requests merged<span>across the Flisk projects</span></p></li>
+        <li><strong>{{ site.data.flisk.releases_30d }}</strong><p>releases shipped<span>signed, with notes</span></p></li>
+        <li><strong>{{ site.data.flisk.npm_downloads_30d }}</strong><p>npm downloads<span>of the Flisk CLI</span></p></li>
       </ul>
-      <p class="aw-proof-note">Last 30 days, all public on <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.npmjs.com/package/@flisk-sh/flisk" target="_blank" rel="noopener">npm</a>.</p>
+      <p class="fr-note">30 days to 22 November 2026, all public on <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.npmjs.com/package/@flisk-sh/flisk" target="_blank" rel="noopener">npm</a>.</p>
 
       <div class="aw-proof-grid">
         <div class="aw-proof-cell">
@@ -96,48 +101,94 @@ image: /assets/images/flisk-social-card.png?v=2
     </div>
   </section>
 
-  <!-- ================= START, CHECK, FIX: the headline's three verbs, each with its proof and its commands ================= -->
-  <section class="aw-section aw-loop" id="agent-loop">
-    <div id="how-it-works" class="aw-anchor-target"></div>
+  <!-- ================= PARTS: everything Flisk can run ================= -->
+  <section class="aw-section" id="parts">
     <div class="aw-wrap">
-      <div class="aw-head">
-        <h2>Start it. Check it. Fix it.</h2>
-        <p>The same three jobs, from your terminal or from your agent.</p>
+      <h2><span class="fr-px" data-count>{{ block_count }}</span> building blocks, <em>one command</em></h2>
+      <div class="fr-dir">
+        {%- for g in home.blocks %}
+        <div>
+          <div><h3>{{ g.name }}</h3><p class="fr-cap">{{ g.items.size }} {{ g.what }}</p></div>
+          <ul>
+            {%- for i in g.items %}
+            <li>{% include tool-logo.html logo=i.logo name=i.name %}<b>{{ i.name }}</b></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+        <div>
+          <div><h3>Kinds of part</h3><p class="fr-cap">{{ home.types.size }} for flisk resource</p></div>
+          <p class="fr-tags">{% for t in home.types %}<code>{{ t }}</code>{% endfor %}</p>
+        </div>
       </div>
+      <p class="fr-note">The other {{ tool_count | plus: home.starters_all.size }} blocks are the <a href="#tools">{{ tool_count }} tools for your agent</a> and the <a href="#starters">{{ home.starters_all.size }} starters</a>. Anything else runs from its own image or command.</p>
+    </div>
+  </section>
 
-      <div class="aw-loop-wrap">
-      {%- for row in site.data.loop.rows %}
-      <article class="aw-loop-row" data-tabs>
-        <div class="aw-loop-copy">
-          <h3><span class="aw-accent">{{ row.verb }}</span> {{ row.title }}</h3>
-          <p class="aw-loop-proof">{{ row.proof | replace: "%COMPOSE_IMPORT_TIME%", site.data.flisk.compose_import_time }} <a href="{{ row.link_href | relative_url }}">{{ row.link_text }}</a></p>
+  <!-- ================= ONE FILE: what you write and what Flisk writes, both from flisk-restaurant-example ================= -->
+  {%- assign manifest = site.data.explorer.tabs | where: "id", "manifest" | first %}
+  {%- assign written = site.data.explorer.api_generated %}
+  <section class="aw-section is-alt" id="file">
+    <div class="aw-wrap">
+      <h2>You write one small file<br><em>Flisk writes</em> <span class="fr-px">{{ written.size }}</span></h2>
+      <div class="fr-duo">
+        <div>
+          <h3>Yours</h3>
+          <div class="fr-card fr-manifest"><p class="fr-cap">{{ manifest.file }}</p><div class="fr-code" tabindex="0" role="region" aria-label="service.json of the reservation service">{% for l in manifest.lines %}<code>{{ l | escape }}</code>{% endfor %}</div></div>
         </div>
-        <div class="aw-loop-box">
-          <div class="aw-loop-tabs" role="tablist" aria-label="{{ row.verb }} features">
-            {%- for f in row.features %}
-            <button type="button" role="tab" class="aw-loop-tab{% if forloop.first %} is-active{% endif %}" id="aw-loop-tab-{{ row.id }}-{{ f.id }}" aria-controls="aw-loop-{{ row.id }}-{{ f.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-cta="loop_{{ row.id }}_{{ f.id }}">{{ f.tab }}</button>
-            {%- endfor %}
-          </div>
-          <div class="aw-loop-panels">
-            {%- for f in row.features %}
-            <div class="aw-loop-panel" role="tabpanel" id="aw-loop-{{ row.id }}-{{ f.id }}" aria-labelledby="aw-loop-tab-{{ row.id }}-{{ f.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
-              <p>{{ f.text }}</p>
-              <pre class="aw-code aw-mono">{{ f.code | escape }}</pre>
-            </div>
-            {%- endfor %}
+        <span class="fr-arrow" aria-hidden="true">→</span>
+        <div class="fr-glow">
+          <h3>Written for you</h3>
+          <div class="fr-paper">
+            <p class="fr-cap">flisk up</p>
+            <ul>{% for f in written %}<li style="--i: {{ forloop.index0 }}">{{ f }}<span>✓</span></li>{% endfor %}</ul>
+            <p class="fr-sum"><span class="fr-cap">You keep in sync</span><b>0</b></p>
           </div>
         </div>
-      </article>
-      {%- endfor %}
+      </div>
+      <p class="fr-note">Both sides are the reservation service of <a href="{{ site.data.explorer.repo }}" target="_blank" rel="noopener">flisk-restaurant-example</a>. A small app needs none of this: it runs as plain processes, without Docker.</p>
+      <div class="fr-fee">
+        <h3>Have a Compose file? <span>{{ site.data.flisk.compose_import_time }}.</span></h3>
+        <p class="fr-term"><i>$</i> flisk import . <i>&amp;&amp;</i> flisk up<u></u></p>
+        <p class="fr-note">From <code>flisk import</code> to the first answer: a Node API and Postgres on a clean CI runner, one run. <a href="{{ '/docs/claims/' | relative_url }}#compose-import">How this was measured</a></p>
       </div>
     </div>
   </section>
 
+  <!-- ================= START, CHECK, FIX: _data/loop.yml ================= -->
+  <section class="aw-section aw-loop" id="agent-loop">
+    <div id="how-it-works" class="aw-anchor-target"></div>
+    <div class="aw-wrap">
+      <h2>Your agent runs it<br><em>and sees why it broke</em></h2>
+      <div class="fr-board" data-tabs>
+        <div class="fr-jobs" role="tablist" aria-label="What your agent does" aria-orientation="vertical">
+          {%- for row in site.data.loop.rows %}
+          <button type="button" role="tab" id="fr-job-{{ row.id }}" aria-controls="fr-steps-{{ row.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-cta="loop_{{ row.id }}"><b>{{ row.verb }}</b><small>{{ row.title }}</small></button>
+          {%- endfor %}
+        </div>
+        <div class="fr-table">
+          {%- for row in site.data.loop.rows %}
+          <div role="tabpanel" id="fr-steps-{{ row.id }}" aria-labelledby="fr-job-{{ row.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+            {%- for f in row.features %}
+            <div class="fr-step"><div><b>{{ f.tab }}</b><p>{{ f.text }}</p></div><div class="fr-code">{% assign lines = f.code | newline_to_br | split: "<br />" %}{% for l in lines %}<code>{{ l | strip_newlines | escape }}</code>{% endfor %}</div></div>
+            {%- endfor %}
+            <p class="fr-note">{{ row.proof | replace: "%COMPOSE_IMPORT_TIME%", site.data.flisk.compose_import_time }} <a href="{{ row.link_href | relative_url }}">{{ row.link_text }}</a></p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+      <figure class="fr-shot">
+        <img src="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }}" srcset="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }} 1360w, {{ '/assets/img/home/fliskos-agent-2720.webp' | relative_url }} 2720w" sizes="(max-width: 1232px) calc(100vw - 2.5rem), 1160px" width="2720" height="1600" loading="lazy" decoding="async" alt="FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json">
+        <figcaption>A real Claude Code run in FliskOS, the Flisk console, on sample data. <a href="{{ '/docs/claims/' | relative_url }}#console">How it was captured</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ================= PLAY: the same bug, clickable ================= -->
-  <section class="aw-section aw-play" id="play">
+  <section class="aw-section aw-play is-alt" id="play">
     <div class="aw-wrap">
       <div class="aw-head">
-        <h2>Follow the bug yourself.</h2>
+        <h2>Follow the bug <em>yourself</em></h2>
         <p>Open the failing app, read its logs and apply the fix, right here in your browser.</p>
       </div>
     <div class="aw-stage" data-tabs data-stage>
@@ -266,7 +317,7 @@ image: /assets/images/flisk-social-card.png?v=2
   <section class="aw-section aw-paths" id="paths">
     <div class="aw-wrap">
       <div class="aw-head">
-        <h2>Now run your own app.</h2>
+        <h2>Now run <em>your own app</em></h2>
         <p>Pick where you are starting from. Each path is a few commands.</p>
       </div>
 
@@ -310,11 +361,70 @@ flisk connect claude{% endcapture %}
     </div>
   </section>
 
+  <!-- ================= TOOLS: what `flisk connect` gives an agent ================= -->
+  <section class="aw-section is-alt" id="tools">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ tool_count }}</span> tools <em>for your agent</em></h2>
+      <div class="fr-trio">
+        <div class="fr-three">
+          {%- for g in home.tools %}
+          <div><h3>{{ g.name }} <span>{{ g.items.size }}</span></h3><p class="fr-cap">{{ g.what }}</p><p class="fr-tags">{% for t in g.items %}<code>{{ t }}</code>{% endfor %}</p></div>
+          {%- endfor %}
+        </div>
+        <div class="fr-dark">
+          <p class="fr-cap">One command connects it</p>
+          <ul>
+            {%- for c in home.connect %}
+            <li data-copy-box>{% include tool-logo.html logo=c.logo name=c.name %}<b>{{ c.name }}</b><code>{{ c.command }}</code><button class="aw-install-copy" type="button" data-copy-text="{{ c.command }}" data-cta="copy_{{ c.command | slugify }}" aria-label="Copy the command for {{ c.name }}"><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span></button><span class="visually-hidden" data-copy-status aria-live="polite"></span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="fr-note">They run on your machine. Many env values are masked before your agent sees a log. <a href="{{ '/agents/' | relative_url }}">More for agents</a></p>
+    </div>
+  </section>
+
+  <!-- ================= SCALE: the "boot" and "memory" runs in _data/benchmarks.yml ================= -->
+  {%- assign boot = site.data.benchmarks | where: "id", "boot" | first %}
+  {%- assign memory = site.data.benchmarks | where: "id", "memory" | first %}
+  <section class="aw-section" id="scale">
+    <div class="aw-wrap">
+      <h2>{{ site.data.flisk.scale_plain }} services<br><em>on one computer</em></h2>
+      <p class="fr-aside">Seconds until every <br>service is healthy</p>
+      <div class="fr-chart" role="list" aria-label="{{ boot.title }}, in seconds">
+        {%- for r in boot.rows %}
+        <div role="listitem" class="fr-col{% if r.key %} is-key{% endif %}" style="--h: {{ r.value | times: 100.0 | divided_by: boot.scale | round: 1 }}%; --i: {{ forloop.index0 }}"><i></i><b>{{ r.display }}</b><p>{{ r.label }}<span>{{ boot.row_suffix }}</span></p></div>
+        {%- endfor %}
+      </div>
+      <ul class="fr-strip">
+        <li><strong>{{ boot.stats[0].value | remove: " " }}</strong><p>healthy<span>in the largest run</span></p></li>
+        <li><strong>{{ memory.stats[0].value }}</strong><p>of memory<span>for all {{ site.data.flisk.scale_plain }} of them</span></p></li>
+        <li><strong>{{ boot.stats[1].value }}</strong><p>crashes<span>in every run</span></p></li>
+      </ul>
+      <p class="fr-note">Tiny health-check services, one run per size, on a 16 GB computer. The run with 80 was busier than the one with 100. Real services need more. <a href="{{ '/docs/claims/' | relative_url }}#benchmark-panel">All numbers and how they were measured</a></p>
+    </div>
+  </section>
+
+  <!-- ================= STARTERS ================= -->
+  <section class="aw-section is-alt" id="starters">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ home.starters_all.size }}</span> apps <em>to start from</em></h2>
+      <ul class="fr-apps">
+        {%- for s in home.starters %}
+        <li><a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/starters.md" target="_blank" rel="noopener" data-cta="starter_{{ s.key }}">
+          <span class="fr-thumb{% unless s.docker %} is-dark{% endunless %}"><img src="{{ '/assets/img/' | append: s.icon | append: '.svg' | relative_url }}" alt="" width="58" height="58" loading="lazy"><code>flisk project {{ s.key }}</code></span>
+          <b>{{ s.name }}</b><span>{{ s.text }}</span></a></li>
+        {%- endfor %}
+      </ul>
+      <p class="fr-note">The two dark ones start without Docker. <code>flisk project --list</code> shows all {{ home.starters_all.size }}.</p>
+    </div>
+  </section>
+
   <!-- ================= LIMITS: the bad news, stated where the decision is made. Every line points at the file that says it. ================= -->
   <section class="aw-section aw-limits" id="limits">
     <div class="aw-wrap">
       <div class="aw-head">
-        <h2>What Flisk does not do.</h2>
+        <h2>What Flisk <em>does not do</em></h2>
         <p>The limits first. Each line links to the file that says it.</p>
       </div>
       <ul class="aw-limits-list">
@@ -331,10 +441,10 @@ flisk connect claude{% endcapture %}
   </section>
 
   <!-- ================= FAQ: plain list with + and - toggles ================= -->
-  <section class="aw-section aw-faq" id="faq">
+  <section class="aw-section aw-faq is-alt" id="faq">
     <div class="aw-wrap">
       <div class="aw-head">
-        <h2>Honest answers</h2>
+        <h2>Honest <em>answers</em></h2>
         <p>The same answers we give in engineering reviews.</p>
       </div>
 
@@ -375,8 +485,8 @@ flisk connect claude{% endcapture %}
   <section class="aw-section aw-pricing-band" id="pricing">
     <div id="replaces" class="aw-anchor-target"></div>
     <div class="aw-wrap">
-      <div class="aw-head aw-head-center">
-        <h2>Priced against what it replaces</h2>
+      <div class="aw-head">
+        <h2>Free. <em>Extras for a team</em></h2>
         <p>Core stays free, and most teams should stay on free. Premium is a separate key for the paid extras; no key required to run <span class="aw-mono">flisk up</span>. <a href="{{ '/waiting/' | relative_url }}">See what waiting costs</a>.</p>
       </div>
 
@@ -435,7 +545,7 @@ flisk connect claude{% endcapture %}
   </section>
 
   <!-- ================= SPONSOR ================= -->
-  <section class="aw-section aw-sponsor" id="sponsor">
+  <section class="aw-section aw-sponsor is-alt" id="sponsor">
     <div class="aw-wrap">
       <p class="aw-sponsor-text"><strong>Flisk's core is free and MIT, and stays that way.</strong> Sponsors pay for the work behind it: releases, the demo that must always run, and answers to your issues.</p>
       <a class="aw-btn aw-btn-solid" href="https://github.com/sponsors/flisk-sh" target="_blank" rel="noopener" data-cta="sponsor_section">Sponsor Flisk on GitHub</a>
@@ -487,32 +597,17 @@ flisk connect claude{% endcapture %}
   <!-- ================= CLOSE: back to the one action ================= -->
   <section class="aw-section aw-final" id="try">
     <div class="aw-wrap">
-      <h2>See it run on your machine.</h2>
-      {% include demo-box.html source="final" %}
+      <div>
+        <h2>One command.<br><em>Your whole app.</em></h2>
+        {% include demo-box.html source="final" %}
+      </div>
+      <span class="fr-badge" aria-hidden="true"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="118" height="118" loading="lazy"></span>
     </div>
   </section>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-/* ROI calculator */
-function calcRoi() {
-  var devs = parseInt(document.getElementById('roi-devs').value, 10);
-  var salary = parseInt(document.getElementById('roi-salary').value, 10);
-  var perWeek = parseInt(document.getElementById('roi-hours-week').value, 10);
-  var hours = devs * perWeek * {{ site.data.flisk.weeks_per_year_num }};
-  var productivity = Math.round(hours * (salary / {{ site.data.flisk.work_hours_num }}));
-  var total = productivity - devs * {{ site.data.flisk.team_price }} * 12;
-  document.getElementById('roi-devs-value').textContent = devs;
-  document.getElementById('roi-hours-week-value').textContent = perWeek;
-  document.getElementById('roi-salary-value').textContent = '$' + salary.toLocaleString('en-US');
-  document.getElementById('roi-hours').textContent = hours.toLocaleString('en-US');
-  document.getElementById('roi-productivity').textContent = '$' + productivity.toLocaleString('en-US');
-  document.getElementById('roi-total').textContent = '$' + total.toLocaleString('en-US');
-}
-// Homepage no longer renders the ROI widget; initialize only when its controls exist.
-if (document.getElementById('roi-devs')) calcRoi();
-
 /* Premium requests are filed via the worker for manual follow-up.
    Free needs no license key; the quickstart is the path for free users.
    mailto is only a last-resort fallback if the worker itself is unreachable. */
@@ -720,15 +815,8 @@ function sendWaitlistEmail(btn, originalLabel) {
   };
 }
 
-/* FAQ accordion — tap support for touch devices */
-document.querySelectorAll('.aw-acc-item').forEach(function (item) {
-  item.addEventListener('click', function () {
-    document.querySelectorAll('.aw-acc-item').forEach(function (i) { i.classList.remove('is-open'); });
-    item.classList.add('is-open');
-  });
-});
-
 window.handleLicenseSubmit = handleLicenseSubmit;
 });
 </script>
 <script src="{{ site.baseurl }}/assets/js/home-journey.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ site.baseurl }}/assets/js/front.js?v={{ site.time | date: '%s' }}" data-three="{{ '/assets/vendor/three-0.128.0.min.js' | relative_url }}" data-mark="{{ site.baseurl }}/assets/js/front-mark.js?v={{ site.time | date: '%s' }}" defer></script>

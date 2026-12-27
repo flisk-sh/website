@@ -35,13 +35,14 @@
   
   <!-- Custom CSS -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ site.time | date: '%s' }}" />
+  {% if page.url == '/' %}
+  <!-- The English home page has the look the Flisk sites share since December 2026: docs/adr/0001-the-home-page-in-the-shared-style.md -->
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/front.css?v={{ site.time | date: '%s' }}" />
+  {% else %}
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/aw-dark.css?v={{ site.time | date: '%s' }}" />
-  {% if page.url == '/' or page.url contains '/features/' %}
+  {% if page.url contains '/features/' %}
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/home.css?v={{ site.time | date: '%s' }}" />
   {% endif %}
-  {% if page.url == '/' %}
-  <!-- The English home page uses the light look of the Flisk family (control.flisk.si, flisk.si): mint page, green light. -->
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/home-light.css?v={{ site.time | date: '%s' }}" />
   {% endif %}
   
   <!-- Flisk Analytics, our own: https://analytics.flisk.si -->
@@ -180,10 +181,11 @@
   {%- endif %}
   <meta name="theme-color" content="#22C55E" />
   <script src="https://flisk.si/assets/bar.js" data-product="Flisk CLI" data-icon="flisk-cli" data-accent="#22c55e" data-text="Run your whole app on your laptop with one command." defer></script>
+  <script src="https://flisk.si/assets/footer.js" defer></script>
 </head>
 {%- comment -%} Inner pages get the Warp-style layer in aw-dark.css; --kicker feeds the "# page / 01" section labels. {%- endcomment -%}
 {%- assign kicker = page.title | default: site.title | split: ' - ' | first | split: ' | ' | first | downcase | replace: "'", "’" | replace: '"', '' %}
-<body{% if page.url != '/' %} class="aw-inner" style="--kicker: '{{ kicker | escape }}'"{% else %} class="aw-light"{% endif %}>
+<body{% if page.url != '/' %} class="aw-inner" style="--kicker: '{{ kicker | escape }}'"{% else %} class="front"{% endif %}>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   {% include navigation.html %}

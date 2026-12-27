@@ -82,6 +82,7 @@ exclude:
   - ASAP_DOD_INSTALL_SMOKE.md
   - DESIGN.md
   - POSITIONING.md
+  - docs/adr/
   - EMAIL_SETUP.md
   - docker-compose.yml
   - Dockerfile

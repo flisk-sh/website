@@ -88,23 +88,27 @@ near-black calm, one green signal light, monospace evidence everywhere.
 - Homepage frame: one hairline rule between sections with
   `clamp(4rem, 7vw, 6.5rem)` padding above and below it. `/features/` keeps two
   side rails from 1024px up, with a small cross where they meet the rules.
-- Homepage look: the English home page is light, in the Flisk family look that
-  control.flisk.si and flisk.si use (mint page #f4faf6, ink #10251f, one green
-  #137a52, Flisk Sans headings, the green light picture `assets/img/home/light.webp`).
-  `assets/css/home-light.css` holds it, scoped to `body.aw-light`. Every other
-  page, and the translated home pages, keep the dark look.
-- Homepage first screen: the headline (two lines), one sentence and the one
-  command to copy on the left, then one real screenshot of FliskOS at full
-  width, cut by the fold, with the green light around it. No chips, counters,
-  faces or logos here.
+- Homepage look: the English home page is in the look the Flisk sites share
+  ([ADR 0001](docs/adr/0001-the-home-page-in-the-shared-style.md)): warm paper
+  (#fcfbf8, dark #10110f) with a dot grid, light headings, one pixel word per
+  heading (Handjet), one green (#13803f, dark #6ee7a0), coloured wires and soft
+  cards. It follows the visitor's light or dark setting. `assets/css/front.css`
+  holds all of it. Every other page, and the translated home pages, keep the
+  dark look described in this file.
+- Homepage first screen: the headline, one sentence and the one command to copy
+  on the left. Under them the mark, and on the right the nine parts it starts.
+  One part breaks and the agent fixes it. No counters, faces or customer logos.
+- Every page ends with the shared Flisk footer (`footer.js` from flisk.si). Our
+  own footer above it holds only links to flisk.sh pages, badges and copyright.
 - Homepage try-it window (`#play`): a window frame with lights, an address line
-  and two tabs: FliskOS on sample data and the terminal replay. A soft green
-  glow under this window is allowed.
+  and two tabs: FliskOS on sample data and the terminal replay.
 - One corner-radius doctrine: sharp. Every card, panel, code window,
   button, input, chip, menu and nav bar uses `--radius` (4px, defined once
   in `assets/css/style.css`). No pills, no 12-24px rounding, no second
   radius token. Only true circles (status dots, avatars, window lights)
   use `50%`. The `#generated` paper band stays at 0.
+  The English home page has four softer tokens of its own, `--r-1` to `--r-4`
+  (7, 11, 15 and 24px), allowed only in `assets/css/front.css`.
   `node scripts/check-radius.mjs` enforces this in CI: any other
   `border-radius` value or radius token fails the Site workflow.
 

@@ -27,3 +27,10 @@ test('flags extra radius tokens outside style.css', () => {
   assert.equal(findRadiusProblems(':root{--radius: 8px}', 'page.html').length, 1);
   assert.deepEqual(findRadiusProblems(':root{--radius: 4px; --bs-border-radius: var(--radius)}', 'assets/css/style.css'), []);
 });
+
+test('allows the four home page tokens in front.css and nowhere else', () => {
+  const css = '.front{--radius: var(--r-1)} .a{border-radius: var(--r-4)} .b{border-radius: var(--r-1) var(--r-1) 0 0}';
+  assert.deepEqual(findRadiusProblems(css, 'assets/css/front.css'), []);
+  assert.equal(findRadiusProblems(css, 'assets/css/home.css').length, 3);
+  assert.equal(findRadiusProblems('.a{border-radius: 24px} .b{border-radius: var(--r-5)}', 'assets/css/front.css').length, 2);
+});
