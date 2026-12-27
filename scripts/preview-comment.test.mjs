@@ -22,7 +22,7 @@ function fake({ pulls = [pull], comments = [], ship = () => Response.json({ url:
   return { github, calls, sent, ship: async (...a) => { sent.push(a); return ship(); }, writes: () => calls.filter((c) => c.method !== "GET") };
 }
 const say = (gh, r = run(), pages = "pages") => main({ event: { workflow_run: r }, repo: "o/r", github: gh.github, ship: gh.ship, pages: () => pages });
-const mine = { id: 900, user: { login: "github-actions[bot]" }, body: body("building", { sha: SHA, logUrl: "u" }) };
+const mine = { id: 900, user: { login: "github-actions[bot]" }, body: body("building", { repo: "o/r", sha: SHA, logUrl: "u" }) };
 
 test("a finished build is sent to Ship, and the comment has its link", async () => {
   const gh = fake();
@@ -30,7 +30,7 @@ test("a finished build is sent to Ship, and the comment has its link", async () 
   assert.deepEqual(gh.sent, [["POST", 5, "pages"]]);
   const [w] = gh.writes();
   assert.deepEqual([w.method, w.path], ["POST", "repos/o/r/issues/5/comments"]);
-  assert.match(w.data.body, /ready[^]*https:\/\/pr-5--r-o\.flisk\.sh[^]*`5f33661`/);
+  assert.match(w.data.body, /preview of \*r\* is ready[^]*5f336610{33}[^]*https:\/\/pr-5--r-o\.flisk\.sh/i);
 });
 
 test("without room on Ship, without an answer or without pages it says coming soon, and why", async () => {

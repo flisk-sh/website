@@ -15,28 +15,33 @@ export function stateOf(run) {
   return ["failure", "timed_out", "startup_failure"].includes(run.conclusion) ? "failed" : null;
 }
 
+// laid out like Netlify's comment, which the owner knows: a title with the site's name, then a table
 const TEXT = {
-  building: ["⏳ Preview is building", "The link appears here when the build is done."],
-  ready: ["✅ Preview is ready"],
-  soon: ["🚧 Preview coming soon", "The site builds, but it has no link yet"],
-  failed: ["❌ Preview failed to build", "The build log says why. The next push tries again."],
-  closed: ["Preview removed", "This pull request is closed."],
+  building: ["⏳", "is building", "The link appears here when the build is done."],
+  ready: ["✅", "is ready!"],
+  soon: ["🚧", "is coming soon", "The site builds, but it has no link yet"],
+  failed: ["❌", "failed to build", "The build log says why. The next push tries again."],
+  closed: ["🗑️", "is removed", "This pull request is closed."],
 };
 
-export function body(state, { sha, logUrl, url, why }) {
-  const [title, line] = TEXT[state];
-  const main = url ? `**[Open the preview](${url})**` : why ? `${line}: ${why}.` : line;
-  const facts = [
-    `Commit \`${sha.slice(0, 7)}\``,
-    `[Build log](${logUrl})`,
-    ...(url ? ["Online until this pull request closes, or 7 days after the last push", "Gel, hosted on [Flisk Ship](https://ship.flisk.si)"] : ["Gel"]),
+export function body(state, { repo, sha, logUrl, url, why }) {
+  const [icon, title, line] = TEXT[state];
+  const rows = [
+    ["🔨 Latest commit", sha], // GitHub shortens it and links it
+    ["🔍 Build log", `[${logUrl}](${logUrl})`],
+    ...(url ? [["😎 Preview", `**[${url}](${url})**`]] : []),
   ];
+  const note = why ? `${line}: ${why}.` : line;
   return `${MARK}
-### ${title}
+### ${icon} Preview of *${repo.split("/")[1]}* ${title}
 
-${main}
+${note ?? "Built without secrets."}
 
-<sub>${facts.join(" · ")}</sub>
+| Name | Link |
+| :-- | :-- |
+${rows.map(([name, link]) => `| ${name} | ${link} |`).join("\n")}
+
+<sub>${url ? "Online until this pull request closes, or 7 days after the last push. " : ""}Gel, hosted on [Flisk Ship](https://ship.flisk.si).</sub>
 `;
 }
 
@@ -62,7 +67,7 @@ export async function main({ event, repo, github, ship, pages }) {
   if (built === "built") told = fork ? { state: "soon", why: "pull requests from a fork don't get one yet" } : await publish({ pull: pull.number, pages: pages(), ship });
   // when Ship does not answer, the preview ends by itself after a week
   if (built === "closed" && !fork) await ship("DELETE", pull.number).catch(() => {});
-  const text = body(told.state, { sha: pull.head.sha, logUrl: run.html_url, ...told });
+  const text = body(told.state, { repo, sha: pull.head.sha, logUrl: run.html_url, ...told });
   for (let page = 1; ; page++) {
     const comments = await github("GET", `repos/${repo}/issues/${pull.number}/comments?per_page=100&page=${page}`);
     // anyone can write the mark, so the author counts too
