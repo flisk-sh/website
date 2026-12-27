@@ -102,6 +102,7 @@ window.fliskMark = function fliskMark(canvas, calm) {
   let hurt = 0;
   let hurtGoal = 0;
   let frame = 0;
+  let size = {};
   let visible = true;
   const goal = { x: 0, y: 0 };
   const look = { x: 0, y: 0 };
@@ -112,7 +113,8 @@ window.fliskMark = function fliskMark(canvas, calm) {
     const h = canvas.clientHeight;
     const ratio = renderer.getPixelRatio();
     if (!w || !h) return;
-    if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+    if (size.w !== w || size.h !== h || size.ratio !== ratio) {
+      size = { w, h, ratio };
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();

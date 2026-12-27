@@ -229,8 +229,8 @@
         target.classList.add('is-seen');
         if ('count' in target.dataset) count(target);
       });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('[data-count], #scale .aw-wrap').forEach((el) => watch.observe(el));
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-count], .fr-chart').forEach((el) => watch.observe(el));
     document.body.classList.add('is-moving');
   }
 

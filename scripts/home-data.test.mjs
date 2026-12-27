@@ -28,6 +28,13 @@ test("the agent tools are as many as flisk.yml says, each once", () => {
   assert.equal(new Set(tools).size, tools.length);
 });
 
+test("/agents/ names every tool too: seven cards and the rest in one list", () => {
+  const agents = read("agents/index.html");
+  const rest = [...agents.match(/<ul class="ag-more-list"[\s\S]*?<\/ul>/)[0].matchAll(/<li>(\w+)<\/li>/g)].map((m) => m[1]);
+  assert.equal(rest.length, number("mcp_tools_more"));
+  assert.deepEqual(rest.filter((name) => !tools.includes(name)), []);
+});
+
 test("the building blocks add up to the 93 of the CLI's own ecosystem picture", () => {
   const blocks = (section("blocks").match(/- \{ name:/g) || []).length;
   assert.equal(blocks + inline("types").length + tools.length + inline("starters_all").length, 93);

@@ -36,3 +36,5 @@ Texts about the license, the limits, the price, the trial and the sponsor. The l
 - **Changing only the colours.** The page would still not show what Flisk does.
 - **Moving every page at once.** The site has more than 40 pages with their own layouts; the change could not be reviewed in one go.
 - **Loading fonts and three.js from a CDN.** The page would tell another company about each visitor.
+
+Pictures of the first screen before and after are in [0001-pictures](0001-pictures/).
