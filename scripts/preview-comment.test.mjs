@@ -93,7 +93,7 @@ test("a build that a newer push cancelled says nothing; a failed one says so", a
   assert.equal(stateOf(run({ conclusion: "timed_out" })), "failed");
   const gh = fake();
   await say(gh, run({ conclusion: "failure" }));
-  assert.match(gh.writes()[0].data.body, /build failed/);
+  assert.match(gh.writes()[0].data.body, /failed to build/);
 });
 
 test("a branch name cannot change the request", async () => {
