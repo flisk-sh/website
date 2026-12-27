@@ -32,7 +32,7 @@ test("the picture is a real file with its size set, so the page does not jump", 
 });
 
 test("sections keep their anchors and come in the agreed order", () => {
-  const order = ["top", "adopters", "agent-loop", "play", "paths", "limits", "faq", "pricing", "sponsor", "waitlist", "try"];
+  const order = ["top", "paths", "adopters", "agent-loop", "play", "limits", "faq", "pricing", "sponsor", "waitlist", "try"];
   const at = order.map((id) => home.indexOf(`id="${id}"`));
   at.forEach((position, i) => assert.ok(position > -1, `#${order[i]} exists`));
   assert.deepEqual([...at].sort((a, b) => a - b), at, "sections are in order");
