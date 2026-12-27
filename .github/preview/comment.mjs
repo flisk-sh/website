@@ -104,5 +104,6 @@ export function pagesAt(path) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { GITHUB_EVENT_PATH, GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_API_URL, PREVIEW_PAGES } = process.env;
   const event = JSON.parse(readFileSync(GITHUB_EVENT_PATH, "utf8"));
-  console.log(await main({ event, repo: GITHUB_REPOSITORY, github: client({ token: GITHUB_TOKEN, api: GITHUB_API_URL }), ship: shipClient(process.env), pages: () => pagesAt(PREVIEW_PAGES) }));
+  const said = await main({ event, repo: GITHUB_REPOSITORY, github: client({ token: GITHUB_TOKEN, api: GITHUB_API_URL }), ship: shipClient(process.env), pages: () => pagesAt(PREVIEW_PAGES) });
+  console.log(said.replace(/[\r\n]+/g, " ")); // a line that starts with "::" would be a command to GitHub
 }
