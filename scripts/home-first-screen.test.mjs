@@ -76,12 +76,14 @@ test("only the English home page takes the shared look, and it loads nothing fro
   }
 });
 
-test("every page has the shared Flisk bar and footer, and our own footer does not repeat them", () => {
+test("every page has the shared Flisk bar and footer, and no second footer of our own", () => {
   const layout = read("_layouts/default.html");
   assert.match(layout, /<script src="https:\/\/flisk\.si\/assets\/bar\.js"/);
   assert.match(layout, /<script src="https:\/\/flisk\.si\/assets\/footer\.js" defer><\/script>/);
   // footer.js adds nothing to a page that already has a footer.foot or a flisk-footer.
-  assert.ok(!/<flisk-footer|class="foot"/.test(layout + read("_includes/footer.html")));
+  assert.ok(!/<flisk-footer|class="foot"|<footer|site-footer|include footer/.test(layout));
+  // The shared footer has only flisk.si links, so the header menu links the pages it does not know.
+  for (const page of ["/setup/", "/about/", "/contact/", "/privacy/"]) assert.ok(read("_includes/navigation.html").includes(`'${page}'`), page);
 });
 
 test("the page stands still for people who ask for less motion", () => {

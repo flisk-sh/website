@@ -15,9 +15,9 @@ class SponsorTest < Minitest::Test
     assert_operator source.index('id="sponsor"'), :<, source.index('id="waitlist"')
   end
 
-  def test_nav_and_footer_link_to_sponsors
+  def test_nav_and_about_page_link_to_sponsors
     assert_includes File.read(File.join(ROOT, "_includes/navigation.html")), URL
-    assert_includes File.read(File.join(ROOT, "_includes/footer.html")), URL
+    assert_includes File.read(File.join(ROOT, "about.md")), URL
   end
 
   def test_sponsor_copy_makes_no_tier_or_key_promise

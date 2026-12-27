@@ -423,37 +423,9 @@ pre code {
   color: inherit;
 }
 
-/* Footer */
-/* ---------------- The links only flisk.sh has, above the shared Flisk footer (footer.js) ---------------- */
-.site-footer {
-  background: #0a0a0e;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  color: rgba(236, 236, 241, 0.55);
-  font-family: 'Flisk Sans', system-ui, sans-serif;
-}
-
-.sf-wrap { width: min(80rem, 100%); margin: 0 auto; padding: 4rem 1.5rem 2rem; }
-.site-footer .sf-mail { color: rgba(236, 236, 241, 0.75); font-size: 0.8125rem; }
-
-.sf-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
-.sf-label { margin: 0 0 0.9rem; color: #ececf1; font-size: 0.75rem; font-weight: 500; }
-.sf-cols a { display: block; padding: 0.22rem 0; color: rgba(236, 236, 241, 0.55); font-size: 0.75rem; text-decoration: none; text-transform: lowercase; transition: color 140ms ease; }
-.sf-cols a:hover, .site-footer .sf-mail:hover { color: #6EE7A0; }
-.sf-cols a span { color: rgba(236, 236, 241, 0.3); font-size: 0.6875rem; }
-
-.sf-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-.sf-bottom p { margin: 0; font-size: 0.75rem; }
-.sf-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-.sf-badges img { display: block; height: 44px; width: auto; }
-.site-footer a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
-
-@media (max-width: 960px) {
-  .sf-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
-}
-
-@media (max-width: 560px) {
-  .sf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* The directory badges on /about/ */
+.aw-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.aw-badges img { display: block; width: auto; height: 44px; }
 
 /* Page content */
 .page-content {
@@ -690,6 +662,9 @@ html {
 .aw-nav-ext { color: rgba(236, 236, 241, 0.56); font-size: 0.6875rem; }
 .aw-nav-menu a.aw-nav-item small { line-height: 1.35; margin-top: 0.1rem; }
 
+/* A last row of plain links under the columns: pages the shared footer does not know. */
+.aw-nav-menu-foot { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0.5rem 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+
 .aw-nav-actions { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
 
 .aw-nav-star {
@@ -788,6 +763,8 @@ html {
   .aw-nav-menu, .aw-nav-menu-products { position: static; width: auto; border: 0; box-shadow: none; background: none; }
   .aw-nav-menu-head { display: none; }
   .aw-nav-menu-cols { padding: 0.5rem 0.25rem 0.75rem; }
+  .aw-nav-menu-foot { padding: 0.25rem 0.25rem 0.5rem; }
+  .aw-nav-menu-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
   .aw-nav-mobile-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; }
 }
@@ -825,10 +802,9 @@ h1 {
    menu button off screen. Clip only sideways overflow, so its drop-downs still open downwards. */
 @media (max-width: 700px) { flisk-bar { display: block; overflow-x: clip; } }
 
-/* Touch targets: on phones, footer and header controls get a 44px hit area without growing the type. */
+/* Touch targets: on phones, header controls get a 44px hit area without growing the type. */
 @media (max-width: 1040px) {
-  /* The burger menu replaces the inline links below 1040px, so the header
-     targets follow that breakpoint rather than the footer's. */
+  /* The burger menu replaces the inline links below 1040px. */
   .aw-nav-bar a,
   .aw-nav-bar summary,
   .aw-nav-star,
@@ -840,9 +816,4 @@ h1 {
   .aw-nav-burger span:last-child { top: 1.57rem; }
   .aw-nav.is-open .aw-nav-burger span:first-child,
   .aw-nav.is-open .aw-nav-burger span:last-child { top: 1.34rem; }
-}
-
-@media (max-width: 640px) {
-  .sf-cols a { display: flex; align-items: center; min-height: 44px; padding: 0; }
-  .site-footer .sf-mail { display: inline-flex; align-items: center; min-height: 44px; }
 }

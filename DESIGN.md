@@ -100,8 +100,9 @@ near-black calm, one green signal light, monospace evidence everywhere.
   One part breaks and the agent fixes it. No counters, faces or customer logos.
   "Run your own app" (`#paths`) comes right below it, so a visitor can say what
   they have before the proof (docs/adr/0001).
-- Every page ends with the shared Flisk footer (`footer.js` from flisk.si). Our
-  own footer above it holds only links to flisk.sh pages, badges and copyright.
+- Every page ends with one footer, the shared Flisk one (`footer.js` from
+  flisk.si). We add no footer of our own. Links to flisk.sh pages live in the
+  header menus, and project links and badges on `/about/`.
 - Homepage try-it window (`#play`): a window frame with lights, an address line
   and two tabs: FliskOS on sample data and the terminal replay.
 - One corner-radius doctrine: sharp. Every card, panel, code window,
