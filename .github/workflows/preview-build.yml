@@ -1,0 +1,42 @@
+# Builds the site of a pull request. This job runs code from the pull request, so it has no secrets and a read-only token.
+# What it leaves behind is never trusted: preview-comment.yml runs from master and decides what to do with it.
+name: Preview build
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # a closed pull request builds nothing: its skipped run tells preview-comment.yml to take the preview away
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: 3.3
+          bundler-cache: true
+      # `preview` leaves the visitor counter out (_includes/flisk-analytics.html)
+      - run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: preview
+      # one file, so that the job that publishes it never has to unpack it
+      - run: tar --format=posix -czf site.tar.gz -C _site .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site.tar.gz
+          if-no-files-found: error
+          retention-days: 3

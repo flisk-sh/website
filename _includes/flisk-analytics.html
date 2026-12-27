@@ -1,1 +1,4 @@
+{%- comment -%} The preview of a pull request is not a visit to flisk.sh (.github/workflows/preview-build.yml). {%- endcomment -%}
+{%- unless jekyll.environment == "preview" -%}
 <script defer data-domain="flisk.sh" data-api="https://flisk.sh/_f" src="https://analytics.flisk.si/a.js"></script>
+{%- endunless -%}

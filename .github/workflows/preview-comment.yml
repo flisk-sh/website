@@ -1,0 +1,43 @@
+# Sends the built pages of a pull request to Flisk Ship and keeps one comment that says where they are (flisk-sh/gel ADR 0073).
+# It always runs from master and may write comments, so it must never check out, unpack or run anything of the pull request.
+# Ship knows this workflow by its file name.
+name: Preview comment
+
+on:
+  workflow_run:
+    workflows: ["Preview build"]
+    types: [requested, completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-comment-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read # the pages, from the build
+      id-token: write # to prove to Ship which workflow this is
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # not for a fork: a stranger's page gets no link on our domain yet
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: github.event.action == 'completed' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
+        with:
+          name: site
+          path: ${{ runner.temp }}/preview
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - run: node .github/preview/comment.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PREVIEW_PAGES: ${{ runner.temp }}/preview/site.tar.gz
