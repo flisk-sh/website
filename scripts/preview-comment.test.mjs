@@ -31,6 +31,7 @@ test("a finished build is sent to Ship, and the comment has its link", async () 
   const [w] = gh.writes();
   assert.deepEqual([w.method, w.path], ["POST", "repos/o/r/issues/5/comments"]);
   assert.match(w.data.body, /preview of \*r\* is ready[^]*5f336610{33}[^]*https:\/\/pr-5--r-o\.flisk\.sh/i);
+  assert.match(w.data.body, /<img src="https:\/\/pr-5--r-o\.flisk\.sh\/\.ship\/qr\.svg"/);
 });
 
 test("without room on Ship, without an answer or without pages it says coming soon, and why", async () => {
