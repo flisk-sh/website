@@ -424,7 +424,7 @@ pre code {
 }
 
 /* Footer */
-/* ---------------- Footer: lowercase mono columns (after warp.dev) ---------------- */
+/* ---------------- The links only flisk.sh has, above the shared Flisk footer (footer.js) ---------------- */
 .site-footer {
   background: #0a0a0e;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
@@ -433,9 +433,6 @@ pre code {
 }
 
 .sf-wrap { width: min(80rem, 100%); margin: 0 auto; padding: 4rem 1.5rem 2rem; }
-.sf-top { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 3.2fr); gap: 3rem; }
-.sf-brand p { margin: 1rem 0 0.75rem; font-size: 0.8125rem; line-height: 1.6; }
-.sf-brand .aw-brand { color: #fff; text-decoration: none; }
 .site-footer .sf-mail { color: rgba(236, 236, 241, 0.75); font-size: 0.8125rem; }
 
 .sf-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
@@ -443,12 +440,6 @@ pre code {
 .sf-cols a { display: block; padding: 0.22rem 0; color: rgba(236, 236, 241, 0.55); font-size: 0.75rem; text-decoration: none; text-transform: lowercase; transition: color 140ms ease; }
 .sf-cols a:hover, .site-footer .sf-mail:hover { color: #6EE7A0; }
 .sf-cols a span { color: rgba(236, 236, 241, 0.3); font-size: 0.6875rem; }
-.sf-apps-label { margin: 1.75rem 0 0.6rem !important; color: rgba(236, 236, 241, 0.4); font: 500 0.6875rem 'Flisk Sans', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
-.sf-apps { display: flex; flex-wrap: wrap; gap: 0.4rem; max-width: 17rem; }
-.sf-apps a { display: block; border-radius: var(--radius); opacity: 0.85; transition: opacity 140ms ease, transform 140ms ease; }
-.sf-apps a:hover, .sf-apps a:focus-visible { opacity: 1; transform: translateY(-1px); }
-.sf-apps a:focus-visible { outline: 2px solid #6EE7A0; outline-offset: 2px; }
-.sf-apps img { display: block; width: 28px; height: 28px; border-radius: var(--radius); }
 
 .sf-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .sf-bottom p { margin: 0; font-size: 0.75rem; }
@@ -457,7 +448,6 @@ pre code {
 .site-footer a:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
 
 @media (max-width: 960px) {
-  .sf-top { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .sf-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
 }
 
@@ -854,13 +844,5 @@ h1 {
 
 @media (max-width: 640px) {
   .sf-cols a { display: flex; align-items: center; min-height: 44px; padding: 0; }
-  .sf-brand .aw-brand,
   .site-footer .sf-mail { display: inline-flex; align-items: center; min-height: 44px; }
-  .sf-apps a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-  }
 }

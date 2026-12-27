@@ -1,23 +1,10 @@
-<footer class="site-footer">
+{%- comment -%}
+  The links that only flisk.sh has. The footer itself is the shared Flisk one, https://flisk.si/assets/footer.js, loaded in
+  _layouts/default.html: it adds itself under this block, so this is a section and not a second <footer>.
+{%- endcomment -%}
+<section class="site-footer">
   <div class="sf-wrap">
-    <div class="sf-top">
-      <div class="sf-brand">
-        <a class="aw-brand" href="{{ '/' | relative_url }}" aria-label="Flisk CLI home">
-          <span class="aw-brand-mark" aria-hidden="true">&gt;_</span>
-          <span class="aw-brand-wordmark">flisk</span>
-        </a>
-        <p>run your whole app on your laptop with one command.</p>
-        <a class="sf-mail" href="mailto:hello@flisk.sh">hello@flisk.sh</a>
-        <p class="sf-apps-label">the flisk apps</p>
-        <div class="sf-apps">
-          {%- assign app_groups = site.data.nav.products | concat: site.data.nav.apps %}
-          {%- for g in app_groups %}{% for l in g.links %}{% if l.icon contains "products/" %}
-          <a href="{% if l.href contains '://' %}{{ l.href }}{% else %}{{ l.href | relative_url }}{% endif %}" title="{{ l.name }}: {{ l.desc }}" aria-label="{{ l.name }}"><img src="{{ '/assets/img/' | append: l.icon | append: '.svg' | relative_url }}" alt="" width="28" height="28" loading="lazy"></a>
-          {%- endif %}{% endfor %}{% endfor %}
-        </div>
-      </div>
-
-      <nav class="sf-cols" aria-label="Footer">
+      <nav class="sf-cols" aria-label="More on flisk.sh">
         <div>
           <p class="sf-label">flisk cli</p>
           <a href="{{ '/features/' | relative_url }}">what it does</a>
@@ -75,7 +62,6 @@
           <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">changelog <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
-    </div>
 
     <div class="sf-bottom">
       <div class="sf-badges">
@@ -89,7 +75,7 @@
           <img src="https://devhunt.org/badge/flisk-cli.svg" alt="Flisk CLI - Featured on DevHunt" width="220" height="54" loading="lazy" />
         </a>
       </div>
-      <p>&copy; 2026 Flisk CLI contributors. MIT licensed.</p>
+      <p><a class="sf-mail" href="mailto:hello@flisk.sh">hello@flisk.sh</a> &copy; 2026 Flisk CLI contributors. MIT licensed.</p>
     </div>
   </div>
-</footer>
+</section>

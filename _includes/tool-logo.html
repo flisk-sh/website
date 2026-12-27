@@ -1,0 +1,2 @@
+{%- comment -%} One white tile with a tool's mark (include.logo, a symbol in assets/img/home/tools.svg) or, without one, the first two letters of include.name. {%- endcomment -%}
+<span class="fr-logo" aria-hidden="true">{% if include.logo %}<svg width="20" height="20"><use href="{{ '/assets/img/home/tools.svg' | relative_url }}#{{ include.logo }}"/></svg>{% else %}{{ include.name | slice: 0, 2 }}{% endif %}</span>

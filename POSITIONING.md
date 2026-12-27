@@ -56,11 +56,11 @@ If we cannot show it in one 60-second recording, we do not put it in a headline.
 |---|---|
 | GitHub description | Run your whole app on your laptop with one command, and let your AI coding agent start, check and fix it. One command runs your multi-service app from a Compose file or plain commands, and an MCP server gives Claude Code, Cursor and Codex its health, logs and controls. MIT, no account. |
 | Homepage title | Flisk: run your whole app locally with one command |
-| Homepage headline | Run your whole app on your laptop with one command. |
-| Homepage subline | Run your whole app on your machine, from a Compose file or plain commands. Your agent reads its health and logs, and fixes what breaks. |
-| Footer | run your whole app on your laptop with one command. |
+| Homepage headline | Run your whole app with one command |
+| Homepage subline | Claude Code, Cursor or Codex can start it too, read its health and logs, and fix what breaks. |
+| Flisk bar and footer | Run your whole app on your laptop with one command. |
 | Agents page headline | Your coding agent can start, check and fix the whole stack. |
 
 ## Places to keep in step
 
-`index.html` (title, description, headline, subline), `_config.yml` (tagline, description), `_includes/footer.html`, `agents/index.html` (headline), `llms.txt` and `llms-full.txt` (lead line), and the GitHub repository description and topics of `flisk-sh/flisk-cli`.
+`index.html` (title, description, headline, subline), `_config.yml` (tagline, description), `data-text` of the Flisk bar in `_layouts/default.html`, `agents/index.html` (headline), `llms.txt` and `llms-full.txt` (lead line), and the GitHub repository description and topics of `flisk-sh/flisk-cli`.

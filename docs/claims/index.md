@@ -31,7 +31,7 @@ layout: default
 
         <h2 id="agent-run">Agent run</h2>
 
-        <p>The Start, Check and Fix section on the homepage quotes one run on 2026-11-09, on a two-service app as plain local processes, using only the MCP tools. <code>doctor</code> passed, <code>up</code> started both services, <code>status</code> showed both unhealthy, and <code>logs</code> named the cause (<code>DATABASE_URL is not set</code>). The code was fixed, <code>down</code> and <code>up</code> restarted the stack, and <code>status</code> showed both ready and answering.</p>
+        <p>The section "Your agent runs it and sees why it broke" on the homepage quotes one run on 2026-11-09, on a two-service app as plain local processes, using only the MCP tools. <code>doctor</code> passed, <code>up</code> started both services, <code>status</code> showed both unhealthy, and <code>logs</code> named the cause (<code>DATABASE_URL is not set</code>). The code was fixed, <code>down</code> and <code>up</code> restarted the stack, and <code>status</code> showed both ready and answering.</p>
 
         <p>In this mode restarting a single service is not available, so the agent stopped and started the whole stack. Restarting one service needs Docker and Tilt.</p>
 
@@ -43,7 +43,9 @@ layout: default
 
         <p>The agent thread is one read-only Claude Code run started from FliskOS, asked why the api service was not healthy. It found the cause and proposed a fix. The fix the homepage applies is the one-line change we made by hand.</p>
 
-        <p>The picture at the top of the homepage is a screenshot of that agent thread, taken in the console on the same sample data, with the page scrolled to the thread. Its words are not edited. The "Back to flisk.sh" button of the demo is hidden in it.</p>
+        <p>The picture at the top of the homepage is a drawing of an example app: its nine parts, their error lines and the repair are made up to show the idea, not recorded.</p>
+
+        <p>The picture under "Your agent runs it and sees why it broke" is a screenshot of that agent thread, taken in the console on the same sample data, with the page scrolled to the thread. Its words are not edited. The "Back to flisk.sh" button of the demo is hidden in it.</p>
 
         <h2 id="fix-a-bug">Fix a bug scene</h2>
 
@@ -59,7 +61,7 @@ layout: default
 
         <h2 id="benchmark-panel">Homepage benchmark panel</h2>
 
-        <p>The chart panel in the homepage hero shows single benchmark runs copied from result files in the Flisk CLI repository. They are not comparable with the 100-service bench above: a different machine and setup, and services from the <code>flisk-erp-system</code> example repository (tiny services) instead of generated stubs on a clean CI runner. Not an ERP.</p>
+        <p>The chart under "100 services on one computer" on the homepage shows single benchmark runs copied from result files in the Flisk CLI repository. They are not comparable with the 100-service bench above: a different machine and setup, and services from the <code>flisk-erp-system</code> example repository (tiny services) instead of generated stubs on a clean CI runner. Not an ERP.</p>
 
         {% for b in site.data.benchmarks %}
         <h3>{{ b.tab }}: {{ b.title }}</h3>
