@@ -7,45 +7,45 @@ description: "We set up Flisk for your project together with you on a call, for 
 <style>
 /* Setup offer page (shared system in aw-dark.css) */
 .aw-set { font-size: 1.0625rem; line-height: 1.6; }
-.aw-set p { margin: 0; max-width: 62ch; color: rgba(236, 236, 241, 0.72); }
-.aw-set h1, .aw-set h2 { margin: 0; color: #ececf1; font-weight: 450; letter-spacing: -0.016em; line-height: 1.06; text-wrap: balance; }
+.aw-set p { margin: 0; max-width: 62ch; color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); }
+.aw-set h1, .aw-set h2 { margin: 0; color: light-dark(#12130f, #ececf1); font-weight: 450; letter-spacing: -0.016em; line-height: 1.06; text-wrap: balance; }
 .aw-set h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
 .aw-set h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
-.aw-set h3 { margin: 0; color: #ececf1; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
-.aw-set a:not(.aw-btn) { color: #6ee7a0; }
-.aw-set code { padding: 0; background: none; color: #ececf1; font-family: 'JetBrains Mono', monospace; font-size: 0.92em; }
+.aw-set h3 { margin: 0; color: light-dark(#12130f, #ececf1); font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+.aw-set a:not(.aw-btn) { color: light-dark(#13803f, #6ee7a0); }
+.aw-set code { padding: 0; background: none; color: light-dark(#12130f, #ececf1); font-family: 'JetBrains Mono', monospace; font-size: 0.92em; }
 .aw-set-band { padding: clamp(3.5rem, 7vw, 6.5rem) 1.5rem; }
 .aw-set-top { padding-top: clamp(6rem, 10vw, 9rem); }
-.aw-set-line { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.aw-set-line { border-top: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1)); }
 .aw-set-in { width: min(80rem, 100%); margin: 0 auto; }
 .aw-set-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .aw-set .aw-set-hero p { margin: 1.4rem 0 1.9rem; max-width: 36ch; font-size: 1.2rem; }
 .aw-set .aw-set-hero .aw-set-small { margin: 0.9rem 0 0; max-width: 44ch; font-size: 0.9375rem; }
 .aw-set .aw-set-small { margin-top: 0.9rem; font-size: 0.9375rem; }
-.aw-set-term { margin: 0; background: #0d0d13; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); }
-.aw-set-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: rgba(236, 236, 241, 0.72); font: 0.875rem 'JetBrains Mono', monospace; }
-.aw-set-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.aw-set-term { margin: 0; background: light-dark(#f4f3ee, #141613); border: 1px solid light-dark(rgba(18, 19, 15, 0.168), rgba(255, 255, 255, 0.12)); border-radius: var(--radius); }
+.aw-set-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1rem; border-bottom: 1px solid light-dark(rgba(18, 19, 15, 0.168), rgba(255, 255, 255, 0.12)); color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); font: 0.875rem 'JetBrains Mono', monospace; }
+.aw-set-bar i { width: 10px; height: 10px; border-radius: 50%; background: light-dark(rgba(18, 19, 15, 0.28), rgba(255, 255, 255, 0.2)); }
 .aw-set-bar span { margin-left: 0.5rem; }
-.aw-set-term pre { margin: 0; padding: clamp(1.1rem, 2.6vw, 1.9rem); overflow-x: auto; background: none; border: 0; color: rgba(236, 236, 241, 0.72); font: clamp(0.875rem, 1.35vw, 1.03rem)/1.75 'JetBrains Mono', monospace; }
-.aw-set-term b { color: #fff; font-weight: 600; }
-.aw-set-term em { color: #6ee7a0; font-style: normal; }
-.aw-set-term figcaption { padding: 0.75rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.12); color: rgba(236, 236, 241, 0.72); font-size: 0.875rem; }
+.aw-set-term pre { margin: 0; padding: clamp(1.1rem, 2.6vw, 1.9rem); overflow-x: auto; background: none; border: 0; color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); font: clamp(0.875rem, 1.35vw, 1.03rem)/1.75 'JetBrains Mono', monospace; }
+.aw-set-term b { color: light-dark(#12130f, #fff); font-weight: 600; }
+.aw-set-term em { color: light-dark(#13803f, #6ee7a0); font-style: normal; }
+.aw-set-term figcaption { padding: 0.75rem 1rem; border-top: 1px solid light-dark(rgba(18, 19, 15, 0.168), rgba(255, 255, 255, 0.12)); color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); font-size: 0.875rem; }
 .aw-set-split { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(1.75rem, 5vw, 5rem); }
 .aw-set-rows { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.aw-set-rows > * { padding: 1.4rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.aw-set-rows > * { padding: 1.4rem 0; border-top: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1)); }
 .aw-set-rows > *:first-child { padding-top: 0.25rem; border-top: 0; }
 .aw-set .aw-set-rows p { margin-top: 0.4rem; }
 .aw-set-rows > li { counter-increment: step; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
-.aw-set-rows > li::before { content: counter(step); color: #6ee7a0; font: 500 1.35rem/1.2 'JetBrains Mono', monospace; }
-.aw-set-back { background: #22c55e; }
-.aw-set .aw-set-back h2 { max-width: 22ch; color: #06170d; }
-.aw-set .aw-set-back p { margin-top: 1.25rem; color: #06170d; font-size: 1.1rem; }
+.aw-set-rows > li::before { content: counter(step); color: light-dark(#13803f, #6ee7a0); font: 500 1.35rem/1.2 'JetBrains Mono', monospace; }
+.aw-set-back { background: light-dark(#13803f, #22c55e); }
+.aw-set .aw-set-back h2 { max-width: 22ch; color: light-dark(#f4f3ee, #141613); }
+.aw-set .aw-set-back p { margin-top: 1.25rem; color: light-dark(#f4f3ee, #141613); font-size: 1.1rem; }
 .aw-set-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; margin-top: 2.25rem; }
-.aw-set-card { padding: clamp(1.4rem, 3vw, 2.1rem); background: #121218; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); }
+.aw-set-card { padding: clamp(1.4rem, 3vw, 2.1rem); background: light-dark(#ffffff, #1c1f1b); border: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1)); border-radius: var(--radius); }
 .aw-set-card ul { margin: 0.9rem 0 0; padding: 0; list-style: none; }
-.aw-set-card li { padding: 0.65rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(236, 236, 241, 0.72); }
+.aw-set-card li { padding: 0.65rem 0; border-top: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1)); color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); }
 .aw-set-card li:first-child { border-top: 0; }
-.aw-set .aw-set-price { margin-top: 0.25rem; color: #fff; font: 500 2.6rem/1.1 'JetBrains Mono', monospace; }
+.aw-set .aw-set-price { margin-top: 0.25rem; color: light-dark(#12130f, #fff); font: 500 2.6rem/1.1 'JetBrains Mono', monospace; }
 .aw-set .aw-set-end h2 { max-width: 18ch; margin-bottom: 1.1rem; }
 .aw-set-mail { max-width: 40rem; margin: 1.9rem 0; }
 .aw-set-mail pre { white-space: pre-wrap; }

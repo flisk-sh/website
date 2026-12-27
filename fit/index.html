@@ -15,8 +15,8 @@ description: "Answer five questions about how your team runs services today and 
 
 .aw-fit-questions {
   border-radius: var(--radius);
-  background: #121218;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: light-dark(#ffffff, #1c1f1b);
+  border: 1px solid light-dark(rgba(18, 19, 15, 0.098), rgba(255, 255, 255, 0.07));
   padding: clamp(1.75rem, 3vw, 2.5rem);
   display: flex;
   flex-direction: column;
@@ -27,19 +27,19 @@ description: "Answer five questions about how your team runs services today and 
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(236, 236, 241, 0.7);
+  color: light-dark(rgba(18, 19, 15, 0.91), rgba(236, 236, 241, 0.7));
   margin-bottom: 0.75rem;
 }
 
 .aw-fit-field label span {
   font-weight: 400;
-  color: rgba(236, 236, 241, 0.4);
+  color: light-dark(rgba(18, 19, 15, 0.52), rgba(236, 236, 241, 0.4));
 }
 
 .aw-fit-field label small {
   display: block;
   margin-top: 0.35rem;
-  color: rgba(236, 236, 241, 0.42);
+  color: light-dark(rgba(18, 19, 15, 0.546), rgba(236, 236, 241, 0.42));
   font-size: 0.75rem;
   font-weight: 400;
 }
@@ -48,14 +48,14 @@ description: "Answer five questions about how your team runs services today and 
   display: block;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #6EE7A0;
+  color: light-dark(#13803f, #6ee7a0);
   margin-bottom: 0.5rem;
 }
 
 .aw-fit-field input[type="range"] {
   width: 100%;
   height: 4px;
-  accent-color: #6EE7A0;
+  accent-color: light-dark(#13803f, #6ee7a0);
   cursor: pointer;
 }
 
@@ -66,23 +66,23 @@ description: "Answer five questions about how your team runs services today and 
 }
 
 .aw-fit-pills button {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid light-dark(rgba(18, 19, 15, 0.168), rgba(255, 255, 255, 0.12));
   border-radius: var(--radius);
   background: transparent;
   padding: 0.55rem 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: light-dark(rgba(18, 19, 15, 0.91), rgba(255, 255, 255, 0.7));
   font-size: 0.8125rem;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .aw-fit-pills button:hover {
-  border-color: #9b77ff;
+  border-color: light-dark(#451bbb, #9b77ff);
 }
 
 .aw-fit-pills button.is-active {
-  border-color: #9b77ff;
-  background: #9b77ff;
-  color: #09090c;
+  border-color: light-dark(#451bbb, #9b77ff);
+  background: light-dark(#451bbb, #9b77ff);
+  color: light-dark(#fcfbf8, #10110f);
   font-weight: 600;
 }
 
@@ -100,8 +100,8 @@ description: "Answer five questions about how your team runs services today and 
   position: sticky;
   top: 6rem;
   border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(155, 119, 255, 0.12) 0%, #121218 55%);
-  border: 1px solid rgba(155, 119, 255, 0.3);
+  background: linear-gradient(160deg, light-dark(rgba(69, 27, 187, 0.12), rgba(155, 119, 255, 0.12)) 0%, light-dark(#ffffff, #1c1f1b) 55%);
+  border: 1px solid light-dark(rgba(69, 27, 187, 0.3), rgba(155, 119, 255, 0.3));
   padding: clamp(1.75rem, 3vw, 2.5rem);
   text-align: center;
 }
@@ -111,12 +111,12 @@ description: "Answer five questions about how your team runs services today and 
   font-size: clamp(3rem, 6vw, 4rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: light-dark(#12130f, #fff);
 }
 
 .aw-fit-score span {
   font-size: 0.75rem;
-  color: rgba(236, 236, 241, 0.5);
+  color: light-dark(rgba(18, 19, 15, 0.65), rgba(236, 236, 241, 0.5));
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -124,7 +124,7 @@ description: "Answer five questions about how your team runs services today and 
 .aw-fit-bar {
   height: 6px;
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.08);
+  background: light-dark(rgba(18, 19, 15, 0.112), rgba(255, 255, 255, 0.08));
   margin: 1rem 0 1.5rem;
   overflow: hidden;
 }
@@ -132,7 +132,7 @@ description: "Answer five questions about how your team runs services today and 
 .aw-fit-bar-fill {
   height: 100%;
   border-radius: var(--radius);
-  background: linear-gradient(90deg, #9b77ff, #6ee7b7);
+  background: linear-gradient(90deg, light-dark(#451bbb, #9b77ff), light-dark(#13803f, #6ee7a0));
   width: 0%;
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -140,13 +140,13 @@ description: "Answer five questions about how your team runs services today and 
 .aw-fit-result h3 {
   font-size: 1.375rem;
   font-weight: 700;
-  color: #fff;
+  color: light-dark(#12130f, #fff);
   margin: 0 0 0.5rem;
 }
 
 .aw-fit-result>p {
   font-size: 0.9375rem;
-  color: rgba(236, 236, 241, 0.6);
+  color: light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6));
   margin: 0 0 1.25rem;
 }
 
@@ -163,7 +163,7 @@ description: "Answer five questions about how your team runs services today and 
 .aw-fit-reasons li {
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: rgba(236, 236, 241, 0.65);
+  color: light-dark(rgba(18, 19, 15, 0.845), rgba(236, 236, 241, 0.65));
   padding-left: 1.25rem;
   position: relative;
 }
@@ -175,10 +175,10 @@ description: "Answer five questions about how your team runs services today and 
   font-weight: 700;
 }
 
-.aw-fit-reasons li[data-mark="✓"]::before { color: #6ee7b7; }
-.aw-fit-reasons li[data-mark="~"]::before { color: #86EFAC; }
-.aw-fit-reasons li[data-mark="✗"]::before { color: rgba(236, 236, 241, 0.4); }
-.aw-fit-reasons li[data-mark="="]::before { color: rgba(236, 236, 241, 0.6); }
+.aw-fit-reasons li[data-mark="✓"]::before { color: light-dark(#13803f, #6ee7a0); }
+.aw-fit-reasons li[data-mark="~"]::before { color: light-dark(#13803f, #6ee7a0); }
+.aw-fit-reasons li[data-mark="✗"]::before { color: light-dark(rgba(18, 19, 15, 0.52), rgba(236, 236, 241, 0.4)); }
+.aw-fit-reasons li[data-mark="="]::before { color: light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6)); }
 
 .aw-fit-result .aw-btn {
   width: 100%;

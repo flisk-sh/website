@@ -7,8 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // true circle (50%). Only the English home page has four more. Anything else is a "weird border" and fails CI.
 const ALLOWED_PART = /^(?:0|0px|50%|var\(--radius\)|inherit)$/;
 const TOKEN_FILE = 'assets/css/style.css';
-// The English home page has softer corners in four tokens of its own (docs/adr/0002-the-home-page-in-the-shared-style.md).
-const HOME_FILE = 'assets/css/front.css';
+// The shared look has softer corners in four tokens of its own, set in two files (docs/adr/0002-the-home-page-in-the-shared-style.md).
+const SOFT_FILES = new Set(['assets/css/front.css', 'assets/css/inner.css']);
 const HOME_PART = /^var\(--r-[1-4]\)$/;
 
 const SKIP_DIRS = new Set(['.git', '_site', 'node_modules', 'vendor', '.jekyll-cache', '.bundle', 'console']);
@@ -29,7 +29,7 @@ export function findRadiusProblems(source, file = '') {
     const value = match[2].trim();
     if (value.startsWith('${') || value === '') continue;
     const parts = value.split(/\s*\/\s*|\s+/).filter(Boolean);
-    if (!parts.every((part) => ALLOWED_PART.test(part) || (file === HOME_FILE && HOME_PART.test(part)))) {
+    if (!parts.every((part) => ALLOWED_PART.test(part) || (SOFT_FILES.has(file) && HOME_PART.test(part)))) {
       problems.push(`${file}:${lineOf(match.index)} ${match[1]}: ${value} (use var(--radius), 0 or 50%)`);
     }
   }
@@ -37,7 +37,7 @@ export function findRadiusProblems(source, file = '') {
     const [, name, raw] = match;
     const value = raw.trim();
     if (file === TOKEN_FILE && (name === '--radius' || (name.startsWith('--bs-') && value === 'var(--radius)'))) continue;
-    if (file === HOME_FILE && name === '--radius' && HOME_PART.test(value)) continue;
+    if (SOFT_FILES.has(file) && name === '--radius' && HOME_PART.test(value)) continue;
     problems.push(`${file}:${lineOf(match.index)} ${name}: ${value} (only --radius in ${TOKEN_FILE} may set a radius)`);
   }
   return problems;
