@@ -16,26 +16,27 @@ export function stateOf(run) {
 }
 
 const TEXT = {
-  building: ["⏳ Preview: building", "Gel is building this pull request."],
-  ready: ["✅ Preview: ready", "Hosted by [Flisk Ship](https://ship.flisk.si) until this pull request closes, or has no push for 7 days."],
-  soon: ["🚧 Preview: coming soon", "The site builds, but it has no link yet"],
-  failed: ["❌ Preview: the build failed", "The build log says why. A new push tries again."],
-  closed: ["Preview: removed", "This pull request is closed."],
+  building: ["⏳ Preview is building", "The link appears here when the build is done."],
+  ready: ["✅ Preview is ready"],
+  soon: ["🚧 Preview coming soon", "The site builds, but it has no link yet"],
+  failed: ["❌ Preview failed to build", "The build log says why. The next push tries again."],
+  closed: ["Preview removed", "This pull request is closed."],
 };
 
 export function body(state, { sha, logUrl, url, why }) {
   const [title, line] = TEXT[state];
+  const main = url ? `**[Open the preview](${url})**` : why ? `${line}: ${why}.` : line;
+  const facts = [
+    `Commit \`${sha.slice(0, 7)}\``,
+    `[Build log](${logUrl})`,
+    ...(url ? ["Online until this pull request closes, or 7 days after the last push", "Gel, hosted on [Flisk Ship](https://ship.flisk.si)"] : ["Gel"]),
+  ];
   return `${MARK}
 ### ${title}
 
-${why ? `${line}: ${why}.` : line}
+${main}
 
-| | |
-| --- | --- |
-${url ? `| Preview | ${url} |\n` : ""}| Latest commit | \`${sha.slice(0, 7)}\` |
-| Build log | [open](${logUrl}) |
-
-_Written by Gel. Built without secrets._
+<sub>${facts.join(" · ")}</sub>
 `;
 }
 
