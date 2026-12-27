@@ -15,16 +15,16 @@ description: "How long Flisk takes to scaffold and bring up every language, fram
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">
 <style>
-:root{--bg:#0b0b0d;--panel:#101013;--line:#222228;--ink:#ececf1;--dim:#8a8a96;--faint:#55555f;--green:#3ddc84;--mono:'JetBrains Mono',monospace;--sans:'Flisk Sans',system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee, #141613);--panel:light-dark(#ffffff, #1c1f1b);--line:light-dark(#e3e1d8, #252822);--ink:light-dark(#12130f, #ececf1);--dim:light-dark(#54574d, #8a8a96);--faint:light-dark(#6c6f64, #55555f);--green:light-dark(#13803f, #3ddc84);--mono:'JetBrains Mono',monospace;--sans:'Flisk Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 button,input,select,textarea{font-family:inherit}h1,h2,h3{font-weight:450!important;letter-spacing:-.016em!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);font-feature-settings:'ss01','tnum';-webkit-font-smoothing:antialiased}
 a{color:inherit}
 code{font:12.5px var(--mono);color:var(--ink)}
-.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;height:56px;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(11,11,13,.92);backdrop-filter:blur(8px)}
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;height:56px;padding:0 22px;border-bottom:1px solid var(--line);background:light-dark(rgba(244, 243, 238, 0.92), rgba(20, 22, 19, 0.92));backdrop-filter:blur(8px)}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 21px/1 var(--sans);letter-spacing:-.04em;white-space:nowrap}
-.brand .mk{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--green);color:#0b0b0d;font:600 10px/1 var(--sans);letter-spacing:-.05em}
+.brand .mk{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--green);color:light-dark(#f4f3ee, #141613);font:600 10px/1 var(--sans);letter-spacing:-.05em}
 .sw{display:flex;padding:3px;gap:2px;border:1px solid var(--line);background:var(--panel);font:500 12.5px/1 var(--sans);white-space:nowrap}
 .sw a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--dim);padding:7px 12px}
 .sw a:hover{color:var(--ink)}.sw a.on{background:var(--ink);color:var(--bg)}
@@ -44,7 +44,7 @@ main{min-width:0;border-right:1px solid var(--line)}
 .intro h1{margin:0;font:600 22px/1.2 var(--sans);letter-spacing:-.02em}
 .intro h1 span{color:var(--green)}
 .intro p{margin:6px 0 0;color:var(--dim);font-size:13.5px;max-width:720px}
-.caveat{margin:12px 0 0;max-width:760px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid #ffc94d;background:var(--panel);color:var(--dim);font-size:13px}.caveat b{color:var(--ink)}
+.caveat{margin:12px 0 0;max-width:760px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid light-dark(#8e660b, #ffc94d);background:var(--panel);color:var(--dim);font-size:13px}.caveat b{color:var(--ink)}
 .kp{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:12.5px;color:var(--dim)}
 .kp b{display:block;font:500 18px/1.2 var(--sans);color:var(--ink)}
 .chart{padding:22px 26px 26px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
@@ -70,7 +70,7 @@ main{min-width:0;border-right:1px solid var(--line)}
 .trow{display:grid;grid-template-columns:190px repeat(3,minmax(0,1fr));gap:10px;align-items:center}
 .trow.th{font:500 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
 .tn{display:flex;align-items:center;gap:10px;min-width:0}.tn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tn .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--sans);color:#0b0b0d}
+.tn .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--sans);color:light-dark(#f4f3ee, #141613)}
 .tc{position:relative;height:30px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
 .tc i{position:absolute;left:0;top:0;bottom:0;opacity:.4}
 .tc em{position:relative;display:block;font:500 12.5px/30px var(--sans);font-style:normal;padding:0 10px;color:var(--ink)}
@@ -93,7 +93,7 @@ aside{padding:20px 20px 30px;position:sticky;top:56px;align-self:start;max-heigh
 .list{display:grid;gap:2px}
 .it{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--ink);font:13.5px var(--sans);padding:6px 4px;cursor:pointer;text-align:left}
 .it:hover{background:var(--panel)}
-.it .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--sans);color:#0b0b0d}.it .bd img{display:block}
+.it .bd{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font:600 9.5px/1 var(--sans);color:light-dark(#f4f3ee, #141613)}.it .bd img{display:block}
 .it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .it .st{font:500 10px var(--sans);letter-spacing:.06em;color:var(--faint)}
 .it .st.ok{color:var(--dim)}
@@ -102,7 +102,7 @@ aside{padding:20px 20px 30px;position:sticky;top:56px;align-self:start;max-heigh
 .about{margin-top:22px;color:var(--dim);font-size:12.5px;line-height:1.55}
 .about h4{margin:0 0 6px;color:var(--ink);font-size:13px}
 .about p{margin:0 0 8px}
-.cta{display:block;margin-top:12px;padding:10px 12px;background:var(--green);color:#0b0b0d!important;font:600 13px var(--sans);text-decoration:none;text-align:center}
+.cta{display:block;margin-top:12px;padding:10px 12px;background:var(--green);color:light-dark(#f4f3ee, #141613)!important;font:600 13px var(--sans);text-decoration:none;text-align:center}
 footer{padding:16px 26px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
 footer a{color:var(--dim)}
 @media (prefers-reduced-motion:reduce){.grow{animation:none}}
@@ -219,7 +219,9 @@ footer a{color:var(--dim)}
     else { t.textContent = initials(s.name); t.style.background = st.color[s.key]; }
     return t;
   }
-  const PAL = ["#3ddc84", "#ff8a5c", "#ffc94d", "#6fa8ff", "#c792ea", "#5ce1e6", "#f78fb3", "#b8e986", "#ff6b6b", "#a3a3ff", "#d4a373", "#7fd1b9", "#f3a6ff", "#e0e0e8"];
+  const PAL = window.matchMedia("(prefers-color-scheme: light)").matches
+    ? ["#13803f", "#b8481c", "#8e660b", "#1f5fc0", "#7a3fb8", "#0b7d86", "#b0306a", "#4c7a12", "#c02f2f", "#4d4dc4", "#8a5a2b", "#1d7a68", "#9a2fb0", "#54574d"]
+    : ["#3ddc84", "#ff8a5c", "#ffc94d", "#6fa8ff", "#c792ea", "#5ce1e6", "#f78fb3", "#b8e986", "#ff6b6b", "#a3a3ff", "#d4a373", "#7fd1b9", "#f3a6ff", "#e0e0e8"];
   const SUB = {
     cold_start: "First flisk up on a fresh runner (image pull and build, install, start) until the route answers 200. One CI run; a few seconds apart is noise.",
     warm_start: "flisk down, then flisk up again with the images cached, until the route answers 200. Closer to the stack's own start time.",

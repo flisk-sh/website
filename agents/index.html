@@ -9,12 +9,12 @@ description: "Give Claude Code, Cursor or Codex the Flisk runtime: the flisk mcp
 .ag-page :not(pre) > code {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 0.875em;
-  background: rgba(34, 197, 94, 0.12);
-  color: #86EFAC;
+  background: light-dark(rgba(19, 128, 63, 0.12), rgba(34, 197, 94, 0.12));
+  color: light-dark(#13803f, #6ee7a0);
   padding: 0.1em 0.4em;
   border-radius: var(--radius);
 }
-.ag-page .ag-flow code { background: none; padding: 0; color: #6EE7A0; }
+.ag-page .ag-flow code { background: none; padding: 0; color: light-dark(#13803f, #6ee7a0); }
 .ag-hero { padding-bottom: clamp(4rem, 7vw, 6rem); }
 .ag-hero-grid {
   width: min(80rem, 100%);
@@ -30,32 +30,32 @@ description: "Give Claude Code, Cursor or Codex the Flisk runtime: the flisk mcp
   display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
   margin: 1.75rem 0 0; padding: 0; list-style: none;
   font: 400 0.8125rem 'Flisk Sans', system-ui, sans-serif;
-  color: rgba(236, 236, 241, 0.72);
+  color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72));
 }
-.ag-facts li::before { content: "> "; color: #22C55E; }
+.ag-facts li::before { content: "> "; color: light-dark(#13803f, #22C55E); }
 
 /* Host tabs: same look as the quickstart install tabs, with a readable inactive state */
 .ag-tabs .aw-install-tabs-bar { flex-wrap: wrap; }
-.ag-tabs .aw-install-tab { color: rgba(236, 236, 241, 0.72); }
-.ag-tabs .aw-install-tab:focus-visible { outline: 2px solid #4dd0ff; outline-offset: -2px; }
+.ag-tabs .aw-install-tab { color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); }
+.ag-tabs .aw-install-tab:focus-visible { outline: 2px solid light-dark(#1b91bb, #4dd0ff); outline-offset: -2px; }
 .ag-tabs .aw-install-tab[aria-selected="true"] {
-  color: #4dd0ff;
-  border-bottom-color: #4dd0ff;
-  background: rgba(77, 208, 255, 0.06);
+  color: light-dark(#1b91bb, #4dd0ff);
+  border-bottom-color: light-dark(#1b91bb, #4dd0ff);
+  background: light-dark(rgba(27, 145, 187, 0.06), rgba(77, 208, 255, 0.06));
 }
 .ag-tabs .aw-codeblock { border-top-left-radius: 0; border-top-right-radius: 0; }
 .ag-page .aw-codeblock pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.ag-tabs .aw-codeblock .c { color: #8b949e; }
+.ag-tabs .aw-codeblock .c { color: light-dark(#54574d, #8b949e); }
 .ag-tab-note {
   margin: 0; padding: 0 1.5rem 1.25rem;
-  font-size: 0.875rem; line-height: 1.55; color: rgba(236, 236, 241, 0.72);
+  font-size: 0.875rem; line-height: 1.55; color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72));
 }
 
 .ag-tool {
   display: inline-block;
   margin-bottom: 1rem;
   font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
-  color: #6EE7A0;
+  color: light-dark(#13803f, #6ee7a0);
 }
 .ag-more-list {
   display: flex; flex-wrap: wrap; gap: 0.4rem;
@@ -63,8 +63,8 @@ description: "Give Claude Code, Cursor or Codex the Flisk runtime: the flisk mcp
 }
 .ag-more-list li {
   font: 400 0.75rem 'Flisk Sans', system-ui, sans-serif;
-  color: rgba(236, 236, 241, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: light-dark(#12130f, rgba(236, 236, 241, 0.8));
+  border: 1px solid light-dark(rgba(18, 19, 15, 0.168), rgba(255, 255, 255, 0.12));
   border-radius: var(--radius);
   padding: 0.2rem 0.6rem;
 }
@@ -77,16 +77,16 @@ description: "Give Claude Code, Cursor or Codex the Flisk runtime: the flisk mcp
   counter-reset: ag-step;
 }
 .ag-step {
-  border-top: 1px solid rgba(110, 231, 160, 0.35);
+  border-top: 1px solid light-dark(rgba(19, 128, 63, 0.35), rgba(110, 231, 160, 0.35));
   padding-top: 1.5rem;
 }
 .ag-step-n {
   display: block; margin-bottom: 1rem;
   font: 500 0.75rem 'Flisk Sans', system-ui, sans-serif;
-  color: rgba(110, 231, 160, 0.85);
+  color: light-dark(rgba(19, 128, 63, 0.85), rgba(110, 231, 160, 0.85));
 }
-.ag-step h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; color: #fff; margin: 0 0 0.6rem; }
-.ag-step p { color: rgba(236, 236, 241, 0.72); font-size: 0.9375rem; line-height: 1.6; margin: 0; }
+.ag-step h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; color: light-dark(#12130f, #fff); margin: 0 0 0.6rem; }
+.ag-step p { color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); font-size: 0.9375rem; line-height: 1.6; margin: 0; }
 
 .ag-split {
   display: grid;
@@ -101,56 +101,56 @@ description: "Give Claude Code, Cursor or Codex the Flisk runtime: the flisk mcp
   grid-template-columns: 10.5rem minmax(0, 1fr);
   gap: 1rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  color: rgba(236, 236, 241, 0.75);
+  border-bottom: 1px solid light-dark(rgba(18, 19, 15, 0.098), rgba(255, 255, 255, 0.07));
+  color: light-dark(rgba(18, 19, 15, 0.975), rgba(236, 236, 241, 0.75));
   font-size: 0.9375rem;
   line-height: 1.55;
 }
 .ag-flow li:last-child { border-bottom: 0; }
 .ag-flow code { font-size: 0.8125rem; }
-.ag-caption { margin: 1.25rem 0 0; font-size: 0.875rem; color: rgba(236, 236, 241, 0.65); }
+.ag-caption { margin: 1.25rem 0 0; font-size: 0.875rem; color: light-dark(rgba(18, 19, 15, 0.845), rgba(236, 236, 241, 0.65)); }
 
 .ag-not { margin: 0; padding: 0; list-style: none; }
 .ag-not li {
   padding: 1.5rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid light-dark(rgba(18, 19, 15, 0.098), rgba(255, 255, 255, 0.07));
 }
 .ag-not li:first-child { padding-top: 0; }
-.ag-not h3 { font-size: 1.2rem; font-weight: 600; color: #fff; margin: 0 0 0.4rem; }
-.ag-not h3 span { color: #F0ABFC; font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.85em; margin-right: 0.5rem; }
-.ag-not p { margin: 0; color: rgba(236, 236, 241, 0.72); font-size: 0.9375rem; line-height: 1.6; }
+.ag-not h3 { font-size: 1.2rem; font-weight: 600; color: light-dark(#12130f, #fff); margin: 0 0 0.4rem; }
+.ag-not h3 span { color: light-dark(#a41bbb, #F0ABFC); font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.85em; margin-right: 0.5rem; }
+.ag-not p { margin: 0; color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72)); font-size: 0.9375rem; line-height: 1.6; }
 
 .ag-band-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 
 /* FAQ list: same as the homepage FAQ (index.html keeps these rules inline) */
-.aw-faq-list { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.aw-faq-item { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.aw-faq-list { border-top: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1)); }
+.aw-faq-item { border-bottom: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1)); }
 .aw-faq-item summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
   padding: 1.15rem 0.25rem;
-  color: #ececf1;
+  color: light-dark(#12130f, #ececf1);
   font: 400 0.9375rem 'Flisk Sans', system-ui, sans-serif;
   list-style: none;
   cursor: pointer;
   transition: color 140ms ease;
 }
 .aw-faq-item summary::-webkit-details-marker { display: none; }
-.aw-faq-item summary:hover { color: #fff; }
+.aw-faq-item summary:hover { color: light-dark(#12130f, #fff); }
 .aw-faq-q { display: flex; gap: 0.75rem; }
-.aw-faq-caret { color: #22C55E; }
-.aw-faq-sign { flex: none; color: rgba(236, 236, 241, 0.55); font: 400 0.875rem 'Flisk Sans', system-ui, sans-serif; }
+.aw-faq-caret { color: light-dark(#13803f, #22C55E); }
+.aw-faq-sign { flex: none; color: light-dark(rgba(18, 19, 15, 0.715), rgba(236, 236, 241, 0.55)); font: 400 0.875rem 'Flisk Sans', system-ui, sans-serif; }
 .aw-faq-sign::before { content: "[+]"; }
-.aw-faq-item[open] .aw-faq-sign::before { content: "[\2212]"; color: #6EE7A0; }
+.aw-faq-item[open] .aw-faq-sign::before { content: "[\2212]"; color: light-dark(#13803f, #6ee7a0); }
 .aw-faq-a {
   max-width: 52rem;
   padding: 0 0.25rem 1.4rem 1.85rem;
-  color: rgba(236, 236, 241, 0.72);
+  color: light-dark(rgba(18, 19, 15, 0.936), rgba(236, 236, 241, 0.72));
   font: 400 0.875rem/1.75 'Flisk Sans', system-ui, sans-serif;
 }
-.aw-faq-item summary:focus-visible { outline: 2px solid #4dd0ff; outline-offset: 2px; }
+.aw-faq-item summary:focus-visible { outline: 2px solid light-dark(#1b91bb, #4dd0ff); outline-offset: 2px; }
 @media (max-width: 768px) {
   .aw-faq-item summary { font-size: 0.875rem; }
   .aw-faq-a { padding-left: 0.25rem; font-size: 0.8125rem; }
