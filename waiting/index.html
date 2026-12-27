@@ -16,17 +16,17 @@ description: "A calculator for what slow environment setup costs your team befor
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: light-dark(#12130f, #fff);
   margin: 0 0 2rem;
 }
 
-.aw-wait-col-bad h3 { color: #f0abfc; }
-.aw-wait-col-good h3 { color: #6ee7b7; }
+.aw-wait-col-bad h3 { color: light-dark(#a41bbb, #f0abfc); }
+.aw-wait-col-good h3 { color: light-dark(#13803f, #6ee7a0); }
 
 .aw-week {
   border-radius: var(--radius);
-  background: #121218;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: light-dark(#ffffff, #1c1f1b);
+  border: 1px solid light-dark(rgba(18, 19, 15, 0.098), rgba(255, 255, 255, 0.07));
   padding: 1.75rem;
   margin-bottom: 1rem;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease;
@@ -34,41 +34,41 @@ description: "A calculator for what slow environment setup costs your team befor
 
 .aw-week:hover { transform: translateY(-3px); }
 
-.aw-wait-col-bad .aw-week:hover { border-color: rgba(240, 171, 252, 0.35); }
-.aw-wait-col-good .aw-week:hover { border-color: rgba(110, 231, 183, 0.35); }
+.aw-wait-col-bad .aw-week:hover { border-color: light-dark(rgba(164, 27, 187, 0.35), rgba(240, 171, 252, 0.35)); }
+.aw-wait-col-good .aw-week:hover { border-color: light-dark(rgba(19, 128, 63, 0.35), rgba(110, 231, 160, 0.35)); }
 
 .aw-week span {
   display: block;
   font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
-  color: rgba(236, 236, 241, 0.45);
+  color: light-dark(rgba(18, 19, 15, 0.585), rgba(236, 236, 241, 0.45));
   margin-bottom: 0.625rem;
 }
 
 .aw-week h4 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #fff;
+  color: light-dark(#12130f, #fff);
   margin: 0 0 0.5rem;
 }
 
 .aw-week p {
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: rgba(236, 236, 241, 0.55);
+  color: light-dark(rgba(18, 19, 15, 0.715), rgba(236, 236, 241, 0.55));
   margin: 0;
 }
 
 .aw-week.aw-week-win {
-  background: linear-gradient(160deg, rgba(110, 231, 183, 0.1) 0%, #121218 60%);
-  border-color: rgba(110, 231, 183, 0.3);
+  background: linear-gradient(160deg, light-dark(rgba(19, 128, 63, 0.1), rgba(110, 231, 160, 0.1)) 0%, light-dark(#ffffff, #1c1f1b) 60%);
+  border-color: light-dark(rgba(19, 128, 63, 0.3), rgba(110, 231, 160, 0.3));
 }
 
 /* Burn calculator */
 .aw-burn {
   border-radius: var(--radius);
-  background: #121218;
-  border: 1px solid rgba(240, 171, 252, 0.25);
+  background: light-dark(#ffffff, #1c1f1b);
+  border: 1px solid light-dark(rgba(164, 27, 187, 0.25), rgba(240, 171, 252, 0.25));
   padding: clamp(2rem, 4vw, 3.5rem);
 }
 
@@ -83,7 +83,7 @@ description: "A calculator for what slow environment setup costs your team befor
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(236, 236, 241, 0.7);
+  color: light-dark(rgba(18, 19, 15, 0.91), rgba(236, 236, 241, 0.7));
   margin-bottom: 0.25rem;
 }
 
@@ -91,14 +91,14 @@ description: "A calculator for what slow environment setup costs your team befor
   display: block;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #f0abfc;
+  color: light-dark(#a41bbb, #f0abfc);
   margin-bottom: 0.75rem;
 }
 
 .aw-burn-field input {
   width: 100%;
   height: 4px;
-  accent-color: #f0abfc;
+  accent-color: light-dark(#a41bbb, #f0abfc);
   cursor: pointer;
 }
 
@@ -109,8 +109,8 @@ description: "A calculator for what slow environment setup costs your team befor
 }
 
 .aw-burn-cell {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: light-dark(rgba(18, 19, 15, 0.056), rgba(255, 255, 255, 0.04));
+  border: 1px solid light-dark(rgba(18, 19, 15, 0.084), rgba(255, 255, 255, 0.06));
   border-radius: var(--radius);
   padding: 1.5rem 1rem;
   text-align: center;
@@ -120,33 +120,33 @@ description: "A calculator for what slow environment setup costs your team befor
   display: block;
   font-size: clamp(1.5rem, 2.5vw, 2.25rem);
   font-weight: 800;
-  color: #fff;
+  color: light-dark(#12130f, #fff);
   letter-spacing: -0.02em;
 }
 
 .aw-burn-cell span {
   font-size: 0.75rem;
-  color: rgba(236, 236, 241, 0.5);
+  color: light-dark(rgba(18, 19, 15, 0.65), rgba(236, 236, 241, 0.5));
 }
 
 .aw-burn-cell.aw-burn-hero {
-  background: rgba(240, 171, 252, 0.1);
-  border-color: rgba(240, 171, 252, 0.4);
+  background: light-dark(rgba(164, 27, 187, 0.1), rgba(240, 171, 252, 0.1));
+  border-color: light-dark(rgba(164, 27, 187, 0.4), rgba(240, 171, 252, 0.4));
 }
 
-.aw-burn-cell.aw-burn-hero strong { color: #f0abfc; }
+.aw-burn-cell.aw-burn-hero strong { color: light-dark(#a41bbb, #f0abfc); }
 
 .aw-burn-cell.aw-burn-good {
-  background: rgba(110, 231, 183, 0.07);
-  border-color: rgba(110, 231, 183, 0.3);
+  background: light-dark(rgba(19, 128, 63, 0.07), rgba(110, 231, 160, 0.07));
+  border-color: light-dark(rgba(19, 128, 63, 0.3), rgba(110, 231, 160, 0.3));
 }
 
-.aw-burn-cell.aw-burn-good strong { color: #6ee7b7; }
+.aw-burn-cell.aw-burn-good strong { color: light-dark(#13803f, #6ee7a0); }
 
 .aw-burn-math {
   margin-top: 1.75rem;
   font-size: 0.8125rem;
-  color: rgba(236, 236, 241, 0.4);
+  color: light-dark(rgba(18, 19, 15, 0.52), rgba(236, 236, 241, 0.4));
   text-align: center;
 }
 
@@ -287,7 +287,7 @@ description: "A calculator for what slow environment setup costs your team befor
           <h4>The +1 developer per week ideal</h4>
           <p>Staggered starts mean every newcomer gets a mentor, a working setup guide and review time. It takes five weeks to staff the team — and assumes someone senior has five free weeks to babysit environments.</p>
         </div>
-        <div class="aw-card" style="border-color: rgba(110, 231, 183, 0.35);">
+        <div class="aw-card" style="border-color: light-dark(rgba(19, 128, 63, 0.35), rgba(110, 231, 160, 0.35));">
           <h4>The 5-at-once reality, unblocked</h4>
           <p>Hire all five together. Nobody needs a mentor for setup because there is no setup: the manifest generates every config, the doctor verifies every machine. Senior time stays on architecture, not on .env files.</p>
         </div>

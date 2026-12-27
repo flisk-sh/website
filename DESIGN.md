@@ -3,10 +3,18 @@
 > What we say about Flisk, and to whom, lives in [POSITIONING.md](POSITIONING.md). This file covers how it looks.
 
 > Single source of truth for every tab of the Flisk marketing site
-> (home, features, compare, why, waiting, docs). Dark devtool aesthetic:
+> (home, features, compare, why, waiting, docs). Devtool aesthetic:
 > honest terminal proof over stock decoration. Brand accent is Flisk green
 > (the site moved from violet to green in f78441d; used with restraint,
 > never as neon glow).
+
+> Since December 2026 every page follows the visitor's light or dark setting and
+> takes the look the Flisk sites share
+> ([ADR 0002](docs/adr/0002-the-home-page-in-the-shared-style.md),
+> [ADR 0003](docs/adr/0003-every-page-in-the-shared-style.md)). Write each colour
+> as `light-dark(light, dark)`: paper #fcfbf8 / #10110f, ink #12130f / #ececf1,
+> green #13803f / #6ee7a0. Where the text below says "dark only" or names a 4px
+> corner, the two ADRs win.
 
 ## 1. Visual Theme & Atmosphere
 
@@ -79,7 +87,7 @@ near-black calm, one green signal light, monospace evidence everywhere.
 - Sticky storytelling: pinned titles with scrolling evidence columns.
 - Strict single-column collapse below 768px. No horizontal scroll, ever
   (`overflow-x: hidden` on themed wrappers).
-- One theme for the whole property: dark, locked. No mid-page inversions.
+- One look for the whole property, light or dark by the visitor's setting.
   One exception: the homepage generated-files explorer (`#generated`) is a
   light "paper" band in the manner of warp.dev's configuration section:
   off-white with a dot grid, 1px ink hairlines, sharp corners, mono only,
@@ -93,8 +101,8 @@ near-black calm, one green signal light, monospace evidence everywhere.
   (#fcfbf8, dark #10110f) with a dot grid, light headings, one pixel word per
   heading (Handjet), one green (#13803f, dark #6ee7a0), coloured wires and soft
   cards. It follows the visitor's light or dark setting. `assets/css/front.css`
-  holds all of it. Every other page, and the translated home pages, keep the
-  dark look described in this file.
+  holds all of it. Other pages take the same colours, and their shape from
+  `assets/css/inner.css`.
 - Homepage first screen: the headline, one sentence and the one command to copy
   on the left. Under them the mark, and on the right the nine parts it starts.
   One part breaks and the agent fixes it. No counters, faces or customer logos.

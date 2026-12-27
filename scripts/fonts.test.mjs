@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SKIP_DIRS = new Set(['.git', '_site', 'node_modules', 'vendor', '.jekyll-cache', '.bundle', 'scripts', 'test']);
 const ALLOWED = ['Flisk Sans', 'JetBrains Mono', 'bootstrap-icons'];
-const ONLY_IN = { Handjet: 'assets/css/front.css' };
+const ONLY_IN = { Handjet: ['assets/css/front.css', 'assets/css/inner.css'] };
 // File -> why it may name another face. Keep this short.
 const EXCEPTIONS = {
   'assets/css/bootstrap.purged.min.css': 'vendor file; style.css points its two font variables at the site families',
@@ -52,7 +52,7 @@ test('pages and stylesheets use only Flisk Sans and JetBrains Mono', () => {
     if (EXCEPTIONS[name]) continue;
     const text = readFileSync(path, 'utf8');
     for (const stack of families(text, name.split('.').pop())) {
-      if (!fine(first(stack)) && ONLY_IN[first(stack)] !== name) wrong.push(`${name}: ${stack.trim().slice(0, 80)}`);
+      if (!fine(first(stack)) && !ONLY_IN[first(stack)]?.includes(name)) wrong.push(`${name}: ${stack.trim().slice(0, 80)}`);
     }
     if (/fonts\.(googleapis|gstatic)\.com\/(css|s\/)/.test(text) && /<link|@import|url\(/.test(text)) {
       if (/(<link[^>]*|@import[^;]*|url\()[^>;)]*fonts\.(googleapis|gstatic)\.com\/(css|s\/)/.test(text)) wrong.push(`${name}: loads Google Fonts`);

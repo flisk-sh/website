@@ -6,15 +6,15 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
 
 <style>
   :root {
-    --sb-bg: #0b0c10;
-    --sb-panel: #12141b;
-    --sb-line: rgba(255, 255, 255, 0.08);
-    --sb-ink: #eef0f4;
-    --sb-dim: rgba(238, 240, 244, 0.55);
-    --sb-faint: rgba(238, 240, 244, 0.32);
-    --sb-accent: #22C55E;
-    --sb-accent-2: #23c8a8;
-    --sb-danger: #ff5d5d;
+    --sb-bg: light-dark(#f4f3ee, #141613);
+    --sb-panel: light-dark(#ffffff, #1c1f1b);
+    --sb-line: light-dark(rgba(18, 19, 15, 0.112), rgba(255, 255, 255, 0.08));
+    --sb-ink: light-dark(#12130f, #eef0f4);
+    --sb-dim: light-dark(rgba(18, 19, 15, 0.715), rgba(238, 240, 244, 0.55));
+    --sb-faint: light-dark(rgba(18, 19, 15, 0.416), rgba(238, 240, 244, 0.32));
+    --sb-accent: light-dark(#13803f, #22C55E);
+    --sb-accent-2: light-dark(#13803f, #23c8a8);
+    --sb-danger: light-dark(#bb1b1b, #ff5d5d);
   }
   .sb-main {
     background: var(--sb-bg);
@@ -29,9 +29,9 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     content: "";
     position: absolute; inset: 0;
     background:
-      radial-gradient(1200px 520px at 18% -4%, rgba(34, 197, 94, 0.16), transparent 62%),
-      radial-gradient(900px 480px at 88% 10%, rgba(35, 200, 168, 0.10), transparent 60%),
-      radial-gradient(1400px 700px at 50% 30%, rgba(34, 197, 94, 0.07), transparent 66%);
+      radial-gradient(1200px 520px at 18% -4%, light-dark(rgba(19, 128, 63, 0.16), rgba(34, 197, 94, 0.16)), transparent 62%),
+      radial-gradient(900px 480px at 88% 10%, light-dark(rgba(19, 128, 63, 0.1), rgba(35, 200, 168, 0.10)), transparent 60%),
+      radial-gradient(1400px 700px at 50% 30%, light-dark(rgba(19, 128, 63, 0.07), rgba(34, 197, 94, 0.07)), transparent 66%);
     pointer-events: none;
   }
   .sb-shell { position: relative; z-index: 2; padding-top: 7rem; }
@@ -41,8 +41,8 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-beta-banner {
     display: flex; align-items: center; gap: 0.9rem;
     max-width: 860px; margin: 0 auto 1.75rem;
-    background: rgba(34, 197, 94, 0.08);
-    border: 1px solid rgba(34, 197, 94, 0.35);
+    background: light-dark(rgba(19, 128, 63, 0.08), rgba(34, 197, 94, 0.08));
+    border: 1px solid light-dark(rgba(19, 128, 63, 0.35), rgba(34, 197, 94, 0.35));
     border-radius: var(--radius);
     padding: 0.6rem 1.3rem;
     font-size: 0.875rem;
@@ -52,7 +52,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     font-family: 'Flisk Sans', system-ui, sans-serif;
     font-size: 0.75rem; font-weight: 700;
     letter-spacing: 0.12em;
-    color: #0b0c10;
+    color: light-dark(#f4f3ee, #141613);
     background: var(--sb-accent);
     border-radius: var(--radius);
     padding: 0.28rem 0.7rem;
@@ -90,12 +90,12 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     cursor: pointer;
     transition: transform 0.5s ease-out, box-shadow 0.5s ease-out, background 0.3s ease-out;
   }
-  .sb-btn--solid { background: var(--sb-ink); color: #0b0c10; }
-  .sb-btn--solid:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 0 rgba(0, 0, 0, 0.18); }
-  .sb-btn--ghost { background: transparent; color: var(--sb-ink); border-color: rgba(255, 255, 255, 0.28); }
-  .sb-btn--ghost:hover { transform: translateY(-2px) scale(1.02); background: rgba(255, 255, 255, 0.08); }
-  .sb-btn--accent { background: var(--sb-accent); color: var(--sb-ink); }
-  .sb-btn--accent:hover { background: #8d63ff; transform: translateY(-2px) scale(1.02); }
+  .sb-btn--solid { background: var(--sb-ink); color: light-dark(#f4f3ee, #141613); }
+  .sb-btn--solid:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 0 light-dark(rgba(0, 0, 0, 0.054), rgba(0, 0, 0, 0.18)); }
+  .sb-btn--ghost { background: transparent; color: var(--sb-ink); border-color: light-dark(rgba(18, 19, 15, 0.392), rgba(255, 255, 255, 0.28)); }
+  .sb-btn--ghost:hover { transform: translateY(-2px) scale(1.02); background: light-dark(rgba(18, 19, 15, 0.112), rgba(255, 255, 255, 0.08)); }
+  .sb-btn--accent { background: var(--sb-accent); color: light-dark(#fff, #12130f); }
+  .sb-btn--accent:hover { background: light-dark(#461bbb, #8d63ff); transform: translateY(-2px) scale(1.02); }
   .sb-btn--small { padding: 0.62rem 1.25rem; font-size: 0.875rem; }
 
   .sb-pill {
@@ -103,8 +103,8 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     margin-bottom: 2rem;
     padding: 0.45rem 1.1rem;
     border-radius: var(--radius);
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(34, 197, 94, 0.38);
+    background: light-dark(rgba(19, 128, 63, 0.12), rgba(34, 197, 94, 0.12));
+    border: 1px solid light-dark(rgba(19, 128, 63, 0.38), rgba(34, 197, 94, 0.38));
     color: var(--sb-accent);
     font-family: 'Flisk Sans', system-ui, sans-serif;
     font-size: 0.8125rem;
@@ -113,17 +113,17 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   /* Splash terminal */
   .sb-term {
     background: var(--sb-panel);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1));
     border-radius: var(--radius);
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 30px 90px light-dark(rgba(0, 0, 0, 0.165), rgba(0, 0, 0, 0.55));
     overflow: hidden;
     position: relative;
   }
   .sb-term-grid { display: grid; grid-template-columns: 264px 1fr; height: 700px; }
   .sb-term-col { display: flex; flex-direction: column; min-height: 0; }
   .sb-files {
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(255, 255, 255, 0.025);
+    border-right: 1px solid light-dark(rgba(18, 19, 15, 0.098), rgba(255, 255, 255, 0.07));
+    background: light-dark(rgba(18, 19, 15, 0.035), rgba(255, 255, 255, 0.025));
     overflow-y: auto;
     padding: 0.95rem 0.85rem;
   }
@@ -141,7 +141,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     padding: 0.3rem 0.5rem;
   }
   .sb-files-dir--root { color: var(--sb-ink); font-weight: 600; }
-  .sb-files-dir i { font-size: 0.8125rem; color: #fbbf24; flex: 0 0 auto; }
+  .sb-files-dir i { font-size: 0.8125rem; color: light-dark(#8e690b, #fbbf24); flex: 0 0 auto; }
   .sb-files-dir--root i { color: var(--sb-accent); }
   .sb-file-row {
     display: flex; align-items: center; gap: 0.45rem;
@@ -155,34 +155,34 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   }
   .sb-file-row i { font-size: 0.875rem; flex: 0 0 auto; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
   .sb-file-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sb-file-row:hover { background: rgba(34, 197, 94, 0.12); color: #fff; }
+  .sb-file-row:hover { background: light-dark(rgba(19, 128, 63, 0.12), rgba(34, 197, 94, 0.12)); color: light-dark(#12130f, #fff); }
   .sb-file-row:hover i { transform: scale(1.2) rotate(5deg); filter: brightness(1.25); }
-  .sb-file-row .bi-braces-asterisk { color: #4ADE80; }
-  .sb-file-row .bi-braces { color: #c084fc; }
-  .sb-file-row .bi-box-seam { color: #fbbf24; }
-  .sb-file-row .bi-nut { color: #f472b6; }
-  .sb-file-row .bi-filetype-tsx { color: #60a5fa; }
-  .sb-file-row .bi-sliders2 { color: #f472b6; }
-  .sb-file-row .bi-cloud-arrow-down { color: #60a5fa; }
-  .sb-file-row .bi-robot { color: #34d399; }
-  .sb-file-row .bi-hdd-network { color: #f87171; }
-  .sb-file-row .bi-diagram-3 { color: #c084fc; }
-  .sb-file-row .bi-lightning-charge { color: #fbbf24; }
-  .sb-file-row .bi-lightning-charge-fill { color: #f59e0b; }
-  .sb-file-row .bi-signpost-split { color: #34d399; }
-  .sb-file-row .bi-browser-chrome { color: #f472b6; }
-  .sb-file-row .bi-clipboard2-check { color: #34d399; }
-  .sb-file-row .bi-hammer { color: #f87171; }
-  .sb-file-row .bi-window-sidebar { color: #60a5fa; }
+  .sb-file-row .bi-braces-asterisk { color: light-dark(#13803f, #4ADE80); }
+  .sb-file-row .bi-braces { color: light-dark(#6b1bbb, #c084fc); }
+  .sb-file-row .bi-box-seam { color: light-dark(#8e690b, #fbbf24); }
+  .sb-file-row .bi-nut { color: light-dark(#bb1b6f, #f472b6); }
+  .sb-file-row .bi-filetype-tsx { color: light-dark(#1b63bb, #60a5fa); }
+  .sb-file-row .bi-sliders2 { color: light-dark(#bb1b6f, #f472b6); }
+  .sb-file-row .bi-cloud-arrow-down { color: light-dark(#1b63bb, #60a5fa); }
+  .sb-file-row .bi-robot { color: light-dark(#13803f, #34d399); }
+  .sb-file-row .bi-hdd-network { color: light-dark(#bb1b1b, #f87171); }
+  .sb-file-row .bi-diagram-3 { color: light-dark(#6b1bbb, #c084fc); }
+  .sb-file-row .bi-lightning-charge { color: light-dark(#8e690b, #fbbf24); }
+  .sb-file-row .bi-lightning-charge-fill { color: light-dark(#8e5d0b, #f59e0b); }
+  .sb-file-row .bi-signpost-split { color: light-dark(#13803f, #34d399); }
+  .sb-file-row .bi-browser-chrome { color: light-dark(#bb1b6f, #f472b6); }
+  .sb-file-row .bi-clipboard2-check { color: light-dark(#13803f, #34d399); }
+  .sb-file-row .bi-hammer { color: light-dark(#bb1b1b, #f87171); }
+  .sb-file-row .bi-window-sidebar { color: light-dark(#1b63bb, #60a5fa); }
   .sb-file-row--deep { padding-left: 2.85rem; }
-  .sb-file-row .bi-boxes { color: #38bdf8; }
-  .sb-file-row .bi-database { color: #34d399; }
-  .sb-file-row .bi-hdd-stack { color: #60a5fa; }
-  .sb-file-row .bi-puzzle { color: #c084fc; }
-  .sb-file-row .bi-file-earmark-x { color: #f87171; }
+  .sb-file-row .bi-boxes { color: light-dark(#1b8abb, #38bdf8); }
+  .sb-file-row .bi-database { color: light-dark(#13803f, #34d399); }
+  .sb-file-row .bi-hdd-stack { color: light-dark(#1b63bb, #60a5fa); }
+  .sb-file-row .bi-puzzle { color: light-dark(#6b1bbb, #c084fc); }
+  .sb-file-row .bi-file-earmark-x { color: light-dark(#bb1b1b, #f87171); }
   .sb-file-modal {
     position: absolute; inset: 0; z-index: 5;
-    background: rgba(11, 12, 16, 0.965);
+    background: light-dark(rgba(244, 243, 238, 0.965), rgba(20, 22, 19, 0.965));
     border-radius: var(--radius);
     display: flex; flex-direction: column;
   }
@@ -191,7 +191,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     display: flex; align-items: center; gap: 0.6rem;
     padding: 0.7rem 1rem;
     font-family: "JetBrains Mono", monospace; font-size: 0.8125rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: light-dark(rgba(18, 19, 15, 0.056), rgba(255, 255, 255, 0.04));
     border-bottom: 1px solid var(--sb-line);
   }
   .sb-file-head .sb-prompt { color: var(--sb-accent-2); }
@@ -202,8 +202,8 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-file-close {
     font-family: "JetBrains Mono", monospace; font-size: 0.75rem;
     color: var(--sb-ink);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: light-dark(rgba(18, 19, 15, 0.112), rgba(255, 255, 255, 0.08));
+    border: 1px solid light-dark(rgba(18, 19, 15, 0.252), rgba(255, 255, 255, 0.18));
     border-radius: var(--radius); padding: 0.3rem 0.78rem; cursor: pointer;
   }
   .sb-file-content {
@@ -211,10 +211,10 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     padding: 1rem 1.15rem;
     font-family: "JetBrains Mono", monospace;
     font-size: 0.8125rem; line-height: 1.62;
-    color: #cdd3de; white-space: pre;
+    color: light-dark(#12130f, #cdd3de); white-space: pre;
   }
-  .sb-term-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.1rem; background: rgba(255, 255, 255, 0.04); }
-  .sb-term-dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+  .sb-term-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.1rem; background: light-dark(rgba(18, 19, 15, 0.056), rgba(255, 255, 255, 0.04)); }
+  .sb-term-dot { width: 11px; height: 11px; border-radius: 50%; background: light-dark(rgba(18, 19, 15, 0.196), rgba(255, 255, 255, 0.14)); }
   .sb-term-title {
     flex: 1; font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; color: var(--sb-dim);
   }
@@ -247,21 +247,21 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   }
   .sb-term-stack strong {
     display: inline-flex; align-items: center; gap: 0.45rem;
-    color: #6ee7b7; font-weight: 600; white-space: nowrap;
+    color: light-dark(#13803f, #6ee7a0); font-weight: 600; white-space: nowrap;
   }
   .sb-term-stack strong i {
     font-size: 0.875rem;
-    background: linear-gradient(135deg, #6ee7b7, #34d399);
+    background: linear-gradient(135deg, light-dark(#13803f, #6ee7a0), light-dark(#13803f, #34d399));
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .sb-term-stack-files { color: var(--sb-dim); line-height: 1.9; }
   .sb-term-stack-files i { margin-right: 0.3rem; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
   .sb-term-stack-files i:hover { transform: scale(1.2); filter: brightness(1.25); }
-  .sb-term-stack-files .bi-kanban { color: #f472b6; }
-  .sb-term-stack-files .bi-braces { color: #4ADE80; }
-  .sb-term-stack-files .bi-diagram-3 { color: #c084fc; }
-  .sb-term-stack-files .bi-bounding-box { color: #60a5fa; }
-  .sb-term-stack-files .bi-robot { color: #34d399; }
+  .sb-term-stack-files .bi-kanban { color: light-dark(#bb1b6f, #f472b6); }
+  .sb-term-stack-files .bi-braces { color: light-dark(#13803f, #4ADE80); }
+  .sb-term-stack-files .bi-diagram-3 { color: light-dark(#6b1bbb, #c084fc); }
+  .sb-term-stack-files .bi-bounding-box { color: light-dark(#1b63bb, #60a5fa); }
+  .sb-term-stack-files .bi-robot { color: light-dark(#13803f, #34d399); }
 
   /* Pinned split chapter */
   .sb-split { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 4.5rem; align-items: start; }
@@ -281,7 +281,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     margin-bottom: 1.4rem;
     transition: transform 0.6s ease-out, border-color 0.4s ease-out;
   }
-  .sb-step:hover { transform: translateY(-3px); border-color: rgba(34, 197, 94, 0.5); }
+  .sb-step:hover { transform: translateY(-3px); border-color: light-dark(rgba(19, 128, 63, 0.5), rgba(34, 197, 94, 0.5)); }
   .sb-step-num {
     font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.8125rem; color: var(--sb-faint);
     min-width: 2.6rem;
@@ -291,7 +291,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-step code {
     display: block; margin-top: 0.9rem;
     font-family: "JetBrains Mono", monospace; font-size: 0.8125rem;
-    color: var(--sb-accent-2); background: rgba(35, 200, 168, 0.08);
+    color: var(--sb-accent-2); background: light-dark(rgba(19, 128, 63, 0.08), rgba(35, 200, 168, 0.08));
     padding: 0.5rem 0.8rem; border-radius: var(--radius);
     white-space: pre-wrap;
   }
@@ -325,13 +325,13 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     border-radius: var(--radius); margin-top: 1.1rem;
     background-repeat: no-repeat; background-position: center; background-size: cover;
     filter: grayscale(0.35) contrast(1.12) brightness(0.62);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid light-dark(rgba(18, 19, 15, 0.196), rgba(255, 255, 255, 0.14));
   }
 
   /* Horizontal accordions */
   .sb-hacc {
     background: var(--sb-panel);
-    border: 1px solid rgba(34, 197, 94, 0.34);
+    border: 1px solid light-dark(rgba(19, 128, 63, 0.34), rgba(34, 197, 94, 0.34));
     border-radius: var(--radius);
     padding: 1.05rem 1.15rem;
     display: flex;
@@ -341,7 +341,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     transition: width 0.85s cubic-bezier(0.22, 0.8, 0.24, 1) 0.06s,
                 background 0.3s ease, border-color 0.3s ease;
   }
-  .sb-hacc:hover { background: #161826; border-color: rgba(34, 197, 94, 0.62); }
+  .sb-hacc:hover { background: light-dark(#ffffff, #1e201c); border-color: light-dark(rgba(19, 128, 63, 0.62), rgba(34, 197, 94, 0.62)); }
   .sb-hacc--closed {
     width: 96px;
     padding: 1.05rem 0.5rem;
@@ -362,7 +362,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
     border: 1px solid var(--sb-line); border-radius: var(--radius);
     padding: 0.85rem 0.95rem; margin: 0.9rem 0 0;
     white-space: pre-wrap;
-    background: rgba(34, 197, 94, 0.05);
+    background: light-dark(rgba(19, 128, 63, 0.05), rgba(34, 197, 94, 0.05));
   }
   .sb-hacc-row { display: flex; gap: 1rem; align-items: stretch; flex-wrap: wrap; }
 
@@ -379,9 +379,9 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   /* CTA footer */
   .sb-cta-band {
     background:
-      radial-gradient(900px 380px at 50% 8%, rgba(34, 197, 94, 0.22), transparent 62%),
-      radial-gradient(700px 300px at 12% 100%, rgba(23, 32, 27, 0.9), transparent 55%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+      radial-gradient(900px 380px at 50% 8%, light-dark(rgba(19, 128, 63, 0.22), rgba(34, 197, 94, 0.22)), transparent 62%),
+      radial-gradient(700px 300px at 12% 100%, light-dark(rgba(255, 255, 255, 0.9), rgba(28, 31, 27, 0.9)), transparent 55%);
+    border: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1));
     border-radius: var(--radius);
     padding: 5.5rem 3rem;
     text-align: center;
@@ -393,7 +393,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   }
   .sb-copyline {
     display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;
-    background: rgba(255, 255, 255, 0.05);
+    background: light-dark(rgba(18, 19, 15, 0.07), rgba(255, 255, 255, 0.05));
     border: 1px solid var(--sb-line);
     border-radius: var(--radius);
     padding: 1rem 1.1rem;
@@ -402,7 +402,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
   .sb-copy { flex: 1; min-width: min(320px, 100%); overflow-wrap: anywhere; }
   .sb-copy-btn {
     font-family: 'Flisk Sans', system-ui, sans-serif; font-size: 0.75rem;
-    color: #0b0c10; background: var(--sb-ink);
+    color: light-dark(#f4f3ee, #141613); background: var(--sb-ink);
     border: none; border-radius: var(--radius); padding: 0.55rem 1rem; cursor: pointer;
   }
 
@@ -523,7 +523,7 @@ description: Play with Flisk CLI in your browser and launch your own isolated sa
             <span class="sb-bento-tag">init</span>
             <h3>Scaffold a project</h3>
             <p><code>flisk project --yes</code> builds the full PSR skeleton &mdash; <code>.flisk/project.json</code>, the Tilt build files, stack manifests, and a vendored copy of the Flisk extension so <code>flisk up</code> runs offline without depending on a private repo.</p>
-            <div class="sb-bento-img" style="background-image: linear-gradient(135deg, #22C55E 0%, #4dd0ff 100%);"></div>
+            <div class="sb-bento-img" style="background-image: linear-gradient(135deg, light-dark(#13803f, #22C55E) 0%, light-dark(#1b91bb, #4dd0ff) 100%);"></div>
           </div>
           <div class="sb-bento-card" id="bento-b" data-reveal>
             <span class="sb-bento-tag">codegen</span>

@@ -1,0 +1,43 @@
+/* Every page but the English home page, in the look the Flisk sites share: warm paper, large light headings,
+   one pixel word, soft corners. Colours live in style.css, aw-dark.css and the pages as light-dark() pairs;
+   this file holds the shape. docs/adr/0003-every-page-in-the-shared-style.md says why. */
+@font-face { font-family: Handjet; src: url('../fonts/handjet.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --pixel: Handjet, 'JetBrains Mono', monospace;
+  --r-1: 7px;
+  --r-2: 11px;
+  --r-3: 15px;
+}
+
+.aw-inner { --radius: var(--r-2); }
+
+/* The dot grid behind the top of a page. */
+.aw-inner :is(.aw-hero, .aw-subhero, .aw-docs-section)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 34rem;
+  background-image: radial-gradient(light-dark(#d9d6cb, #2c302a) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+  pointer-events: none;
+}
+.aw-inner :is(.aw-hero, .aw-subhero, .aw-docs-section) { position: relative; isolation: isolate; }
+
+/* style.css sets headings with !important, so these have to as well. */
+.aw-inner .aw :is(h1, h2) { font-weight: 400 !important; letter-spacing: -.04em !important; }
+.aw-inner .aw h3 { font-weight: 500 !important; letter-spacing: -.02em !important; }
+
+.aw-inner .aw h1 .aw-accent {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: light-dark(#13803f, #6ee7a0);
+  font-family: var(--pixel);
+  font-size: 1.12em;
+  font-variation-settings: "ELSH" 2, "ELGR" 1;
+  font-weight: 520;
+  letter-spacing: -.02em;
+}

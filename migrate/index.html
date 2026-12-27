@@ -30,30 +30,30 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   gap: 0.875rem;
   font-size: 1rem;
   line-height: 1.6;
-  color: rgba(236, 236, 241, 0.7);
+  color: light-dark(rgba(18, 19, 15, 0.91), rgba(236, 236, 241, 0.7));
 }
 
 .aw-mig-points li::before {
   content: ">";
   flex: none;
   font-family: 'Flisk Sans', system-ui, sans-serif;
-  color: #22C55E;
+  color: light-dark(#13803f, #22C55E);
 }
 
-.aw-mig-points strong { color: #fff; font-weight: 600; }
+.aw-mig-points strong { color: light-dark(#12130f, #fff); font-weight: 600; }
 
 .aw-mig-alt {
   margin: 2rem 0 0;
   font-size: 0.9375rem;
-  color: rgba(236, 236, 241, 0.6);
+  color: light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6));
 }
 
-.aw-mig-alt a { color: #6EE7A0; }
+.aw-mig-alt a { color: light-dark(#13803f, #6ee7a0); }
 
 /* Request form */
 .aw-mig-form {
-  background: #121218;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: light-dark(#ffffff, #1c1f1b);
+  border: 1px solid light-dark(rgba(18, 19, 15, 0.126), rgba(255, 255, 255, 0.09));
   border-radius: var(--radius);
   padding: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -62,7 +62,7 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #fff;
+  color: light-dark(#12130f, #fff);
   margin: 0 0 1.5rem;
 }
 
@@ -76,11 +76,11 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(236, 236, 241, 0.8);
+  color: light-dark(#12130f, rgba(236, 236, 241, 0.8));
   margin-bottom: 0.5rem;
 }
 
-.aw-mig-form label .aw-mig-opt { font-weight: 400; color: rgba(236, 236, 241, 0.6); }
+.aw-mig-form label .aw-mig-opt { font-weight: 400; color: light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6)); }
 
 .aw-mig-form input,
 .aw-mig-form select,
@@ -88,9 +88,9 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   width: 100%;
   padding: 0.8125rem 1rem;
   border-radius: var(--radius);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0a0a0e;
-  color: #fff;
+  border: 1px solid light-dark(rgba(18, 19, 15, 0.168), rgba(255, 255, 255, 0.12));
+  background: light-dark(#f4f3ee, #141613);
+  color: light-dark(#12130f, #fff);
   font-size: 1rem;
   font-family: inherit;
   outline: none;
@@ -98,24 +98,24 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   margin-bottom: 1.25rem;
 }
 
-.aw-mig-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, rgba(236, 236, 241, 0.6) 50%), linear-gradient(135deg, rgba(236, 236, 241, 0.6) 50%, transparent 50%); background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; padding-right: 2.5rem; }
+.aw-mig-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6)) 50%), linear-gradient(135deg, light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6)) 50%, transparent 50%); background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; padding-right: 2.5rem; }
 .aw-mig-form textarea { min-height: 6rem; resize: vertical; }
 
 .aw-mig-form input:focus,
 .aw-mig-form select:focus,
 .aw-mig-form textarea:focus {
-  border-color: #22C55E;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+  border-color: light-dark(#13803f, #22C55E);
+  box-shadow: 0 0 0 3px light-dark(rgba(19, 128, 63, 0.35), rgba(34, 197, 94, 0.35));
 }
 
-.aw-mig-form ::placeholder { color: rgba(236, 236, 241, 0.55); }
+.aw-mig-form ::placeholder { color: light-dark(rgba(18, 19, 15, 0.715), rgba(236, 236, 241, 0.55)); }
 
 .aw-mig-form .aw-btn { width: 100%; border: none; font-size: 1.0625rem; margin-top: 0.25rem; }
 .aw-mig-form .aw-btn:disabled { opacity: 0.6; cursor: progress; }
 
 .aw-mig-note {
   font-size: 0.8125rem;
-  color: rgba(236, 236, 241, 0.65);
+  color: light-dark(rgba(18, 19, 15, 0.845), rgba(236, 236, 241, 0.65));
   margin: 1rem 0 0;
   text-align: center;
 }
@@ -129,8 +129,8 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   line-height: 1.55;
 }
 
-.aw-mig-status.is-ok { display: block; color: #6ee7b7; background: rgba(110, 231, 183, 0.08); border: 1px solid rgba(110, 231, 183, 0.3); }
-.aw-mig-status.is-err { display: block; color: #fda4af; background: rgba(251, 113, 133, 0.08); border: 1px solid rgba(251, 113, 133, 0.3); }
+.aw-mig-status.is-ok { display: block; color: light-dark(#13803f, #6ee7a0); background: light-dark(rgba(19, 128, 63, 0.08), rgba(110, 231, 160, 0.08)); border: 1px solid light-dark(rgba(19, 128, 63, 0.3), rgba(110, 231, 160, 0.3)); }
+.aw-mig-status.is-err { display: block; color: light-dark(#bb1b2f, #fda4af); background: light-dark(rgba(187, 27, 50, 0.08), rgba(251, 113, 133, 0.08)); border: 1px solid light-dark(rgba(187, 27, 50, 0.3), rgba(251, 113, 133, 0.3)); }
 .aw-mig-status a { color: inherit; text-decoration: underline; }
 
 /* Migration paths: asymmetric, one wide card plus three */
@@ -149,11 +149,11 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   display: block;
   font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.75rem;
-  color: rgba(236, 236, 241, 0.6);
+  color: light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6));
   margin-bottom: 0.75rem;
 }
 
-.aw-mig-paths .aw-card a { color: #6EE7A0; }
+.aw-mig-paths .aw-card a { color: light-dark(#13803f, #6ee7a0); }
 
 /* Steps next to the terminal */
 .aw-mig-steps {
@@ -178,38 +178,38 @@ description: "Move your local development from Docker Compose, Tilt, Skaffold or
   content: counter(mig, decimal-leading-zero);
   font-family: 'Flisk Sans', system-ui, sans-serif;
   font-size: 0.875rem;
-  color: #22C55E;
+  color: light-dark(#13803f, #22C55E);
   padding-top: 0.2rem;
 }
 
-.aw-mig-steps h3 { font-size: 1.125rem; font-weight: 600; color: #fff; margin: 0 0 0.375rem; }
-.aw-mig-steps > ol p { font-size: 0.9375rem; line-height: 1.6; color: rgba(236, 236, 241, 0.6); margin: 0; }
+.aw-mig-steps h3 { font-size: 1.125rem; font-weight: 600; color: light-dark(#12130f, #fff); margin: 0 0 0.375rem; }
+.aw-mig-steps > ol p { font-size: 0.9375rem; line-height: 1.6; color: light-dark(rgba(18, 19, 15, 0.78), rgba(236, 236, 241, 0.6)); margin: 0; }
 .aw-mig-steps > * { min-width: 0; }
 
 /* What the agent does */
 .aw-mig-flow { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.875rem; }
-.aw-mig-flow li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; font-size: 0.9375rem; line-height: 1.55; color: rgba(236, 236, 241, 0.65); }
-.aw-mig-flow code { font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; color: #6EE7A0; background: none; padding: 0; }
+.aw-mig-flow li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; font-size: 0.9375rem; line-height: 1.55; color: light-dark(rgba(18, 19, 15, 0.845), rgba(236, 236, 241, 0.65)); }
+.aw-mig-flow code { font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; color: light-dark(#13803f, #6ee7a0); background: none; padding: 0; }
 
 @media (max-width: 560px) {
   .aw-mig-flow li { grid-template-columns: 1fr; gap: 0.25rem; }
 }
 
 /* Further reading */
-.aw-mig-reads { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.aw-mig-reads { list-style: none; padding: 0; margin: 0; border-top: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1)); }
 .aw-mig-reads a {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ECECF1;
+  border-bottom: 1px solid light-dark(rgba(18, 19, 15, 0.14), rgba(255, 255, 255, 0.1));
+  color: light-dark(#12130f, #ECECF1);
   font-size: 1.0625rem;
   text-decoration: none;
   transition: color 0.2s ease;
 }
-.aw-mig-reads a:hover { color: #6EE7A0; }
-.aw-mig-reads span:last-child { color: rgba(236, 236, 241, 0.55); }
+.aw-mig-reads a:hover { color: light-dark(#13803f, #6ee7a0); }
+.aw-mig-reads span:last-child { color: light-dark(rgba(18, 19, 15, 0.715), rgba(236, 236, 241, 0.55)); }
 
 @media (max-width: 1000px) {
   .aw-mig-hero,
