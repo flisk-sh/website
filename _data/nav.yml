@@ -44,6 +44,7 @@ resources:
       - { name: "faq", desc: "short answers to common questions", href: "/#faq", icon: site/faq }
       - { name: "field notes", desc: "articles from the flisk team", href: /blog/, icon: site/field-notes }
       - { name: "benchmarks", desc: "start times for every stack, measured nightly", href: /benchmarks/, icon: site/benchmarks }
+      - { name: "stacks", desc: "what public docker compose projects run", href: /stacks/, icon: site/stacks }
   - label: Starters
     links:
       - { name: "flisk-example", desc: "hono, vite and bun", href: "https://github.com/flisk-sh/flisk-example", icon: examples/flisk-example }
