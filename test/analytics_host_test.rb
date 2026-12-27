@@ -13,6 +13,12 @@ class AnalyticsHostTest < Minitest::Test
     assert_includes File.read(File.join(ROOT, "install/jekyll")), SRC
   end
 
+  def test_the_preview_of_a_pull_request_does_not_count_visits
+    include_file = File.read(File.join(ROOT, "_includes/flisk-analytics.html"))
+    assert_match(/unless jekyll\.environment == "preview".*a\.js.*endunless/m, include_file)
+    assert_includes File.read(File.join(ROOT, ".github/workflows/preview-build.yml")), "JEKYLL_ENV: preview"
+  end
+
   def test_no_copy_of_the_tracker_is_kept_here
     refute File.exist?(File.join(ROOT, "a.js"))
     refute File.exist?(File.join(ROOT, "h.js"))

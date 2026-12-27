@@ -150,6 +150,8 @@ master  ← protected; all merges go through a PR
  └── your-feature-branch  ← one branch per logical change
 ```
 
+Every pull request gets one comment that says where its preview is, for example `https://pr-7--website-flisk-sh.flisk.sh`. It changes with every push. The preview goes away when the pull request closes, or at the latest 7 days after the last push. A pull request from a fork gets no link yet.
+
 1. **Sync with upstream** before starting work:
    ```bash
    git fetch upstream
