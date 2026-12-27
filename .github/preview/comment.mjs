@@ -29,7 +29,10 @@ export function body(state, { repo, sha, logUrl, url, why }) {
   const rows = [
     ["🔨 Latest commit", sha], // GitHub shortens it and links it
     ["🔍 Build log", `[${logUrl}](${logUrl})`],
-    ...(url ? [["😎 Preview", `**[${url}](${url})**`]] : []),
+    ...(url ? [
+      ["😎 Preview", `**[${url}](${url})**`],
+      ["📱 Preview on mobile", `<details><summary>Show QR code</summary><br><img src="${url}/.ship/qr.svg" width="180" alt="QR code of the preview"></details>`],
+    ] : []),
   ];
   const note = why ? `${line}: ${why}.` : line;
   return `${MARK}
