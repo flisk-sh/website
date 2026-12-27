@@ -1,0 +1,149 @@
+---
+layout: default
+title: Flisk setup for $99 - Flisk CLI
+description: "We set up Flisk for your project together with you on a call, for $99. One repository, up to 10 services, one command. Your money back if it does not start."
+---
+
+<style>
+/* Setup offer page (shared system in aw-dark.css) */
+.aw-set { font-size: 1.0625rem; line-height: 1.6; }
+.aw-set p { margin: 0; max-width: 62ch; color: rgba(236, 236, 241, 0.72); }
+.aw-set h1, .aw-set h2 { margin: 0; color: #ececf1; font-weight: 450; letter-spacing: -0.016em; line-height: 1.06; text-wrap: balance; }
+.aw-set h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.aw-set h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.aw-set h3 { margin: 0; color: #ececf1; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+.aw-set a:not(.aw-btn) { color: #6ee7a0; }
+.aw-set code { padding: 0; background: none; color: #ececf1; font-family: 'JetBrains Mono', monospace; font-size: 0.92em; }
+.aw-set-band { padding: clamp(3.5rem, 7vw, 6.5rem) 1.5rem; }
+.aw-set-top { padding-top: clamp(6rem, 10vw, 9rem); }
+.aw-set-line { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.aw-set-in { width: min(80rem, 100%); margin: 0 auto; }
+.aw-set-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.aw-set .aw-set-hero p { margin: 1.4rem 0 1.9rem; max-width: 36ch; font-size: 1.2rem; }
+.aw-set .aw-set-hero .aw-set-small { margin: 0.9rem 0 0; max-width: 44ch; font-size: 0.9375rem; }
+.aw-set .aw-set-small { margin-top: 0.9rem; font-size: 0.9375rem; }
+.aw-set-term { margin: 0; background: #0d0d13; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); }
+.aw-set-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: rgba(236, 236, 241, 0.72); font: 0.875rem 'JetBrains Mono', monospace; }
+.aw-set-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.aw-set-bar span { margin-left: 0.5rem; }
+.aw-set-term pre { margin: 0; padding: clamp(1.1rem, 2.6vw, 1.9rem); overflow-x: auto; background: none; border: 0; color: rgba(236, 236, 241, 0.72); font: clamp(0.875rem, 1.35vw, 1.03rem)/1.75 'JetBrains Mono', monospace; }
+.aw-set-term b { color: #fff; font-weight: 600; }
+.aw-set-term em { color: #6ee7a0; font-style: normal; }
+.aw-set-term figcaption { padding: 0.75rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.12); color: rgba(236, 236, 241, 0.72); font-size: 0.875rem; }
+.aw-set-split { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(1.75rem, 5vw, 5rem); }
+.aw-set-rows { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.aw-set-rows > * { padding: 1.4rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.aw-set-rows > *:first-child { padding-top: 0.25rem; border-top: 0; }
+.aw-set .aw-set-rows p { margin-top: 0.4rem; }
+.aw-set-rows > li { counter-increment: step; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+.aw-set-rows > li::before { content: counter(step); color: #6ee7a0; font: 500 1.35rem/1.2 'JetBrains Mono', monospace; }
+.aw-set-back { background: #22c55e; }
+.aw-set .aw-set-back h2 { max-width: 22ch; color: #06170d; }
+.aw-set .aw-set-back p { margin-top: 1.25rem; color: #06170d; font-size: 1.1rem; }
+.aw-set-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; margin-top: 2.25rem; }
+.aw-set-card { padding: clamp(1.4rem, 3vw, 2.1rem); background: #121218; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); }
+.aw-set-card ul { margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.aw-set-card li { padding: 0.65rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(236, 236, 241, 0.72); }
+.aw-set-card li:first-child { border-top: 0; }
+.aw-set .aw-set-price { margin-top: 0.25rem; color: #fff; font: 500 2.6rem/1.1 'JetBrains Mono', monospace; }
+.aw-set .aw-set-end h2 { max-width: 18ch; margin-bottom: 1.1rem; }
+.aw-set-mail { max-width: 40rem; margin: 1.9rem 0; }
+.aw-set-mail pre { white-space: pre-wrap; }
+@media (max-width: 820px) {
+  .aw-set-hero, .aw-set-split, .aw-set-two { grid-template-columns: minmax(0, 1fr); }
+  .aw-set .aw-set-hero p { max-width: none; }
+}
+</style>
+
+<div class="aw aw-set">
+<section class="aw-set-band aw-set-top"><div class="aw-set-in aw-set-hero">
+<div>
+<h1>Your whole project starts with one command. $99.</h1>
+<p>I set up Flisk for your project together with you, on a call.</p>
+<a class="aw-btn aw-btn-solid" href="#ask">Ask for a setup</a>
+<p class="aw-set-small">You pay only after I have looked at your project and said that it fits.</p>
+</div>
+<figure class="aw-set-term">
+<div class="aw-set-bar"><i></i><i></i><i></i><span>flisk demo</span></div>
+<pre><b>$ flisk up --wait</b>
+Stack is healthy.
+
+<b>$ flisk status</b>
+Services:
+  3/3 healthy
+  <em>✓ api</em>      ready
+  <em>✓ kitchen</em>  ready
+  <em>✓ web</em>      ready</pre>
+<figcaption>Real output, shortened, from the free demo in Flisk 1.4.98.</figcaption>
+</figure>
+</div></section>
+
+<section class="aw-set-band aw-set-line"><div class="aw-set-in aw-set-split">
+<h2>What you get</h2>
+<div class="aw-set-rows">
+<div><h3>One repository that starts with one command</h3><p>Up to 10 services: websites, APIs, workers, databases and queues.</p></div>
+<div><h3>A pull request with the config</h3><p>You review it and you own it. Your own Compose file stays as it is, so you can keep the old way next to it.</p></div>
+<div><h3>A short page for your next teammate</h3><p>How to start, how to stop, and how to see what broke.</p></div>
+<div><h3>Answers for 14 days</h3><p>Write to me by email after the call when something is unclear.</p></div>
+</div>
+</div></section>
+
+<section class="aw-set-band aw-set-line"><div class="aw-set-in aw-set-split">
+<h2>How it goes</h2>
+<ol class="aw-set-rows">
+<li><div><h3>You show me the project</h3><p>Send a link to the repository. If it is private, share your screen instead.</p></div></li>
+<li><div><h3>I check that it fits</h3><p>If Flisk cannot run your project well, I tell you, and you pay nothing.</p></div></li>
+<li><div><h3>You pay $99 and we pick a time</h3><p>You pay once, through GitHub Sponsors. The call takes up to 90 minutes.</p></div></li>
+<li><div><h3>You run the command on your own computer</h3><p>We are done when <code>flisk up</code> ends with every service healthy.</p></div></li>
+</ol>
+</div></section>
+
+<section class="aw-set-band aw-set-back"><div class="aw-set-in">
+<h2>If it does not start on your computer within 7 days, you get the $99 back.</h2>
+<p>The 7 days start on the day of our call.</p>
+</div></section>
+
+<section class="aw-set-band"><div class="aw-set-in">
+<h2>Is it for you?</h2>
+<div class="aw-set-two">
+<div class="aw-set-card"><h3>A good fit</h3><ul>
+<li>Your project has several services, and starting them takes more than one step.</li>
+<li>It already runs on at least one computer today.</li>
+<li>You use macOS, Linux, or Windows with WSL2.</li>
+<li>You can install Docker and Tilt. Most projects with a database need both.</li>
+</ul></div>
+<div class="aw-set-card"><h3>Not included</h3><ul>
+<li>Production hosting. Flisk runs your project on your computer only.</li>
+<li>Changes to your application code.</li>
+<li>Passwords and keys. Never send me one. You type them in yourself.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="aw-set-band aw-set-line"><div class="aw-set-in">
+<h2>You can also do it yourself, for free</h2>
+<div class="aw-set-two">
+<div class="aw-set-card"><h3>With me, on a call</h3><p class="aw-set-price">$99</p><ul>
+<li>I prepare the config and the pull request.</li>
+<li>We start it together on your computer.</li>
+<li>Your money back if it does not start.</li>
+</ul></div>
+<div class="aw-set-card"><h3>On your own</h3><p class="aw-set-price">$0</p><ul>
+<li>Flisk is free and MIT licensed.</li>
+<li>Run <code>npx @flisk-sh/flisk import .</code> in a project with a <code>docker-compose.yml</code> in its root folder.</li>
+<li>Questions by email or on Discord stay free.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="aw-set-band aw-set-line aw-set-end" id="ask"><div class="aw-set-in">
+<h2>Tell me about your project</h2>
+<p>Copy these four lines into an email to <a href="mailto:hello@flisk.sh?subject=Flisk%20setup%20for%20%2499&amp;body=Repository%20link%2C%20or%20%22private%22%3A%0AHow%20many%20services%3A%0AHow%20you%20start%20it%20today%3A%0AYour%20computer%20(macOS%2C%20Linux%20or%20Windows)%3A%0A">hello@flisk.sh</a>. I maintain Flisk, and I answer you myself.</p>
+<div class="aw-set-term aw-set-mail"><pre>Repository link, or “private”:
+How many services:
+How you start it today:
+Your computer (macOS, Linux or Windows):</pre></div>
+<a class="aw-btn aw-btn-solid" href="mailto:hello@flisk.sh?subject=Flisk%20setup%20for%20%2499&amp;body=Repository%20link%2C%20or%20%22private%22%3A%0AHow%20many%20services%3A%0AHow%20you%20start%20it%20today%3A%0AYour%20computer%20(macOS%2C%20Linux%20or%20Windows)%3A%0A">Write the email</a>
+<p class="aw-set-small">Sending it costs nothing. Please leave out passwords and keys.</p>
+</div></section>
+</div>
