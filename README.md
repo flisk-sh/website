@@ -69,10 +69,9 @@ bundle exec jekyll build
 ```
 website/
 ├── _layouts/           # Jekyll layouts
-│   └── default.html    # Main layout with navigation and footer
+│   └── default.html    # Main layout with navigation and the shared footer
 ├── _includes/          # Reusable components
-│   ├── navigation.html # Site navigation
-│   └── footer.html   # Site footer
+│   └── navigation.html # Site navigation
 ├── _sass/              # SCSS stylesheets (optional)
 ├── assets/             # Static assets
 │   ├── css/          # Stylesheets

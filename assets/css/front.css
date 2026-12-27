@@ -1,5 +1,5 @@
 /* The English home page, in the look the Flisk sites share: warm paper, large light headings, one pixel word, soft cards.
-   docs/adr/0002-the-home-page-in-the-shared-style.md says why. Loaded on "/" only, after style.css (menu, footer links).
+   docs/adr/0002-the-home-page-in-the-shared-style.md says why. Loaded on "/" only, after style.css (menu).
    Classes that start with fr- are new here; aw- classes are older parts whose scripts and tests know them. */
 @font-face { font-family: Handjet; src: url('../fonts/handjet.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
@@ -49,6 +49,7 @@ html { overflow-x: clip; scroll-padding-top: 104px; }
 .front .aw-nav-link:hover, .front .aw-nav-more summary:hover, .front .aw-nav-more[open] summary, .front .aw-nav-text:hover, .front .aw-nav-star:hover { background: var(--alt); color: var(--ink); }
 .front .aw-nav-menu { overflow: hidden; border-color: var(--line); border-radius: var(--r-3); background: var(--card); box-shadow: 0 30px 60px -30px #0007; }
 .front .aw-nav-menu-lang { overflow: visible; }
+.front .aw-nav-menu-foot { border-color: var(--line); }
 .front .aw-nav-menu-head { border-color: var(--line); color: var(--ink3); }
 .front .aw-nav-menu-label, .front .aw-nav-menu a small, .front .aw-nav-ext { color: var(--ink3); font-size: .75rem; }
 .front .aw-nav-menu a { color: var(--ink); font-size: .875rem; }
@@ -400,16 +401,14 @@ li:nth-child(even) > .fr-part .fr-drift > span { animation-direction: reverse; }
 .aw-features label { display: flex; align-items: center; gap: 10px; min-height: 40px; }
 .aw-features input { flex: none; width: 18px; height: 18px; accent-color: var(--acc); }
 
-/* ---------- The end, and the links above the shared footer ---------- */
-.aw-home > .aw-final, .front .site-footer { color-scheme: dark; --line: #262926; --ink: #f2f2ea; --ink2: #b0b3a7; --ink3: #9a9d91; --bg: #0c0e0c; --card: #171a17; --acc: #6ee7a0; border-color: #262926; background: #0c0e0c; color: #f2f2ea; }
+/* ---------- The end, above the shared footer ---------- */
+/* The shared footer keeps 3rem of page colour above itself. Here that is a pale stripe under the dark last section. */
+.front > flisk-footer { margin-top: -3rem; }
+.aw-home > .aw-final { color-scheme: dark; --line: #262926; --ink: #f2f2ea; --ink2: #b0b3a7; --ink3: #9a9d91; --bg: #0c0e0c; --card: #171a17; --acc: #6ee7a0; border-color: #262926; background: #0c0e0c; color: #f2f2ea; }
 .aw-final .aw-wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-block: 104px 110px; }
 .aw-home .aw-final h2 { margin-bottom: 40px; font-size: clamp(46px, 7.4vw, 94px); letter-spacing: -.05em !important; line-height: .96; }
 .fr-badge { display: grid; flex: none; place-items: center; width: 200px; height: 200px; border: 1px solid #2f3a32; border-radius: var(--r-4); background: #050605; box-shadow: 0 0 90px -20px #2fc46e90; animation: fr-bob 6s ease-in-out infinite; }
 @keyframes fr-bob { 50% { transform: translateY(-12px) rotate(3deg); } }
-.front .sf-wrap { max-width: 1280px; padding: 56px var(--pad) 40px; }
-.front .sf-label, .front .sf-cols a, .front .sf-bottom p, .front .site-footer .sf-mail { font-size: 14px; }
-.front .sf-cols a, .front .sf-cols a span { color: var(--ink2); }
-.front .sf-cols a:hover { color: var(--acc); }
 
 @media (max-width: 1240px) {
   .fr-part { grid-template-columns: auto 1fr auto 86px; }

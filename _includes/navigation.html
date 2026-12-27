@@ -39,6 +39,15 @@
             </div>
             {%- endfor %}
           </div>
+          {%- comment %} The shared footer has only flisk.si links, so these flisk.sh pages are linked here. {% endcomment %}
+          {%- if key == "why" %}
+          <p class="aw-nav-menu-foot">
+            <a href="{{ '/setup/' | relative_url }}">setup for $99</a>
+            <a href="{{ '/about/' | relative_url }}">about and project links</a>
+            <a href="{{ '/contact/' | relative_url }}">contact</a>
+            <a href="{{ '/privacy/' | relative_url }}">privacy at flisk.sh</a>
+          </p>
+          {%- endif %}
         </div>
       </details>
       {%- endfor %}

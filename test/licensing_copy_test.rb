@@ -8,7 +8,7 @@ class LicensingCopyTest < Minitest::Test
   FILES = [
     "index.html",
     "_includes/navigation.html",
-    "_includes/footer.html",
+    "about.md",
     "waiting/index.html",
     "docs/quickstart/index.html",
     "_data/flisk.yml",
@@ -38,9 +38,8 @@ class LicensingCopyTest < Minitest::Test
     refute_includes source, 'value="Free —'
   end
 
-  def test_navigation_and_footer_point_to_premium_license
+  def test_navigation_points_to_premium_license
     assert_includes read("_includes/navigation.html"), "Premium license"
-    assert_includes read("_includes/footer.html"), "Premium license"
   end
 
   def test_no_stale_free_license_copy_or_instant_key_javascript

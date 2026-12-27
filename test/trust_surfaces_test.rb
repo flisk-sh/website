@@ -4,7 +4,7 @@ require "minitest/autorun"
 
 # Trust is on every surface, not on one page: the install box carries its
 # verify link, the homepage states its limits with a source for each, and the
-# footer links the proof. Guard that none of them is quietly removed.
+# about page links the proof. Guard that none of them is quietly removed.
 class TrustSurfacesTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
 
@@ -24,10 +24,10 @@ class TrustSurfacesTest < Minitest::Test
     items.each { |li| assert_match(/<a href=/, li, "limit without a source: #{li[0, 60]}") }
   end
 
-  def test_footer_links_security_support_and_changelog
-    footer = read("_includes/footer.html")
+  def test_about_page_links_security_support_and_changelog
+    about = read("about.md")
     %w[security.md#releases SUPPORT.md MAINTAINERS.md CHANGELOG.md #limits].each do |needle|
-      assert_includes footer, needle
+      assert_includes about, needle
     end
   end
 end
