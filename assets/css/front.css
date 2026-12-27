@@ -401,7 +401,7 @@ li:nth-child(even) > .fr-part .fr-drift > span { animation-direction: reverse; }
 .aw-features input { flex: none; width: 18px; height: 18px; accent-color: var(--acc); }
 
 /* ---------- The end, and the links above the shared footer ---------- */
-.aw-home > .aw-final, .front .site-footer { --line: #262926; --ink: #f2f2ea; --ink2: #b0b3a7; --ink3: #9a9d91; --bg: #0c0e0c; --card: #171a17; --acc: #6ee7a0; border-color: #262926; background: #0c0e0c; color: #f2f2ea; }
+.aw-home > .aw-final, .front .site-footer { color-scheme: dark; --line: #262926; --ink: #f2f2ea; --ink2: #b0b3a7; --ink3: #9a9d91; --bg: #0c0e0c; --card: #171a17; --acc: #6ee7a0; border-color: #262926; background: #0c0e0c; color: #f2f2ea; }
 .aw-final .aw-wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-block: 104px 110px; }
 .aw-home .aw-final h2 { margin-bottom: 40px; font-size: clamp(46px, 7.4vw, 94px); letter-spacing: -.05em !important; line-height: .96; }
 .fr-badge { display: grid; flex: none; place-items: center; width: 200px; height: 200px; border: 1px solid #2f3a32; border-radius: var(--r-4); background: #050605; box-shadow: 0 0 90px -20px #2fc46e90; animation: fr-bob 6s ease-in-out infinite; }

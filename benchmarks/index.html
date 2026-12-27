@@ -219,7 +219,9 @@ footer a{color:var(--dim)}
     else { t.textContent = initials(s.name); t.style.background = st.color[s.key]; }
     return t;
   }
-  const PAL = ["#3ddc84", "#ff8a5c", "#ffc94d", "#6fa8ff", "#c792ea", "#5ce1e6", "#f78fb3", "#b8e986", "#ff6b6b", "#a3a3ff", "#d4a373", "#7fd1b9", "#f3a6ff", "#e0e0e8"];
+  const PAL = window.matchMedia("(prefers-color-scheme: light)").matches
+    ? ["#13803f", "#b8481c", "#8e660b", "#1f5fc0", "#7a3fb8", "#0b7d86", "#b0306a", "#4c7a12", "#c02f2f", "#4d4dc4", "#8a5a2b", "#1d7a68", "#9a2fb0", "#54574d"]
+    : ["#3ddc84", "#ff8a5c", "#ffc94d", "#6fa8ff", "#c792ea", "#5ce1e6", "#f78fb3", "#b8e986", "#ff6b6b", "#a3a3ff", "#d4a373", "#7fd1b9", "#f3a6ff", "#e0e0e8"];
   const SUB = {
     cold_start: "First flisk up on a fresh runner (image pull and build, install, start) until the route answers 200. One CI run; a few seconds apart is noise.",
     warm_start: "flisk down, then flisk up again with the images cached, until the route answers 200. Closer to the stack's own start time.",

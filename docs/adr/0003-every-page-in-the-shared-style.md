@@ -29,3 +29,5 @@ Text, addresses, layouts and scripts. The FliskOS demo under `/console/` keeps i
 
 - **Rewriting each page with the home page's classes.** About 150 pages; it could not be reviewed, and texts would have to move.
 - **A filter that inverts the old pages.** It would also invert screenshots and logos.
+
+Pictures of some pages after: [0003-pictures](0003-pictures/).
