@@ -44,6 +44,54 @@ image: /assets/images/flisk-social-card.png?v=2
     </figure>
   </section>
 
+  <!-- ================= PATHS: the visitor's own app, right below the first screen (docs/adr/0001) ================= -->
+  <section class="aw-section aw-paths" id="paths">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Run your own app.</h2>
+        <p>Pick where you are starting from. Each path is a few commands.</p>
+      </div>
+
+      <div class="aw-paths-grid" data-paths>
+        <div class="aw-paths-list" role="tablist" aria-label="Where you are starting from" aria-orientation="vertical">
+          <button type="button" role="tab" class="aw-paths-tab is-active" id="aw-path-tab-compose" aria-controls="aw-path-compose" aria-selected="true" data-cta="path_compose">I have a <code>docker-compose.yml</code></button>
+          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-new" aria-controls="aw-path-new" aria-selected="false" tabindex="-1" data-cta="path_new">I am starting something new</button>
+          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-agent" aria-controls="aw-path-agent" aria-selected="false" tabindex="-1" data-cta="path_agent">I build with an AI coding agent</button>
+        </div>
+
+        <div class="aw-paths-panels">
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-compose" aria-labelledby="aw-path-tab-compose" tabindex="0">
+            <p>Every service keeps its ports, names and env values. Nothing starts until you run <code>flisk up</code>.</p>
+            {% capture path_compose %}{{ site.data.flisk.install_npm }}
+cd your-project
+flisk import .
+flisk up{% endcapture %}
+            {% include command-block.html text=path_compose cta="copy_path_compose" %}
+            <a class="aw-paths-more" href="{{ '/migrate/' | relative_url }}" data-cta="path_compose_more">How the import works <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-new" aria-labelledby="aw-path-tab-new" tabindex="0" hidden>
+            <p>Create the project, add services when you need them, and run them with one command.</p>
+            {% capture path_new %}{{ site.data.flisk.install_npm }}
+flisk project
+flisk up{% endcapture %}
+            {% include command-block.html text=path_new cta="copy_path_new" %}
+            <a class="aw-paths-more" href="{{ '/docs/quickstart/' | relative_url }}" data-cta="path_new_more">Read the quickstart <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-agent" aria-labelledby="aw-path-tab-agent" tabindex="0" hidden>
+            <p>Give Claude Code, Cursor or Codex the Flisk MCP server and skills, then describe the app you want.</p>
+            {% capture path_agent %}{{ site.data.flisk.install_npm }}
+flisk connect claude{% endcapture %}
+            {% include command-block.html text=path_agent cta="copy_path_agent" %}
+            <a class="aw-paths-more" href="{{ '/agents/' | relative_url }}" data-cta="path_agent_more">Set up Cursor, Codex or another agent <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="aw-paths-foot">Prefer pnpm, Bun or a prebuilt binary? See the <a href="{{ '/docs/quickstart/' | relative_url }}#install-options">install options</a>.</p>
+    </div>
+  </section>
+
   <!-- ================= PROOF: who uses it, one quiet block ================= -->
   <section class="aw-proof" id="adopters">
     <div class="aw-wrap">
@@ -259,54 +307,6 @@ image: /assets/images/flisk-social-card.png?v=2
       </aside>
       </div>
     </div>
-    </div>
-  </section>
-
-  <!-- ================= PATHS: from the demo to the visitor's own app ================= -->
-  <section class="aw-section aw-paths" id="paths">
-    <div class="aw-wrap">
-      <div class="aw-head">
-        <h2>Now run your own app.</h2>
-        <p>Pick where you are starting from. Each path is a few commands.</p>
-      </div>
-
-      <div class="aw-paths-grid" data-paths>
-        <div class="aw-paths-list" role="tablist" aria-label="Where you are starting from" aria-orientation="vertical">
-          <button type="button" role="tab" class="aw-paths-tab is-active" id="aw-path-tab-compose" aria-controls="aw-path-compose" aria-selected="true" data-cta="path_compose">I have a <code>docker-compose.yml</code></button>
-          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-new" aria-controls="aw-path-new" aria-selected="false" tabindex="-1" data-cta="path_new">I am starting something new</button>
-          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-agent" aria-controls="aw-path-agent" aria-selected="false" tabindex="-1" data-cta="path_agent">I build with an AI coding agent</button>
-        </div>
-
-        <div class="aw-paths-panels">
-          <div class="aw-paths-panel" role="tabpanel" id="aw-path-compose" aria-labelledby="aw-path-tab-compose" tabindex="0">
-            <p>Every service keeps its ports, names and env values. Nothing starts until you run <code>flisk up</code>.</p>
-            {% capture path_compose %}{{ site.data.flisk.install_npm }}
-cd your-project
-flisk import .
-flisk up{% endcapture %}
-            {% include command-block.html text=path_compose cta="copy_path_compose" %}
-            <a class="aw-paths-more" href="{{ '/migrate/' | relative_url }}" data-cta="path_compose_more">How the import works <span aria-hidden="true">→</span></a>
-          </div>
-
-          <div class="aw-paths-panel" role="tabpanel" id="aw-path-new" aria-labelledby="aw-path-tab-new" tabindex="0" hidden>
-            <p>Create the project, add services when you need them, and run them with one command.</p>
-            {% capture path_new %}{{ site.data.flisk.install_npm }}
-flisk project
-flisk up{% endcapture %}
-            {% include command-block.html text=path_new cta="copy_path_new" %}
-            <a class="aw-paths-more" href="{{ '/docs/quickstart/' | relative_url }}" data-cta="path_new_more">Read the quickstart <span aria-hidden="true">→</span></a>
-          </div>
-
-          <div class="aw-paths-panel" role="tabpanel" id="aw-path-agent" aria-labelledby="aw-path-tab-agent" tabindex="0" hidden>
-            <p>Give Claude Code, Cursor or Codex the Flisk MCP server and skills, then describe the app you want.</p>
-            {% capture path_agent %}{{ site.data.flisk.install_npm }}
-flisk connect claude{% endcapture %}
-            {% include command-block.html text=path_agent cta="copy_path_agent" %}
-            <a class="aw-paths-more" href="{{ '/agents/' | relative_url }}" data-cta="path_agent_more">Set up Cursor, Codex or another agent <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
-      <p class="aw-paths-foot">Prefer pnpm, Bun or a prebuilt binary? See the <a href="{{ '/docs/quickstart/' | relative_url }}#install-options">install options</a>.</p>
     </div>
   </section>
 

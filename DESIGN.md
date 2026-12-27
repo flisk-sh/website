@@ -96,7 +96,8 @@ near-black calm, one green signal light, monospace evidence everywhere.
 - Homepage first screen: the headline (two lines), one sentence and the one
   command to copy on the left, then one real screenshot of FliskOS at full
   width, cut by the fold, with the green light around it. No chips, counters,
-  faces or logos here.
+  faces or logos here. "Run your own app" (`#paths`) comes right below it, so a
+  visitor can say what they have before the proof (docs/adr/0001).
 - Homepage try-it window (`#play`): a window frame with lights, an address line
   and two tabs: FliskOS on sample data and the terminal replay. A soft green
   glow under this window is allowed.
