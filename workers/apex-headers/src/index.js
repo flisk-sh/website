@@ -17,10 +17,11 @@ const SITE_INFO_PATH = "/api/site.json";
 // Pages that have a Markdown mirror at /index.md.
 const MARKDOWN_PAGES = new Set(["/", "/index.html"]);
 
-// Cloudflare keeps files of the origin for 4 hours, so a new sitemap would show hours late. This address changes every 10 minutes.
-const SITEMAP_PATH = "/sitemap.xml";
-const SITEMAP_SECONDS = 600;
-const sitemapUrl = (url) => new URL(`${SITEMAP_PATH}?v=${Math.floor(Date.now() / (SITEMAP_SECONDS * 1000))}`, url);
+// Cloudflare keeps files of the origin for 4 hours, so a new sitemap or home page would show hours late.
+// The address the Worker asks the origin for changes every 10 minutes.
+const FRESH_PATHS = new Set(["/", "/sitemap.xml"]);
+const FRESH_SECONDS = 600;
+const freshUrl = (url) => new URL(`${url.pathname}?v=${Math.floor(Date.now() / (FRESH_SECONDS * 1000))}`, url);
 
 function negotiationResponse(status, body, contentType, isHead) {
   return new Response(isHead ? null : body, {
@@ -43,8 +44,8 @@ export default {
     const isHead = request.method === "HEAD";
     const markdown = wantsMarkdown(request.headers.get("Accept") || "");
 
-    const isSitemap = pathname === SITEMAP_PATH;
-    const res = await fetch(isSitemap ? new Request(sitemapUrl(url), request) : request);
+    const isFresh = FRESH_PATHS.has(pathname);
+    const res = await fetch(isFresh ? new Request(freshUrl(url), request) : request);
     let out;
 
     if (pathname.startsWith("/api/") && (pathname !== SITE_INFO_PATH || res.status === 404)) {
@@ -70,7 +71,7 @@ export default {
       out = new Response(res.body, res);
     }
 
-    if (isSitemap && res.ok) out.headers.set("Cache-Control", `public, max-age=${SITEMAP_SECONDS}`);
+    if (isFresh && res.ok) out.headers.set("Cache-Control", `public, max-age=${FRESH_SECONDS}`);
     for (const [k, v] of Object.entries(HEADERS)) if (!out.headers.has(k)) out.headers.set(k, v);
     out.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     // analytics.flisk.si frames the site for the click heatmap. X-Frame-Options is not sent: it cannot allowlist another origin.

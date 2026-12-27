@@ -152,7 +152,7 @@ test("HTML passes through unchanged with the security headers", async () => {
   }
 });
 
-test("a new sitemap shows within 10 minutes, past the 4 hours Cloudflare keeps the old one", async (t) => {
+for (const [name, path] of [["sitemap", "/sitemap.xml"], ["home page", "/"]]) test(`a new ${name} shows within 10 minutes, past the 4 hours Cloudflare keeps the old one`, async (t) => {
   const asked = [];
   const restore = installFetch((url) => {
     asked.push(url);
@@ -160,13 +160,13 @@ test("a new sitemap shows within 10 minutes, past the 4 hours Cloudflare keeps t
   });
   t.mock.timers.enable({ apis: ["Date"], now: 1_800_000_000_000 });
   try {
-    const first = await worker.fetch(request("/sitemap.xml"));
+    const first = await worker.fetch(request(path));
     assert.equal(first.headers.get("Cache-Control"), "public, max-age=600");
     assert.equal(await first.text(), "<urlset/>");
-    await worker.fetch(request("/sitemap.xml"));
+    await worker.fetch(request(path));
     t.mock.timers.tick(600_000);
-    await worker.fetch(request("/sitemap.xml"));
-    assert.match(asked[0], /^https:\/\/flisk\.sh\/sitemap\.xml\?v=\d+$/);
+    await worker.fetch(request(path));
+    assert.match(asked[0].replace(`https://flisk.sh${path}`, ""), /^\?v=\d+$/);
     assert.equal(asked[1], asked[0]);
     assert.notEqual(asked[2], asked[0]);
     const page = await worker.fetch(request("/about/"));
