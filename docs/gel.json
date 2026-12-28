@@ -1,6 +1,6 @@
 {
   "mode": "block",
-  "finished": { "what": "Copied the command that installs or connects Flisk", "event": ["copy_*", "qs_copy_install", "qs_copy_win_install"] },
+  "finished": { "what": "Copied a command that starts, installs or connects Flisk", "event": ["*_copy_demo", "copy_*", "qs_copy_install", "qs_copy_win_install"] },
   "guards": {
     "secret-scan": "block",
     "pinned-actions": "report",
