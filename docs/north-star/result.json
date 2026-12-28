@@ -1,11 +1,11 @@
 {
- "value": 423,
+ "value": 420,
  "baseline": 1935,
  "unit": "px",
- "measuredAt": "2026-12-21T13:14:44.142Z",
- "run": "https://github.com/flisk-sh/website/actions/runs/50808592254",
+ "measuredAt": "2026-12-28T14:34:09.515Z",
+ "run": "https://github.com/flisk-sh/website/actions/runs/52316276858",
  "button": "Copy",
- "h1": 121,
+ "h1": 155,
  "scrollWidth": 375,
- "commit": "5fbd0dfc0873d64f115307f2572560f9db9cbcec"
+ "commit": "d13ed24599477458f5a8ebd6fb8ffc6eda8a785a"
 }
