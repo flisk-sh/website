@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { PAGES, headingId, jumpList, renderPage, resolveLink, sourceProblems, sync, toSiteMarkdown } from "./sync-docs.mjs";
+import { PAGES, fetchSource, headingId, jumpList, renderPage, resolveLink, sourceProblems, sync, toSiteMarkdown } from "./sync-docs.mjs";
 
 const filler = "Example text that makes the page long enough to look like the real one. ".repeat(40);
 const SOURCE = `# ⚡ Flisk mega cheat sheet
@@ -112,4 +112,10 @@ test("toSiteMarkdown renames the deprecated <dir> placeholder so static analysis
   assert.match(out, /--path <folder>/);
   assert.match(out, /--out <folder>/);
   assert.match(out, /<resource>/);
+});
+
+test("a source is asked for again when GitHub answers with an error, and a lasting error says its status", async () => {
+  const answers = [new Response("<html>Unicorn!</html>", { status: 503 }), new Response("## Text")];
+  assert.equal(await fetchSource("https://x/a.md", { fetch: async () => answers.shift(), wait: 0 }), "## Text");
+  await assert.rejects(fetchSource("https://x/a.md", { fetch: async () => new Response("", { status: 404 }), tries: 2, wait: 0 }), /HTTP 404 after 2 tries/);
 });

@@ -119,7 +119,23 @@ ${page.lead ? `        <p class="aw-lead">${page.lead}</p>\n` : ""}${jumpList(ma
 `;
 }
 
-export async function sync({ root, from, fetchText = async (url) => (await fetch(url)).text() }) {
+// GitHub sometimes answers with an error page for a moment, so an answer that is not the file is asked for again.
+export async function fetchSource(url, { fetch = globalThis.fetch, tries = 4, wait = 2000 } = {}) {
+  for (let n = 1; ; n++) {
+    let problem;
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.text();
+      problem = `HTTP ${res.status}`;
+    } catch (error) {
+      problem = error.message;
+    }
+    if (n >= tries) throw new Error(`${url}: ${problem} after ${tries} tries`);
+    await new Promise((done) => setTimeout(done, wait * 2 ** (n - 1)));
+  }
+}
+
+export async function sync({ root, from, fetchText = fetchSource }) {
   const pages = [];
   for (const page of PAGES) {
     const source = from ? readFileSync(join(from, page.source), "utf8") : await fetchText(RAW + page.source);
