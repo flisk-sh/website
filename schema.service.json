@@ -288,7 +288,7 @@
           }
         },
         "liveReload": {
-          "description": "Live reload of the development image. Go services opt in with true. Bun backends, workers, agents and MCP servers reload by default when the package.json dev script runs under bun --watch (or --hot); false runs the compiled build instead.",
+          "description": "Live reload of the development image. Go and Java services opt in with true. Bun backends, workers, agents and MCP servers reload by default when the package.json dev script runs under bun --watch (or --hot); false runs the compiled build instead.",
           "type": "boolean"
         },
         "testOnSave": {
@@ -452,6 +452,22 @@
         "ipc": {
           "description": "IPC namespace (Compose ipc). host shares the host's shared memory, which PyTorch data loaders and vLLM tensor parallelism use.",
           "enum": ["host", "private", "shareable", "none"]
+        },
+        "workingDir": {
+          "description": "Directory the command starts in (Compose working_dir), an absolute path in the container.",
+          "type": "string",
+          "pattern": "^/[A-Za-z0-9_.@+/-]*$"
+        },
+        "hostname": {
+          "description": "Host name inside the container (Compose hostname). Not allowed with sidecarOf.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]{0,61}[A-Za-z0-9])?$"
+        },
+        "tty": { "description": "Give the process a terminal (Compose tty).", "type": "boolean" },
+        "platform": {
+          "description": "Platform to run or build the image for (Compose platform), such as linux/amd64.",
+          "type": "string",
+          "pattern": "^linux/[a-z0-9_]+(/v[0-9]+)?$"
         }
       }
     },
