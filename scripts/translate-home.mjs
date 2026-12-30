@@ -49,7 +49,7 @@ function build(lang, dict) {
 
   const markup = (source) => translate(source, t)
     // strings the page's own script shows
-    .replace(/<script>[\s\S]*?<\/script\b[^>]*>/g, (script) => script.replace(/'([^'\\\n]*)'/g, (all, s) => (t(s) === undefined ? all : `'${t(s).replace(/'/g, '’')}'`))
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, (script) => script.replace(/'([^'\\\n]*)'/g, (all, s) => (t(s) === undefined ? all : `'${t(s).replace(/'/g, '’')}'`))
       .replace(/"(Couldn't [^"\n]*)"/g, (all, s) => (t(s) === undefined ? all : `'${t(s).replace(/'/g, '’')}'`)))
     .replace(/site\.data\.(home|loop|benchmarks)\b/g, `site.data.i18n_home.${lang}.$1`)
     .replace(/\{% include (demo-box|command-block)\.html/g, `{% include i18n/${lang}/$1.html`)
