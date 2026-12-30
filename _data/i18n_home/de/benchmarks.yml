@@ -1,0 +1,147 @@
+# Homepage benchmark panel. Every number is copied from a committed result file in
+# flisk-sh/flisk/docs/benchmarks/results; update both together, never round up.
+#
+# scale  value that fills a full bar        key    highlighted row
+# speed  (optional) the Replay button re-runs the bars in real time at this speed-up;
+#        row values must then be seconds
+# name   (optional) long label used on the claims page instead of "<label> <row_suffix>"
+# sub    (optional) small caption under a row label, overrides row_suffix
+
+- id: warm
+  tab: Warm start
+  title: flisk up on a warm machine
+  subtitle: seconds until all 8 containers are healthy · lower is better
+  scale: 50
+  stats:
+    - { value: "38 to 50 s", label: "to 8 / 8 healthy, three warm runs" }
+    - { value: "1.6 to 2.0 s", label: "golden base build, skipped" }
+    - { value: "0", label: "failed resources" }
+  rows:
+    - { label: "warm 1", value: 50, display: "50 s" }
+    - { label: "warm 2", value: 38, display: "38 s", key: true }
+    - { label: "warm 3", value: 40, display: "40 s" }
+  row_suffix: run
+  note: flisk-restaurant-example (6 services, Traefik, Postgres) · macOS 26.5.2, arm64, 8 CPUs, 16 GB, Docker 29.8.2 · run after a cold start, images and build cache kept
+  source: docs/benchmarks/results/tdk-up-warm-start-2026-10-11/summary.json
+  repro: scripts/benchmark/README.md
+
+- id: cold
+  tab: Cold start
+  title: flisk up from nothing built
+  subtitle: seconds until all 8 containers are healthy · lower is better
+  scale: 281
+  stats:
+    - { value: "281 s", label: "to 8 / 8 healthy, full rebuild" }
+    - { value: "119.8 s", label: "golden base layers rebuilt" }
+    - { value: "0", label: "failed resources" }
+  rows:
+    - { label: "golden base", value: 119.8, display: "119.8 s" }
+    - { label: "to healthy", value: 281, display: "281 s", key: true }
+  row_suffix: step
+  note: Same machine as Warm start · golden layers, service images and build cache removed first · one run, so it can vary
+  source: docs/benchmarks/results/tdk-up-warm-start-2026-10-11/summary.json
+  repro: scripts/benchmark/README.md
+
+- id: boot
+  tab: Boot
+  title: "Start von 5 bis 100 Beispieldiensten"
+  subtitle: seconds until every service is healthy · lower is better
+  scale: 82.6
+  speed: 10
+  stats:
+    - { value: "100 / 100", label: "healthy at the top tier" }
+    - { value: "0", label: "crashes, every tier" }
+    - { value: "0", label: "OOM kills, every tier" }
+  rows:
+    - { label: "5", value: 5.0, display: "5.0s" }
+    - { label: "10", value: 8.2, display: "8.2s" }
+    - { label: "20", value: 13.6, display: "13.6s" }
+    - { label: "50", value: 61.0, display: "61.0s" }
+    - { label: "80", value: 82.6, display: "82.6s" }
+    - { label: "100", value: 73.9, display: "73.9s", key: true }
+  row_suffix: "Dienste"
+  note: "Docker Compose mode · 16 GB host, Docker VM 7.75 GiB · one run per tier. The 80-service tier ran at host load 24 (100-service tier: 14), which is why it is slower than 100. Treat tier-to-tier order as noise; a repeated run is planned."
+  source: docs/benchmarks/results/container-scale-2026-09-25T22-18-28-371Z.json
+  repro: scripts/benchmark/README.md
+
+- id: memory
+  tab: Memory
+  title: Memory for the whole stack
+  subtitle: total container memory once settled · lower is better
+  scale: 1668
+  stats:
+    - { value: "1.63 GiB", label: "total at 100 services" }
+    - { value: "16.7 MiB", label: "average per service" }
+    - { value: "107", label: "images, 6.56 GB on disk" }
+  rows:
+    - { label: "5", value: 74, display: "74 MiB" }
+    - { label: "10", value: 157, display: "157 MiB" }
+    - { label: "20", value: 309, display: "309 MiB" }
+    - { label: "50", value: 834, display: "834 MiB" }
+    - { label: "80", value: 1353, display: "1.32 GiB" }
+    - { label: "100", value: 1668, display: "1.63 GiB", key: true }
+  row_suffix: "Dienste"
+  note: Same run as Boot · service containers only, no Postgres or Traefik · tiny health-check services use far less than real apps
+  source: docs/benchmarks/results/container-scale-2026-09-25T22-18-28-371Z.json
+  repro: scripts/benchmark/README.md
+
+- id: cpu
+  tab: CPU
+  title: CPU while the stack settles
+  subtitle: total container CPU % from docker stats · lower is better
+  scale: 73.1
+  stats:
+    - { value: "48%", label: "total at 100 services" }
+    - { value: "73.1%", label: "peak, at 50 services" }
+    - { value: "1.7%", label: "total at 5 services" }
+  rows:
+    - { label: "5", value: 1.7, display: "1.7%" }
+    - { label: "10", value: 3.7, display: "3.7%" }
+    - { label: "20", value: 6.2, display: "6.2%" }
+    - { label: "50", value: 73.1, display: "73.1%" }
+    - { label: "80", value: 56.2, display: "56.2%" }
+    - { label: "100", value: 48.0, display: "48.0%", key: true }
+  row_suffix: "Dienste"
+  note: Same run as Boot · one sample per tier right after services report healthy, so it is not monotonic
+  source: docs/benchmarks/results/container-scale-2026-09-25T22-18-28-371Z.json
+  repro: scripts/benchmark/README.md
+
+- id: latency
+  tab: Latency
+  title: Routed /health latency
+  subtitle: p50 milliseconds per request · lower is better
+  scale: 7.5
+  stats:
+    - { value: "5.6 ms", label: "p50 at 100 services" }
+    - { value: "100 / 100", label: "answered 200" }
+    - { value: "0", label: "restarts, every tier" }
+  rows:
+    - { label: "5", value: 2.8, display: "2.8 ms" }
+    - { label: "10", value: 4.5, display: "4.5 ms" }
+    - { label: "20", value: 3.1, display: "3.1 ms" }
+    - { label: "50", value: 6.5, display: "6.5 ms" }
+    - { label: "80", value: 7.5, display: "7.5 ms" }
+    - { label: "100", value: 5.6, display: "5.6 ms", key: true }
+  row_suffix: "Dienste"
+  note: Same run as Boot · one request routed to each service, median of the HTTP 200 responses · single run
+  source: docs/benchmarks/results/container-scale-2026-09-25T22-18-28-371Z.json
+  repro: scripts/benchmark/README.md
+
+- id: cli
+  tab: CLI
+  title: CLI commands on a big repo
+  subtitle: median milliseconds at 500 services · lower is better
+  scale: 1000
+  stats:
+    - { value: "942 ms", label: "flisk resources, 500 services" }
+    - { value: "494 ms", label: "flisk resources, 10 services" }
+    - { value: "10", label: "fresh Node processes each" }
+  rows:
+    - { label: "version", name: "flisk version", sub: "flisk cmd", value: 499, display: "499 ms" }
+    - { label: "--help", name: "flisk --help", sub: "flisk cmd", value: 546, display: "546 ms" }
+    - { label: "resources", name: "flisk resources", sub: "flisk cmd", value: 942, display: "942 ms", key: true }
+    - { label: "stacks", name: "flisk stacks", sub: "flisk cmd", value: 524, display: "524 ms" }
+  row_suffix: flisk cmd
+  note: Windows x64, i5-12600KF, Node 24 · no containers started · flisk status is left out because it waits on a Tilt probe
+  source: docs/benchmarks/results/cli-startup-2026-10-06T21-18-27.093Z.json
+  repro: scripts/benchmark/README.md

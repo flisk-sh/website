@@ -4,7 +4,6 @@
 //   node scripts/translate-home.mjs --check  fail when they are behind the English page
 // The translated home pages are the English page with other words: index.html, its two includes and its data, with the
 // text from scripts/home-words.json. Nothing in de/, fr/, zh/index.html, _includes/i18n/ or _data/i18n_home/ is edited by hand.
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,28 +28,29 @@ const HEAD = {
 };
 
 export const words = () => JSON.parse(read('scripts/home-words.json'));
-const yaml = (name) => JSON.parse(execFileSync('ruby', ['-ryaml', '-rjson', '-e', 'print JSON.generate(YAML.safe_load(File.read(ARGV[0]), aliases: true))', `${ROOT}_data/${name}.yml`]));
 const frontMatter = /^---\n[\s\S]*?\n---\n/;
 
 function build(lang, dict) {
   const t = (english) => (Object.hasOwn(dict, english) ? dict[english][lang] : undefined);
   const out = {};
 
-  const data = (value, key) => {
-    if (Array.isArray(value)) return value.map((v) => data(v, key));
-    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, data(v, k)]));
-    return TRANSLATED_KEYS.has(key) ? t(value) ?? value : value;
-  };
-  for (const name of DATA) {
-    const value = data(yaml(name));
-    // the example app's part names sit in `parts`, the kinds of part stay as the CLI spells them
-    out[`_data/i18n_home/${lang}/${name}.json`] = `${JSON.stringify(value, null, 1)}\n`;
-  }
+  // The data keeps its shape; only what a visitor reads changes. A value is the rest of its line, or in { } it ends at , or }.
+  const data = (source) => source.split('\n').map((line) => {
+    if (line.trimStart().startsWith('#')) return line;
+    const pattern = line.includes('{ ') ? /(\b([a-z_]+): )("[^"]*"|[^,"}]+)/g : /^(\s*(?:- )?([a-z_]+): )(.+)$/g;
+    return line.replace(pattern, (all, head, key, raw) => {
+      const value = raw.startsWith('"') ? raw.slice(1, -1) : raw.trim();
+      const said = TRANSLATED_KEYS.has(key) ? t(value) : undefined;
+      return said === undefined ? all : `${head}${JSON.stringify(said)}${raw.slice(raw.trimEnd().length)}`;
+    });
+  }).join('\n');
+  for (const name of DATA) out[`_data/i18n_home/${lang}/${name}.yml`] = data(read(`_data/${name}.yml`));
 
-  const markup = (source) => translate(source, t)
-    // strings the page's own script shows
-    .replace(/<script>[\s\S]*?<\/script>/g, (script) => script.replace(/'([^'\\\n]*)'/g, (all, s) => (t(s) === undefined ? all : `'${t(s).replace(/'/g, '’')}'`))
-      .replace(/"(Couldn't [^"\n]*)"/g, (all, s) => (t(s) === undefined ? all : `'${t(s).replace(/'/g, '’')}'`)))
+  // strings the page's own script shows
+  const spoken = (block) => [/'([^'\\\n]*)'/g, /"(Couldn't [^"\\\n]*)"/g]
+    .reduce((js, quoted) => js.replace(quoted, (all, s) => (t(s) === undefined ? all : `'${t(s).replace(/'/g, '’')}'`)), block);
+
+  const markup = (source) => translate(source, t, spoken)
     .replace(/site\.data\.(home|loop|benchmarks)\b/g, `site.data.i18n_home.${lang}.$1`)
     .replace(/\{% include (demo-box|command-block)\.html/g, `{% include i18n/${lang}/$1.html`)
     .replace(/\{\{ '\/docs\/quickstart\/' \| relative_url \}\}(?!#)/g, `{{ '/${lang}/docs/quickstart/' | relative_url }}`)
@@ -68,7 +68,7 @@ function build(lang, dict) {
   const said = Object.fromEntries(Object.keys(dict).filter((k) => !/[{<]/.test(k.replace('{0}', ''))).map((k) => [k, dict[k][lang]]));
   const body = stops(markup(read('index.html').replace(frontMatter, '')))
     .replace('<div class="aw aw-home">', () => `<script>window.fliskWords = ${JSON.stringify(said).replace(/</g, '\\u003c')};</script>\n<div class="aw aw-home">`)
-    .replace('<!-- ================= PATHS', () => `<div class="aw-wrap"><p class="fr-note">${NOTES[lang]}</p></div>\n\n  <!-- ================= PATHS`);
+    .replace('<!-- ================= PATHS', () => `<div class="aw-wrap" style="padding-block: 24px"><p class="fr-note">${NOTES[lang]}</p></div>\n\n  <!-- ================= PATHS`);
   out[`${lang}/index.html`] = `${head}{% comment %} Written by scripts/translate-home.mjs from index.html. Do not edit. {% endcomment %}\n${body}`;
   return out;
 }
