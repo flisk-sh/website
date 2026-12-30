@@ -1,0 +1,93 @@
+# Homepage "Start it. Check it. Fix it." section. Every command here exists in the CLI (cli/src/commands in flisk-sh/flisk-cli).
+# Keep the limits honest (POSITIONING.md, Known gaps): resource restart needs Docker and Tilt, and plain processes do not reload on save.
+# %COMPOSE_IMPORT_TIME% is filled from _data/flisk.yml, where the number and its source live.
+rows:
+  - id: start
+    verb: "Démarrer"
+    title: "toute votre application à partir de ce que vous avez déjà."
+    proof: "Une application Compose simple a répondu %COMPOSE_IMPORT_TIME% après <code>flisk import</code> sur un runner CI vierge."
+    link_text: "Comment la mesure a été faite"
+    link_href: /docs/claims/#compose-import
+    features:
+      - id: compose
+        tab: "Import Compose"
+        text: "Flisk lit votre fichier Compose. Chaque service garde ses ports, ses noms et ses variables."
+        code: |-
+          $ flisk import .
+          $ flisk up --wait
+      - id: plain
+        tab: "Commandes simples"
+        text: "Un service qui déclare une commande tourne en processus local. Le runtime de votre application suffit."
+        code: |-
+          {
+            "appName": "api",
+            "command": "node server.js",
+            "port": 4000,
+            "healthCheckPath": "/health"
+          }
+      - id: wait
+        tab: "Attendre que tout soit prêt"
+        text: "L’option wait rend la main quand la stack est prête : l’étape suivante ne vise jamais une application à moitié démarrée."
+        code: $ flisk up --wait
+      - id: connect
+        tab: "Configuration de l’agent"
+        text: "Une commande donne à Claude Code, Cursor ou Codex un serveur MCP, des skills et un AGENTS.md."
+        code: $ flisk connect claude
+
+  - id: check
+    verb: "Vérifier"
+    title: "ce qui tourne, et pourquoi le reste ne tourne pas."
+    proof: "Lors d’une exécution d’agent enregistrée sur une application à deux services, <code>status</code> a montré les deux en échec et <code>logs</code> a nommé la cause : <code>DATABASE_URL is not set</code>."
+    link_text: "Lire l’exécution"
+    link_href: /docs/claims/#agent-run
+    features:
+      - id: doctor
+        tab: "La machine"
+        text: "Doctor vérifie d’abord votre machine et classe les échecs selon ce qui vous bloque le plus."
+        code: $ flisk doctor
+      - id: status
+        tab: "Santé des services"
+        text: "Dans un gros projet, voyez seulement les services en échec ou encore en démarrage."
+        code: $ flisk status --unhealthy
+      - id: logs
+        tab: "Logs"
+        text: "Lisez les derniers logs des services en difficulté et ignorez le reste."
+        code: $ flisk logs --unhealthy --tail 50
+      - id: verify
+        tab: "Fichiers générés"
+        text: "Vérifiez que les fichiers générés correspondent toujours à vos manifestes."
+        code: $ flisk config verify --json
+
+  - id: fix
+    verb: "Réparer"
+    title: "sans sortir de la boucle."
+    proof: "Dans la même exécution, l’agent a corrigé le code, redémarré la stack avec <code>down</code> et <code>up</code>, et <code>status</code> a montré les deux services prêts."
+    link_text: "Lire l’exécution"
+    link_href: /docs/claims/#agent-run
+    features:
+      - id: tools
+        tab: "Outils de l’agent"
+        text: "Votre agent les appelle comme outils MCP et agit sur ce qu’il lit, sans que vous relayiez les erreurs."
+        code: |-
+          doctor
+          up
+          status
+          logs
+          down
+      - id: restart
+        tab: "Redémarrer un service"
+        text: "Avec Docker et Tilt, redémarrez un seul service et laissez tourner les autres."
+        code: $ flisk restart api
+      - id: processes
+        tab: "Processus simples"
+        text: "Les processus locaux ne se rechargent pas. Arrêtez et relancez la stack pour prendre un changement."
+        code: |-
+          $ flisk down
+          $ flisk up
+      - id: live
+        tab: "Mise à jour à l’enregistrement"
+        text: "Avec Docker et Tilt, les conteneurs se mettent à jour quand vous enregistrez un fichier."
+        code: |-
+          # edit api/server.js and save
+          $ curl localhost:4310
+          hello after save

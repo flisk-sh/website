@@ -3,6 +3,8 @@
 (function () {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const script = document.currentScript;
+  /* The translated home pages hand their words over in window.fliskWords (scripts/translate-home.mjs). */
+  const t = (s) => (window.fliskWords && window.fliskWords[s]) || s;
   const wait = (ms) => new Promise((resolve) => { window.setTimeout(resolve, ms); });
 
   /* ---------- One command starts the parts. One breaks. The agent reads the log and fixes it. ---------- */
@@ -85,18 +87,18 @@
     function set(i, state) {
       const words = { off: 'stopped', wait: 'starting', ok: 'ready', bad: 'failing' };
       parts[i].className = `fr-part is-${state}`;
-      parts[i].querySelector('.fr-state').textContent = words[state];
+      parts[i].querySelector('.fr-state').textContent = t(words[state]);
       wires[i].setAttribute('class', state === 'ok' ? 'is-on' : state === 'bad' ? 'is-bad' : '');
     }
     function tell(strong, rest, bad) {
       const b = document.createElement('b');
-      b.textContent = strong;
-      say.replaceChildren(b, ` ${rest}`);
+      b.textContent = t(strong);
+      say.replaceChildren(b, ` ${t(rest)}`);
       say.classList.toggle('is-bad', Boolean(bad));
     }
     function type(actor, command, bad) {
-      name.textContent = actor;
-      role.textContent = actor === 'You' ? 'or your agent' : 'Claude Code';
+      name.textContent = t(actor);
+      role.textContent = actor === 'You' ? t('or your agent') : 'Claude Code';
       chip.textContent = command;
       chip.classList.toggle('is-bad', Boolean(bad));
       who.classList.toggle('is-bad', Boolean(bad));
@@ -113,7 +115,7 @@
     }
 
     const all = parts.length;
-    const allReady = () => tell(`${all} of ${all} ready`, 'in this example. Tap a part to break it.');
+    const allReady = () => tell(t('{0} of {0} ready').replaceAll('{0}', all), 'in this example. Tap a part to break it.');
     let run = 0; // bumped by every tap, so that an older run stops
 
     async function start(live) {
@@ -144,7 +146,7 @@
       await send(line, 'var(--bad)', 480, true);
       await wait(700);
       if (!live()) return;
-      tell('Your agent', `reads the log, fixes the cause and restarts ${id}`);
+      tell('Your agent', `${t('reads the log, fixes the cause and restarts')} ${id}`);
       type('Your agent', `flisk restart ${id}`);
       set(i, 'wait');
       await press();

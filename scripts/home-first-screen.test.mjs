@@ -62,11 +62,11 @@ test("visible home page text has no long dashes", () => {
   assert.deepEqual(bad, [], "no em or en dash in visible text");
 });
 
-test("only the English home page takes the shared look, and it loads nothing from other hosts", () => {
+test("only the home page and its translations take the shared look, and it loads nothing from other hosts", () => {
   const layout = read("_layouts/default.html");
   assert.equal((layout.match(/front\.css/g) || []).length, 1);
-  assert.match(layout, /\{% if page\.url == '\/' %\}[^%]*front\.css/);
-  assert.match(layout, /\{% else %\} class="front"\{% endif %\}>/);
+  assert.match(layout, /\{% if page\.url == '\/' or page\.home %\}[^%]*front\.css/);
+  assert.match(layout, /<body\{% if page\.url == '\/' or page\.home %\} class="front"\{% else %\}/);
   for (const file of ["assets/css/front.css", "assets/js/front.js", "assets/js/front-mark.js"]) {
     const hosts = [...read(file).matchAll(/https?:\/\/[^\s'")]+/g)].map((m) => m[0]).filter((url) => url !== "http://www.w3.org/2000/svg");
     assert.deepEqual(hosts, [], file);

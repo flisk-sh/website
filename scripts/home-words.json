@@ -1,0 +1,1367 @@
+{
+ "Run your whole app with {0}one command": {
+  "de": "Deine ganze App mit {0}einem Befehl",
+  "fr": "Toute votre application en {0}une commande",
+  "zh": "{0}一条命令，运行整个应用"
+ },
+ "Claude Code, Cursor or Codex can start it too, read its health and logs, and fix what breaks.": {
+  "de": "Claude Code, Cursor oder Codex können sie auch starten, Zustand und Logs lesen und reparieren, was kaputtgeht.",
+  "fr": "Claude Code, Cursor ou Codex peuvent aussi la démarrer, lire son état et ses logs, et réparer ce qui casse.",
+  "zh": "Claude Code、Cursor 或 Codex 也能启动它、读取健康状态和日志，并修复出错的地方。"
+ },
+ "You{0}{1}or your agent": {
+  "de": "Du{0}{1}oder dein Agent",
+  "fr": "Vous{0}{1}ou votre agent",
+  "zh": "你{0}{1}或你的智能体"
+ },
+ "of {0} ready{1} in this example. Tap a part to break it.": {
+  "de": "von {0} bereit{1} in diesem Beispiel. Tippe auf einen Teil, um ihn kaputtzumachen.",
+  "fr": "sur {0} prêts{1} dans cet exemple. Touchez un élément pour le casser.",
+  "zh": "/ {0} 已就绪{1}（示例）。点一个部件，让它出错。"
+ },
+ "An example app with {{ home.parts.size }} parts. Press a part to break it and see it fixed.": {
+  "de": "Eine Beispiel-App mit {{ home.parts.size }} Teilen. Drücke auf einen Teil, um ihn kaputtzumachen und die Reparatur zu sehen.",
+  "fr": "Une application d’exemple de {{ home.parts.size }} éléments. Appuyez sur un élément pour le casser et le voir réparé.",
+  "zh": "一个包含 {{ home.parts.size }} 个部件的示例应用。按下某个部件让它出错，再看它被修好。"
+ },
+ "ready": {
+  "de": "bereit",
+  "fr": "prêt",
+  "zh": "就绪"
+ },
+ "Run {0}your own app": {
+  "de": "Starte {0}deine eigene App",
+  "fr": "Lancez {0}votre propre application",
+  "zh": "运行{0}你自己的应用"
+ },
+ "Pick where you are starting from. Each path is a few commands.": {
+  "de": "Wähle deinen Ausgangspunkt. Jeder Weg sind nur ein paar Befehle.",
+  "fr": "Choisissez votre point de départ. Chaque parcours tient en quelques commandes.",
+  "zh": "选择你的起点。每条路径只需几条命令。"
+ },
+ "Where you are starting from": {
+  "de": "Dein Ausgangspunkt",
+  "fr": "Votre point de départ",
+  "zh": "你的起点"
+ },
+ "I have a": {
+  "de": "Ich habe eine",
+  "fr": "J’ai un",
+  "zh": "我已经有"
+ },
+ "I am starting something new": {
+  "de": "Ich fange etwas Neues an",
+  "fr": "Je démarre quelque chose de nouveau",
+  "zh": "我要从头开始"
+ },
+ "I build with an AI coding agent": {
+  "de": "Ich entwickle mit einem KI-Coding-Agenten",
+  "fr": "Je développe avec un agent de code IA",
+  "zh": "我用 AI 编程智能体开发"
+ },
+ "Every service keeps its ports, names and env values. Nothing starts until you run": {
+  "de": "Jeder Dienst behält seine Ports, Namen und Umgebungswerte. Nichts startet, bevor du Folgendes ausführst:",
+  "fr": "Chaque service garde ses ports, ses noms et ses variables d’environnement. Rien ne démarre avant que vous lanciez",
+  "zh": "每个服务保留原来的端口、名称和环境变量。在你运行以下命令之前，什么都不会启动："
+ },
+ "How the import works": {
+  "de": "So funktioniert der Import",
+  "fr": "Comment fonctionne l’import",
+  "zh": "导入是怎么工作的"
+ },
+ "Create the project, add services when you need them, and run them with one command.": {
+  "de": "Lege das Projekt an, füge bei Bedarf Dienste hinzu und starte alles mit einem Befehl.",
+  "fr": "Créez le projet, ajoutez des services au besoin et lancez le tout avec une seule commande.",
+  "zh": "创建项目，需要时添加服务，然后用一条命令全部运行。"
+ },
+ "Read the quickstart": {
+  "de": "Zum Schnellstart",
+  "fr": "Lire le démarrage rapide",
+  "zh": "阅读快速开始"
+ },
+ "Give Claude Code, Cursor or Codex the Flisk MCP server and skills, then describe the app you want.": {
+  "de": "Gib Claude Code, Cursor oder Codex den Flisk-MCP-Server und die Skills und beschreibe dann die App, die du willst.",
+  "fr": "Donnez à Claude Code, Cursor ou Codex le serveur MCP et les skills Flisk, puis décrivez l’application voulue.",
+  "zh": "给 Claude Code、Cursor 或 Codex 装上 Flisk MCP 服务器和技能，然后描述你想要的应用。"
+ },
+ "Set up Cursor, Codex or another agent": {
+  "de": "Cursor, Codex oder einen anderen Agenten einrichten",
+  "fr": "Configurer Cursor, Codex ou un autre agent",
+  "zh": "设置 Cursor、Codex 或其他智能体"
+ },
+ "Prefer pnpm, Bun or a prebuilt binary? See the {0}install options": {
+  "de": "Lieber pnpm, Bun oder ein fertiges Binary? Siehe die {0}Installationsoptionen",
+  "fr": "Vous préférez pnpm, Bun ou un binaire précompilé ? Voir les {0}options d’installation",
+  "zh": "更喜欢 pnpm、Bun 或预编译二进制？查看{0}安装方式"
+ },
+ "Built in the open, {0}every day": {
+  "de": "Offen entwickelt, {0}jeden Tag",
+  "fr": "Développé au grand jour, {0}chaque jour",
+  "zh": "公开开发，{0}天天更新"
+ },
+ "Last 30 days": {
+  "de": "Die letzten 30 Tage",
+  "fr": "30 derniers jours",
+  "zh": "最近 30 天"
+ },
+ "pull requests merged{0}across the Flisk projects": {
+  "de": "Pull Requests gemergt{0}in allen Flisk-Projekten",
+  "fr": "pull requests fusionnées{0}dans les projets Flisk",
+  "zh": "个已合并的拉取请求{0}来自所有 Flisk 项目"
+ },
+ "releases shipped{0}signed, with notes": {
+  "de": "Releases veröffentlicht{0}signiert, mit Notizen",
+  "fr": "versions publiées{0}signées, avec notes",
+  "zh": "个版本发布{0}带签名和说明"
+ },
+ "npm downloads{0}of the Flisk CLI": {
+  "de": "npm-Downloads{0}der Flisk CLI",
+  "fr": "téléchargements npm{0}de la CLI Flisk",
+  "zh": "次 npm 下载{0}Flisk CLI"
+ },
+ "30 days to 22 November 2026, all public on {0}GitHub{1} and {2}npm": {
+  "de": "30 Tage bis zum 22. November 2026, alles öffentlich auf {0}GitHub{1} und {2}npm",
+  "fr": "30 jours jusqu’au 22 novembre 2026, tout est public sur {0}GitHub{1} et {2}npm",
+  "zh": "截至 2026 年 11 月 22 日的 30 天，全部公开于 {0}GitHub{1} 和 {2}npm"
+ },
+ "Built in the open by our contributors": {
+  "de": "Offen entwickelt von unseren Mitwirkenden",
+  "fr": "Développé au grand jour par nos contributeurs",
+  "zh": "由贡献者公开开发"
+ },
+ "Flisk contributors": {
+  "de": "Mitwirkende an Flisk",
+  "fr": "Contributeurs de Flisk",
+  "zh": "Flisk 贡献者"
+ },
+ "commit": {
+  "de": "Commit",
+  "fr": "commit",
+  "zh": "次提交"
+ },
+ "All contributors on GitHub": {
+  "de": "Alle Mitwirkenden auf GitHub",
+  "fr": "Tous les contributeurs sur GitHub",
+  "zh": "GitHub 上的全部贡献者"
+ },
+ "Teams running {0}flisk up{1} on their own code, {2}listed in ADOPTERS.md": {
+  "de": "Teams, die {0}flisk up{1} mit eigenem Code nutzen, {2}aufgeführt in ADOPTERS.md",
+  "fr": "Des équipes qui lancent {0}flisk up{1} sur leur propre code, {2}citées dans ADOPTERS.md",
+  "zh": "在自己代码上运行 {0}flisk up{1} 的团队，{2}名单见 ADOPTERS.md"
+ },
+ "Adopters": {
+  "de": "Anwender",
+  "fr": "Utilisateurs",
+  "zh": "使用者"
+ },
+ "Trusted by engineers from": {
+  "de": "Entwickler aus diesen Firmen vertrauen uns",
+  "fr": "Ils nous font confiance : des ingénieurs de",
+  "zh": "受到这些公司工程师的信任"
+ },
+ "building blocks, {0}one command": {
+  "de": "Bausteine, {0}ein Befehl",
+  "fr": "briques, {0}une commande",
+  "zh": "个积木，{0}一条命令"
+ },
+ "Kinds of part": {
+  "de": "Arten von Teilen",
+  "fr": "Types d’éléments",
+  "zh": "部件类型"
+ },
+ "for flisk resource": {
+  "de": "für flisk resource",
+  "fr": "pour flisk resource",
+  "zh": "用于 flisk resource"
+ },
+ "The other {0} blocks are the {1}{2} tools for your agent{3} and the {4}{5} starters{6}. Anything else runs from its own image or command.": {
+  "de": "Die übrigen {0} Bausteine sind die {1}{2} Werkzeuge für deinen Agenten{3} und die {4}{5} Starter{6}. Alles andere läuft aus einem eigenen Image oder Befehl.",
+  "fr": "Les {0} autres briques sont les {1}{2} outils pour votre agent{3} et les {4}{5} modèles de départ{6}. Tout le reste tourne depuis sa propre image ou commande.",
+  "zh": "另外 {0} 个积木是{1}{2} 个给智能体的工具{3}和{4}{5} 个入门模板{6}。其他任何东西都可以用自己的镜像或命令运行。"
+ },
+ "You write one small file{0}{1}Flisk writes": {
+  "de": "Du schreibst eine kleine Datei{0}{1}Flisk schreibt",
+  "fr": "Vous écrivez un petit fichier{0}{1}Flisk en écrit",
+  "zh": "你只写一个小文件{0}{1}Flisk 写出"
+ },
+ "Yours": {
+  "de": "Deins",
+  "fr": "À vous",
+  "zh": "你写的"
+ },
+ "Written for you": {
+  "de": "Für dich geschrieben",
+  "fr": "Écrit pour vous",
+  "zh": "替你写好的"
+ },
+ "You keep in sync": {
+  "de": "Was du synchron hältst",
+  "fr": "Ce que vous synchronisez",
+  "zh": "需要你手动同步的"
+ },
+ "Both sides are the reservation service of {0}flisk-restaurant-example{1}. A small app needs none of this: it runs as plain processes, without Docker.": {
+  "de": "Beide Seiten zeigen den Reservierungsdienst aus {0}flisk-restaurant-example{1}. Eine kleine App braucht nichts davon: Sie läuft als einfache Prozesse, ohne Docker.",
+  "fr": "Les deux côtés montrent le service de réservation de {0}flisk-restaurant-example{1}. Une petite application n’a besoin de rien de tout cela : elle tourne en simples processus, sans Docker.",
+  "zh": "两边都是 {0}flisk-restaurant-example{1} 中的订位服务。小应用完全不需要这些：它以普通进程运行，无需 Docker。"
+ },
+ "Have a Compose file?": {
+  "de": "Du hast eine Compose-Datei?",
+  "fr": "Vous avez un fichier Compose ?",
+  "zh": "已经有 Compose 文件？"
+ },
+ "From {0} to the first answer: a Node API and Postgres on a clean CI runner, one run. {1}How this was measured": {
+  "de": "Von {0} bis zur ersten Antwort: eine Node-API und Postgres auf einem frischen CI-Runner, ein Lauf. {1}So wurde gemessen",
+  "fr": "{0} de l’import à la première réponse : une API Node et Postgres sur un runner CI vierge, une exécution. {1}Comment la mesure a été faite",
+  "zh": "从导入到首次响应用时 {0}：一个 Node API 和 Postgres，全新的 CI 运行器，运行一次。{1}测量方法"
+ },
+ "Your agent runs it{0}{1}and sees why it broke": {
+  "de": "Dein Agent startet sie{0}{1}und sieht, warum sie nicht läuft",
+  "fr": "Votre agent la lance{0}{1}et voit pourquoi elle a cassé",
+  "zh": "智能体运行它{0}{1}并看清出错原因"
+ },
+ "What your agent does": {
+  "de": "Was dein Agent tut",
+  "fr": "Ce que fait votre agent",
+  "zh": "你的智能体做什么"
+ },
+ "FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json": {
+  "de": "FliskOS mit einem offenen Claude-Code-Thread. Auf die Frage, warum der api-Dienst nicht gesund ist, ruft der Agent die Flisk-Werkzeuge auf, findet, dass DATABASE_URL nicht gesetzt ist, und nennt das eine Feld, das in api/service.json fehlt",
+  "fr": "FliskOS avec une conversation Claude Code ouverte. Interrogé sur le mauvais état du service api, l’agent appelle les outils Flisk, constate que DATABASE_URL n’est pas définie et nomme le seul champ à ajouter dans api/service.json",
+  "zh": "FliskOS 中打开着一个 Claude Code 会话。被问到 api 服务为何不健康时，智能体调用 Flisk 工具，发现 DATABASE_URL 未设置，并指出要在 api/service.json 中添加的那一个字段"
+ },
+ "A real Claude Code run in FliskOS, the Flisk console, on sample data. {0}How it was captured": {
+  "de": "Ein echter Claude-Code-Lauf in FliskOS, der Flisk-Konsole, mit Beispieldaten. {0}So wurde er aufgenommen",
+  "fr": "Une vraie exécution de Claude Code dans FliskOS, la console Flisk, sur des données d’exemple. {0}Comment elle a été capturée",
+  "zh": "在 Flisk 控制台 FliskOS 中一次真实的 Claude Code 运行，使用示例数据。{0}录制方法"
+ },
+ "Follow the bug {0}yourself": {
+  "de": "Verfolge den Fehler {0}selbst",
+  "fr": "Suivez le bug {0}vous-même",
+  "zh": "{0}亲自追踪这个 bug"
+ },
+ "Open the failing app, read its logs and apply the fix, right here in your browser.": {
+  "de": "Öffne die fehlerhafte App, lies ihre Logs und wende die Reparatur an, direkt hier im Browser.",
+  "fr": "Ouvrez l’application en panne, lisez ses logs et appliquez le correctif, ici même dans votre navigateur.",
+  "zh": "打开出错的应用，查看日志，应用修复，就在浏览器里完成。"
+ },
+ "FliskOS{0}{1}Open": {
+  "de": "FliskOS{0}{1}Öffnen",
+  "fr": "FliskOS{0}{1}Ouvrir",
+  "zh": "FliskOS{0}{1}打开"
+ },
+ "Ways to try Flisk here": {
+  "de": "Möglichkeiten, Flisk hier auszuprobieren",
+  "fr": "Façons d’essayer Flisk ici",
+  "zh": "在此试用 Flisk 的方式"
+ },
+ "Guided steps": {
+  "de": "Geführte Schritte",
+  "fr": "Étapes guidées",
+  "zh": "引导步骤"
+ },
+ "Click around, or follow the bug:": {
+  "de": "Klick dich durch oder folge dem Fehler:",
+  "fr": "Cliquez librement, ou suivez le bug :",
+  "zh": "随意点击，或跟着这个 bug 走："
+ },
+ "Open the failing app": {
+  "de": "Fehlerhafte App öffnen",
+  "fr": "Ouvrir l’application en panne",
+  "zh": "打开出错的应用"
+ },
+ "Read the api logs": {
+  "de": "API-Logs lesen",
+  "fr": "Lire les logs de l’API",
+  "zh": "查看 api 日志"
+ },
+ "See the agent's answer": {
+  "de": "Antwort des Agenten ansehen",
+  "fr": "Voir la réponse de l’agent",
+  "zh": "看智能体的回答"
+ },
+ "Apply the fix": {
+  "de": "Reparatur anwenden",
+  "fr": "Appliquer le correctif",
+  "zh": "应用修复"
+ },
+ "Start over": {
+  "de": "Von vorn",
+  "fr": "Recommencer",
+  "zh": "重新开始"
+ },
+ "FliskOS, the desktop console for Flisk projects, with sample data": {
+  "de": "FliskOS, die Desktop-Konsole für Flisk-Projekte, mit Beispieldaten",
+  "fr": "FliskOS, la console de bureau des projets Flisk, avec des données d’exemple",
+  "zh": "FliskOS：Flisk 项目的桌面控制台，含示例数据"
+ },
+ "This is the real FliskOS interface with sample data. Nothing starts on your machine and nothing leaves your browser. {0}How it was made": {
+  "de": "Das ist die echte FliskOS-Oberfläche mit Beispieldaten. Auf deinem Rechner startet nichts, und nichts verlässt deinen Browser. {0}So ist sie entstanden",
+  "fr": "C’est la véritable interface FliskOS avec des données d’exemple. Rien ne démarre sur votre machine et rien ne quitte votre navigateur. {0}Comment elle a été faite",
+  "zh": "这是真实的 FliskOS 界面，使用示例数据。你的电脑上不会启动任何东西，数据也不会离开浏览器。{0}制作方法"
+ },
+ "Terminal replay of real Flisk output": {
+  "de": "Wiedergabe echter Flisk-Ausgaben im Terminal",
+  "fr": "Relecture de vraies sorties Flisk dans un terminal",
+  "zh": "真实 Flisk 输出的终端回放"
+ },
+ "Choose a demo": {
+  "de": "Demo auswählen",
+  "fr": "Choisir une démo",
+  "zh": "选择演示"
+ },
+ "Run the demo": {
+  "de": "Demo starten",
+  "fr": "Lancer la démo",
+  "zh": "运行演示"
+ },
+ "Import Compose": {
+  "de": "Compose importieren",
+  "fr": "Importer Compose",
+  "zh": "导入 Compose"
+ },
+ "Fix a bug": {
+  "de": "Fehler beheben",
+  "fr": "Corriger un bug",
+  "zh": "修复 bug"
+ },
+ "The page the demo opens: a restaurant menu served by two services Flisk started as local processes": {
+  "de": "Die Seite, die die Demo öffnet: eine Speisekarte, bereitgestellt von zwei Diensten, die Flisk als lokale Prozesse gestartet hat",
+  "fr": "La page ouverte par la démo : la carte d’un restaurant servie par deux services que Flisk a lancés en processus locaux",
+  "zh": "演示打开的页面：一份餐厅菜单，由 Flisk 以本地进程启动的两个服务提供"
+ },
+ "Enter{0}{1}Run it": {
+  "de": "Enter{0}{1}Ausführen",
+  "fr": "Entrée{0}{1}Lancer",
+  "zh": "回车{0}{1}运行"
+ },
+ "Run this on your app": {
+  "de": "Mit deiner App ausführen",
+  "fr": "Lancer sur votre application",
+  "zh": "在你的应用上运行"
+ },
+ "Replay": {
+  "de": "Nochmal abspielen",
+  "fr": "Rejouer",
+  "zh": "重播"
+ },
+ "Real output, replayed faster than it ran. Without Docker you get this two-service app. {0}How these were captured": {
+  "de": "Echte Ausgabe, schneller abgespielt als im Original. Ohne Docker bekommst du diese App mit zwei Diensten. {0}So wurde aufgenommen",
+  "fr": "Sortie réelle, rejouée plus vite qu’à l’origine. Sans Docker, vous obtenez cette application à deux services. {0}Comment elles ont été capturées",
+  "zh": "真实输出，回放速度快于实际运行。没有 Docker 时，你会得到这个双服务应用。{0}录制方法"
+ },
+ "tools {0}for your agent": {
+  "de": "Werkzeuge {0}für deinen Agenten",
+  "fr": "outils {0}pour votre agent",
+  "zh": "个{0}给智能体的工具"
+ },
+ "One command connects it": {
+  "de": "Ein Befehl verbindet ihn",
+  "fr": "Une commande le connecte",
+  "zh": "一条命令即可连接"
+ },
+ "Copy the command for {{ c.name }}": {
+  "de": "Befehl für {{ c.name }} kopieren",
+  "fr": "Copier la commande pour {{ c.name }}",
+  "zh": "复制 {{ c.name }} 的命令"
+ },
+ "Copy": {
+  "de": "Kopieren",
+  "fr": "Copier",
+  "zh": "复制"
+ },
+ "They run on your machine. Many env values are masked before your agent sees a log. {0}More for agents": {
+  "de": "Sie laufen auf deinem Rechner. Viele Umgebungswerte werden maskiert, bevor dein Agent ein Log sieht. {0}Mehr für Agenten",
+  "fr": "Ils tournent sur votre machine. De nombreuses variables d’environnement sont masquées avant que votre agent voie un log. {0}En savoir plus sur les agents",
+  "zh": "它们在你的电脑上运行。许多环境变量值在智能体看到日志前会被遮盖。{0}智能体相关更多内容"
+ },
+ "services{0}{1}on one computer": {
+  "de": "Dienste{0}{1}auf einem Computer",
+  "fr": "services{0}{1}sur un seul ordinateur",
+  "zh": "个服务{0}{1}在一台电脑上"
+ },
+ "Seconds until every {0}service is healthy": {
+  "de": "Sekunden, bis jeder {0}Dienst gesund ist",
+  "fr": "Secondes avant que chaque {0}service soit opérationnel",
+  "zh": "所有{0}服务健康所需秒数"
+ },
+ "{{ boot.title }}, in seconds": {
+  "de": "{{ boot.title }}, in Sekunden",
+  "fr": "{{ boot.title }}, en secondes",
+  "zh": "{{ boot.title }}（秒）"
+ },
+ "healthy{0}in the largest run": {
+  "de": "gesund{0}im größten Lauf",
+  "fr": "opérationnels{0}dans le plus grand essai",
+  "zh": "健康{0}最大规模的一次运行"
+ },
+ "of memory{0}for all {1} of them": {
+  "de": "Arbeitsspeicher{0}für alle {1} zusammen",
+  "fr": "de mémoire{0}pour les {1} réunis",
+  "zh": "内存{0}全部 {1} 个服务合计"
+ },
+ "crashes{0}in every run": {
+  "de": "Abstürze{0}in jedem Lauf",
+  "fr": "plantage{0}à chaque essai",
+  "zh": "次崩溃{0}每一次运行"
+ },
+ "Tiny health-check services, one run per size, on a 16 GB computer. The run with 80 was busier than the one with 100. Real services need more. {0}All numbers and how they were measured": {
+  "de": "Winzige Health-Check-Dienste, ein Lauf pro Größe, auf einem Computer mit 16 GB. Beim Lauf mit 80 war mehr los als beim Lauf mit 100. Echte Dienste brauchen mehr. {0}Alle Zahlen und wie sie gemessen wurden",
+  "fr": "De minuscules services de contrôle de santé, un essai par taille, sur un ordinateur de 16 Go. L’essai à 80 tournait sur une machine plus chargée que celui à 100. De vrais services demandent plus. {0}Tous les chiffres et leur mesure",
+  "zh": "极小的健康检查服务，每种规模运行一次，16 GB 电脑。80 个服务那次运行时机器比 100 个那次更忙。真实服务需要更多资源。{0}全部数据与测量方法"
+ },
+ "apps {0}to start from": {
+  "de": "Apps {0}zum Loslegen",
+  "fr": "applications {0}pour démarrer",
+  "zh": "个{0}可直接上手的应用"
+ },
+ "The two dark ones start without Docker. {0} shows all": {
+  "de": "Die beiden dunklen starten ohne Docker. {0} zeigt alle",
+  "fr": "Les deux foncées démarrent sans Docker. {0} les affiche toutes",
+  "zh": "两个深色的无需 Docker 即可启动。{0} 可列出全部"
+ },
+ "What Flisk {0}does not do": {
+  "de": "Was Flisk {0}nicht tut",
+  "fr": "Ce que Flisk {0}ne fait pas",
+  "zh": "Flisk {0}不做什么"
+ },
+ "The limits first. Each line links to the file that says it.": {
+  "de": "Zuerst die Grenzen. Jede Zeile verlinkt auf die Datei, in der sie steht.",
+  "fr": "Les limites d’abord. Chaque ligne renvoie au fichier qui le dit.",
+  "zh": "先讲限制。每一条都链接到说明它的文件。"
+ },
+ "Not a deploy tool.{0} It runs your app on your machine. Production stays on Helm or whatever you use now. {1}Claims and evidence": {
+  "de": "Kein Deployment-Tool.{0} Es führt deine App auf deinem Rechner aus. Für die Produktion bleibst du bei Helm oder dem, was du heute nutzt. {1}Aussagen und Belege",
+  "fr": "Pas un outil de déploiement.{0} Il lance votre application sur votre machine. La production reste sur Helm ou sur ce que vous utilisez déjà. {1}Affirmations et preuves",
+  "zh": "不是部署工具。{0}它在你的电脑上运行应用。生产环境继续用 Helm 或你现在用的工具。{1}声明与证据"
+ },
+ "Plain processes do not reload on save.{0} A service run as a local process needs a stop and start to pick up a change. Container stacks live-update. {1}Quickstart": {
+  "de": "Einfache Prozesse laden beim Speichern nicht neu.{0} Ein Dienst, der als lokaler Prozess läuft, muss gestoppt und neu gestartet werden, um eine Änderung zu übernehmen. Container-Stacks werden live aktualisiert. {1}Schnellstart",
+  "fr": "Les simples processus ne se rechargent pas à l’enregistrement.{0} Un service lancé en processus local doit être arrêté puis relancé pour prendre un changement. Les stacks en conteneurs se mettent à jour à chaud. {1}Démarrage rapide",
+  "zh": "普通进程保存后不会自动重载。{0}以本地进程运行的服务需要停止再启动才能生效。容器栈会实时更新。{1}快速开始"
+ },
+ "Container images are pinned by version tag, not digest.{0} The golden image pull checks no signature. {1}Security notes": {
+  "de": "Container-Images sind über das Versions-Tag festgelegt, nicht über den Digest.{0} Beim Laden des Golden Image wird keine Signatur geprüft. {1}Sicherheitshinweise",
+  "fr": "Les images de conteneurs sont fixées par tag de version, pas par digest.{0} Le téléchargement de l’image de base ne vérifie aucune signature. {1}Notes de sécurité",
+  "zh": "容器镜像按版本标签固定，而非摘要。{0}拉取基础镜像时不校验签名。{1}安全说明"
+ },
+ "The signature covers the checksums, not each binary.{0} There is no SBOM yet. {1}How to verify a release": {
+  "de": "Die Signatur deckt die Prüfsummen ab, nicht jedes einzelne Binary.{0} Eine SBOM gibt es noch nicht. {1}So prüfst du ein Release",
+  "fr": "La signature couvre les sommes de contrôle, pas chaque binaire.{0} Il n’y a pas encore de SBOM. {1}Comment vérifier une version",
+  "zh": "签名覆盖的是校验和，而不是每个二进制文件。{0}目前还没有 SBOM。{1}如何验证版本"
+ },
+ "No outside security audit.{0} What was checked, and what was not, is listed line by line. {1}Assurance case": {
+  "de": "Kein externes Sicherheitsaudit.{0} Was geprüft wurde und was nicht, ist Zeile für Zeile aufgeführt. {1}Assurance Case",
+  "fr": "Aucun audit de sécurité externe.{0} Ce qui a été vérifié, et ce qui ne l’a pas été, est détaillé ligne par ligne. {1}Dossier d’assurance",
+  "zh": "没有外部安全审计。{0}检查过什么、没检查什么，逐条列出。{1}保证案例"
+ },
+ "Two maintainers, no support contract.{0} Fixes go into the latest release. We aim to reply within one working day. {1}What to expect": {
+  "de": "Zwei Maintainer, kein Supportvertrag.{0} Korrekturen fließen in das neueste Release ein. Wir möchten innerhalb eines Werktags antworten. {1}Was du erwarten kannst",
+  "fr": "Deux mainteneurs, pas de contrat de support.{0} Les correctifs vont dans la dernière version. Nous visons une réponse sous un jour ouvré. {1}À quoi vous attendre",
+  "zh": "两位维护者，没有支持合同。{0}修复进入最新版本。我们力争在一个工作日内回复。{1}可以期待什么"
+ },
+ "Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.": {
+  "de": "Stabilität: 1.x für die lokale Entwicklung. Generierte Dateien sind ein Vertrag; prüfe sie mit flisk config verify. Die Core CLI steht unter MIT und braucht keinen Schlüssel. Premium ist optional.",
+  "fr": "Stabilité : 1.x pour le développement local. Les fichiers générés sont un contrat ; vérifiez-les avec flisk config verify. La CLI principale est sous MIT et ne demande aucune clé. Premium est facultatif.",
+  "zh": "稳定性：1.x 用于本地开发。生成的文件是一种约定，可用 flisk config verify 校验。核心 CLI 采用 MIT 许可，无需密钥。Premium 为可选项。"
+ },
+ "Curious how fast it is? {0}See the measured numbers{1} or {2}share yours ↗": {
+  "de": "Neugierig, wie schnell es ist? {0}Sieh dir die Messwerte an{1} oder {2}teile deine ↗",
+  "fr": "Curieux de sa vitesse ? {0}Voyez les chiffres mesurés{1} ou {2}partagez les vôtres ↗",
+  "zh": "想知道有多快？{0}查看实测数据{1}，或{2}分享你的结果 ↗"
+ },
+ "Honest {0}answers": {
+  "de": "Ehrliche {0}Antworten",
+  "fr": "Réponses {0}honnêtes",
+  "zh": "坦诚的{0}回答"
+ },
+ "The same answers we give in engineering reviews.": {
+  "de": "Dieselben Antworten geben wir in Engineering-Reviews.",
+  "fr": "Les mêmes réponses que nous donnons en revue technique.",
+  "zh": "和我们在工程评审中给出的回答一样。"
+ },
+ "Why not Docker Compose Watch?": {
+  "de": "Warum nicht Docker Compose Watch?",
+  "fr": "Pourquoi pas Docker Compose Watch ?",
+  "zh": "为什么不用 Docker Compose Watch？"
+ },
+ "Compose Watch syncs, rebuilds or restarts on save ({0}Docker docs{1}, verified November 2026). If that is all you need, keep it. An agent can already run {2}; {3} adds MCP tools for machine checks, status, logs and restarts. Flisk can import your Compose file.": {
+  "de": "Compose Watch synchronisiert, baut neu oder startet beim Speichern neu ({0}Docker-Doku{1}, geprüft November 2026). Wenn dir das reicht, bleib dabei. Ein Agent kann schon {2} ausführen; {3} ergänzt MCP-Werkzeuge für Rechnerprüfungen, Status, Logs und Neustarts. Flisk kann deine Compose-Datei importieren.",
+  "fr": "Compose Watch synchronise, reconstruit ou redémarre à l’enregistrement ({0}documentation Docker{1}, vérifié en novembre 2026). Si cela vous suffit, gardez-le. Un agent peut déjà lancer {2} ; {3} ajoute des outils MCP pour les vérifications de la machine, l’état, les logs et les redémarrages. Flisk peut importer votre fichier Compose.",
+  "zh": "Compose Watch 会在保存时同步、重建或重启（{0}Docker 文档{1}，2026 年 11 月核实）。如果这就够了，继续用它。智能体本来就能运行 {2}；{3} 增加了用于机器检查、状态、日志和重启的 MCP 工具。Flisk 可以导入你的 Compose 文件。"
+ },
+ "What does my AI agent see in the logs?": {
+  "de": "Was sieht mein KI-Agent in den Logs?",
+  "fr": "Que voit mon agent IA dans les logs ?",
+  "zh": "我的 AI 智能体在日志里能看到什么？"
+ },
+ "The {0} tool returns recent log lines to your agent on your machine, and Flisk never sends them anywhere: its telemetry is off by default, and is only a weekly count if you say yes. Current releases mask many env values and common key formats, but this is not a full secret scanner. What your agent sends to its model provider is up to the agent.": {
+  "de": "Das Werkzeug {0} gibt deinem Agenten auf deinem Rechner die letzten Logzeilen zurück, und Flisk sendet sie nirgendwohin: Die Telemetrie ist standardmäßig aus und nur eine wöchentliche Zählung, wenn du zustimmst. Aktuelle Releases maskieren viele Umgebungswerte und gängige Schlüsselformate, sind aber kein vollständiger Secret-Scanner. Was dein Agent an seinen Modellanbieter sendet, entscheidet der Agent.",
+  "fr": "L’outil {0} renvoie les dernières lignes de log à votre agent sur votre machine, et Flisk ne les envoie jamais ailleurs : sa télémétrie est désactivée par défaut, et ce n’est qu’un comptage hebdomadaire si vous acceptez. Les versions actuelles masquent de nombreuses variables et les formats de clés courants, mais ce n’est pas un détecteur de secrets complet. Ce que votre agent envoie à son fournisseur de modèle dépend de l’agent.",
+  "zh": "{0} 工具把最近的日志行返回给你电脑上的智能体，Flisk 从不把它们发往任何地方：遥测默认关闭，即使你同意，也只是每周一次计数。当前版本会遮盖许多环境变量值和常见密钥格式，但它不是完整的密钥扫描器。智能体向模型提供商发送什么，由智能体决定。"
+ },
+ "Can I run two projects at once?": {
+  "de": "Kann ich zwei Projekte gleichzeitig laufen lassen?",
+  "fr": "Puis-je lancer deux projets à la fois ?",
+  "zh": "可以同时运行两个项目吗？"
+ },
+ "Usually, for container stacks with different project names: when ports are taken, Flisk moves Traefik, Postgres and the Tilt UI to free ones. Ports you set yourself, including {0}, are not moved. A service run as a local process is not moved, so {1} fails if its port is busy.": {
+  "de": "Bei Container-Stacks mit unterschiedlichen Projektnamen meistens ja: Sind Ports belegt, verlegt Flisk Traefik, Postgres und die Tilt-Oberfläche auf freie. Ports, die du selbst festlegst, auch {0}, werden nicht verlegt. Ein Dienst, der als lokaler Prozess läuft, wird nicht verlegt, daher schlägt {1} fehl, wenn sein Port belegt ist.",
+  "fr": "En général oui, pour des stacks en conteneurs avec des noms de projet différents : quand des ports sont pris, Flisk déplace Traefik, Postgres et l’interface Tilt vers des ports libres. Les ports que vous fixez vous-même, y compris {0}, ne sont pas déplacés. Un service en processus local n’est pas déplacé, donc {1} échoue si son port est occupé.",
+  "zh": "对于项目名不同的容器栈，通常可以：端口被占用时，Flisk 会把 Traefik、Postgres 和 Tilt 界面移到空闲端口。你自己设定的端口（包括 {0}）不会移动。以本地进程运行的服务不会换端口，端口被占时 {1} 会失败。"
+ },
+ "What if my Premium key expires?": {
+  "de": "Was passiert, wenn mein Premium-Schlüssel abläuft?",
+  "fr": "Et si ma clé Premium expire ?",
+  "zh": "Premium 密钥过期了怎么办？"
+ },
+ "still runs the free stack. Premium extras can stop working or be replaced by their free versions when Flisk next regenerates your project.": {
+  "de": "startet weiterhin den kostenlosen Stack. Premium-Extras können aufhören zu funktionieren oder durch ihre kostenlosen Versionen ersetzt werden, wenn Flisk dein Projekt das nächste Mal neu generiert.",
+  "fr": "lance toujours la stack gratuite. Les extras Premium peuvent cesser de fonctionner ou être remplacés par leurs versions gratuites à la prochaine régénération de votre projet par Flisk.",
+  "zh": "仍然会运行免费的栈。下次 Flisk 重新生成项目时，Premium 扩展可能停止工作或被免费版本替换。"
+ },
+ "We need Kubernetes for production": {
+  "de": "Wir brauchen Kubernetes für die Produktion",
+  "fr": "Il nous faut Kubernetes en production",
+  "zh": "我们生产环境需要 Kubernetes"
+ },
+ "Local dev doesn't need to match production. The 14 tiny services were healthy in 4.6s on a 16 GB M1 after images existed. Not a cold boot. Production stays on Helm. {0}Claim details": {
+  "de": "Die lokale Entwicklung muss nicht der Produktion entsprechen. Die 14 winzigen Dienste waren auf einem M1 mit 16 GB in 4,6 s gesund, nachdem die Images vorhanden waren. Kein Kaltstart. Die Produktion bleibt auf Helm. {0}Details zur Aussage",
+  "fr": "Le développement local n’a pas à reproduire la production. Les 14 petits services étaient opérationnels en 4,6 s sur un M1 de 16 Go, images déjà présentes. Ce n’est pas un démarrage à froid. La production reste sur Helm. {0}Détails de l’affirmation",
+  "zh": "本地开发不必与生产一致。在 16 GB 的 M1 上，镜像已存在时，14 个小服务 4.6 秒内全部健康。这不是冷启动。生产环境继续用 Helm。{0}声明详情"
+ },
+ "What about CI/CD?": {
+  "de": "Und CI/CD?",
+  "fr": "Et la CI/CD ?",
+  "zh": "那 CI/CD 呢？"
+ },
+ "Flisk is completely decoupled from your CI. Use it for local development and whatever you want for CI/CD. Nothing to migrate away from later.": {
+  "de": "Flisk ist vollständig von deiner CI entkoppelt. Nutze es für die lokale Entwicklung und für CI/CD, was du willst. Später muss nichts wegmigriert werden.",
+  "fr": "Flisk est totalement découplé de votre CI. Utilisez-le pour le développement local et ce que vous voulez pour la CI/CD. Rien à migrer plus tard.",
+  "zh": "Flisk 与你的 CI 完全解耦。本地开发用它，CI/CD 用你喜欢的任何工具。以后无需迁移。"
+ },
+ "Is {0} services locally realistic?": {
+  "de": "Sind {0} Dienste lokal realistisch?",
+  "fr": "{0} services en local, est-ce réaliste ?",
+  "zh": "本地运行 {0} 个服务现实吗？"
+ },
+ "As a boot test, yes: this generated {0} fixture has {1} small generated services (about 20 lines each) that all became healthy through Traefik in {2} s on a clean CI runner, images built from scratch ({3}the fixture{4}). It is a scale fixture, not a real ERP product. Real services with real dependencies use more memory. Selective startup runs only what you're working on, and golden L1 to L4 layers are reused in rebuilds. The discovery daemon regenerates only what changed. Our daily driver is a {5}-service stack on a {6}; the same engine runs a {7}-service monorepo every day.": {
+  "de": "Als Starttest ja: Diese generierte {0}-Testumgebung hat {1} kleine generierte Dienste (jeweils etwa 20 Zeilen), die alle über Traefik in {2} s auf einem frischen CI-Runner gesund wurden, mit von Grund auf gebauten Images ({3}die Testumgebung{4}). Es ist ein Skalierungstest, kein echtes ERP-Produkt. Echte Dienste mit echten Abhängigkeiten brauchen mehr Speicher. Der selektive Start führt nur aus, woran du arbeitest, und die Golden-Layer L1 bis L4 werden bei Neubauten wiederverwendet. Der Discovery-Daemon generiert nur neu, was sich geändert hat. Unser täglicher Stack hat {5} Dienste auf einem {6}; dieselbe Engine betreibt jeden Tag ein Monorepo mit {7} Diensten.",
+  "fr": "Comme test de démarrage, oui : ce jeu d’essai {0} généré contient {1} petits services (environ 20 lignes chacun), tous devenus opérationnels via Traefik en {2} s sur un runner CI vierge, images construites de zéro ({3}le jeu d’essai{4}). C’est un test de montée en charge, pas un vrai ERP. De vrais services avec de vraies dépendances consomment plus de mémoire. Le démarrage sélectif ne lance que ce sur quoi vous travaillez, et les couches de base L1 à L4 sont réutilisées lors des reconstructions. Le démon de découverte ne régénère que ce qui a changé. Notre quotidien est une stack de {5} services sur un {6} ; le même moteur fait tourner chaque jour un monorepo de {7} services.",
+  "zh": "作为启动测试，是的：这个生成的 {0} 测试项目包含 {1} 个生成的小服务（每个约 20 行），在全新的 CI 运行器上从零构建镜像后，全部在 {2} 秒内通过 Traefik 变为健康（{3}测试项目{4}）。它是规模测试样例，不是真正的 ERP 产品。依赖真实的服务会占用更多内存。选择性启动只运行你正在做的部分，重建时复用 L1 到 L4 基础层。发现守护进程只重新生成改动的部分。我们日常使用的是 {6} 上的 {5} 个服务的栈；同一套引擎每天运行着一个包含 {7} 个服务的单体仓库。"
+ },
+ "Free. {0}Extras for a team": {
+  "de": "Kostenlos. {0}Extras für Teams",
+  "fr": "Gratuit. {0}Des extras pour les équipes",
+  "zh": "免费。{0}团队可选扩展"
+ },
+ "Core stays free, and most teams should stay on free. Premium is a separate key for the paid extras; no key required to run {0}flisk up{1}. {2}See what waiting costs": {
+  "de": "Der Kern bleibt kostenlos, und die meisten Teams sollten dabei bleiben. Premium ist ein separater Schlüssel für die bezahlten Extras; um {0}flisk up{1} auszuführen, ist kein Schlüssel nötig. {2}Was Warten kostet",
+  "fr": "Le cœur reste gratuit, et la plupart des équipes devraient s’en tenir là. Premium est une clé distincte pour les extras payants ; aucune clé n’est requise pour lancer {0}flisk up{1}. {2}Voir ce que coûte l’attente",
+  "zh": "核心永久免费，大多数团队用免费版就够了。Premium 是付费扩展的单独密钥；运行 {0}flisk up{1} 无需任何密钥。{2}看看等待的代价"
+ },
+ "Free": {
+  "de": "Kostenlos",
+  "fr": "Gratuit",
+  "zh": "免费版"
+ },
+ "/ MIT core": {
+  "de": "/ MIT-Kern",
+  "fr": "/ cœur MIT",
+  "zh": "/ MIT 核心"
+ },
+ "The full CLI, MIT-licensed, with no license key required.": {
+  "de": "Die vollständige CLI unter MIT-Lizenz, ohne Lizenzschlüssel.",
+  "fr": "La CLI complète, sous licence MIT, sans clé de licence.",
+  "zh": "完整的 CLI，MIT 许可，无需许可证密钥。"
+ },
+ ", scaffold, Traefik, Postgres, Tilt live update, golden layers": {
+  "de": ", Scaffolding, Traefik, Postgres, Tilt Live Update, Golden-Layer",
+  "fr": ", scaffolding, Traefik, Postgres, mise à jour à chaud avec Tilt, couches de base",
+  "zh": "、脚手架、Traefik、Postgres、Tilt 实时更新、基础层"
+ },
+ "Playwright, C4 and AGENTS.md, if you generate them in your repo": {
+  "de": "Playwright, C4 und AGENTS.md, wenn du sie in deinem Repo generierst",
+  "fr": "Playwright, C4 et AGENTS.md, si vous les générez dans votre dépôt",
+  "zh": "Playwright、C4 和 AGENTS.md（在你的仓库中生成时）"
+ },
+ "No key required to run the core CLI": {
+  "de": "Für die Core CLI ist kein Schlüssel nötig",
+  "fr": "Aucune clé requise pour la CLI principale",
+  "zh": "运行核心 CLI 无需密钥"
+ },
+ "Community support": {
+  "de": "Community-Support",
+  "fr": "Support de la communauté",
+  "zh": "社区支持"
+ },
+ "Start free →": {
+  "de": "Kostenlos starten →",
+  "fr": "Commencer gratuitement →",
+  "zh": "免费开始 →"
+ },
+ "/ dev / month": {
+  "de": "/ Entwickler / Monat",
+  "fr": "/ dév. / mois",
+  "zh": "/ 开发者 / 月"
+ },
+ "Unlocks the paid extras.": {
+  "de": "Schaltet die bezahlten Extras frei.",
+  "fr": "Débloque les extras payants.",
+  "zh": "解锁付费扩展。"
+ },
+ "Everything in Free": {
+  "de": "Alles aus Free",
+  "fr": "Tout ce qui est gratuit",
+  "zh": "包含免费版全部内容"
+ },
+ "Verdaccio private npm registry, DDD scaffold and Sablier idle stop": {
+  "de": "Private npm-Registry mit Verdaccio, DDD-Scaffold und Leerlauf-Stopp mit Sablier",
+  "fr": "Registre npm privé Verdaccio, squelette DDD et mise en veille avec Sablier",
+  "zh": "Verdaccio 私有 npm 仓库、DDD 脚手架和 Sablier 空闲停止"
+ },
+ "Ready-made Playwright, C4 and AGENTS.md implementations, downloaded with your key": {
+  "de": "Fertige Implementierungen für Playwright, C4 und AGENTS.md, mit deinem Schlüssel heruntergeladen",
+  "fr": "Implémentations prêtes de Playwright, C4 et AGENTS.md, téléchargées avec votre clé",
+  "zh": "现成的 Playwright、C4 和 AGENTS.md 实现，凭密钥下载"
+ },
+ "Up to {0} project IDs per license key": {
+  "de": "Bis zu {0} Projekt-IDs pro Lizenzschlüssel",
+  "fr": "Jusqu’à {0} identifiants de projet par clé",
+  "zh": "每个许可证密钥最多 {0} 个项目 ID"
+ },
+ "Onboarding session for your stack": {
+  "de": "Onboarding-Termin für deinen Stack",
+  "fr": "Séance de prise en main pour votre stack",
+  "zh": "针对你的技术栈的上手指导"
+ },
+ "14 days free. No card. No automatic charge. Sign in with GitHub to get your key.": {
+  "de": "14 Tage kostenlos. Keine Karte. Keine automatische Abbuchung. Melde dich mit GitHub an, um deinen Schlüssel zu erhalten.",
+  "fr": "14 jours gratuits. Sans carte. Aucun prélèvement automatique. Connectez-vous avec GitHub pour obtenir votre clé.",
+  "zh": "免费试用 14 天。无需银行卡，不会自动扣费。用 GitHub 登录即可获取密钥。"
+ },
+ "Start 14-day Premium trial": {
+  "de": "14 Tage Premium testen",
+  "fr": "Essayer Premium 14 jours",
+  "zh": "开始 14 天 Premium 试用"
+ },
+ "Your Premium key": {
+  "de": "Dein Premium-Schlüssel",
+  "fr": "Votre clé Premium",
+  "zh": "你的 Premium 密钥"
+ },
+ "Copy the export line": {
+  "de": "Export-Zeile kopieren",
+  "fr": "Copier la ligne export",
+  "zh": "复制 export 命令"
+ },
+ "Run this once in your shell, then {0}flisk up{1}. Keep the key private: it unlocks the paid extras for your team.": {
+  "de": "Führe das einmal in deiner Shell aus, dann {0}flisk up{1}. Halte den Schlüssel geheim: Er schaltet die bezahlten Extras für dein Team frei.",
+  "fr": "Exécutez ceci une fois dans votre shell, puis {0}flisk up{1}. Gardez la clé secrète : elle débloque les extras payants pour votre équipe.",
+  "zh": "在终端中运行一次，然后 {0}flisk up{1}。请保管好密钥：它为你的团队解锁付费扩展。"
+ },
+ "Already know you want to pay? {0}Request a paid license": {
+  "de": "Du weißt schon, dass du zahlen willst? {0}Bezahlte Lizenz anfragen",
+  "fr": "Vous savez déjà que vous voulez payer ? {0}Demander une licence payante",
+  "zh": "已经决定付费？{0}申请付费许可证"
+ },
+ "How ${0} compares": {
+  "de": "Wie sich ${0} vergleicht",
+  "fr": "Ce que valent ${0}",
+  "zh": "${0} 值在哪里"
+ },
+ "Free core vs Docker Compose": {
+  "de": "Kostenloser Kern und Docker Compose",
+  "fr": "Cœur gratuit et Docker Compose",
+  "zh": "免费核心与 Docker Compose"
+ },
+ "Both cost nothing. If Compose already does what you need, keep it. Flisk's MIT core can import your Compose file and adds scaffolding, Traefik routing, Postgres, Tilt live update and golden layers.": {
+  "de": "Beides kostet nichts. Wenn Compose schon kann, was du brauchst, bleib dabei. Der MIT-Kern von Flisk kann deine Compose-Datei importieren und ergänzt Scaffolding, Traefik-Routing, Postgres, Tilt Live Update und Golden-Layer.",
+  "fr": "Les deux sont gratuits. Si Compose fait déjà ce qu’il vous faut, gardez-le. Le cœur MIT de Flisk peut importer votre fichier Compose et ajoute le scaffolding, le routage Traefik, Postgres, la mise à jour à chaud avec Tilt et les couches de base.",
+  "zh": "两者都免费。如果 Compose 已经满足需要，继续用它。Flisk 的 MIT 核心可以导入你的 Compose 文件，并增加脚手架、Traefik 路由、Postgres、Tilt 实时更新和基础层。"
+ },
+ "What ${0} adds": {
+  "de": "Was ${0} zusätzlich bringt",
+  "fr": "Ce qu’ajoutent ${0}",
+  "zh": "${0} 多给了什么"
+ },
+ "The extras on the Premium card, for up to {0} project IDs per key.": {
+  "de": "Die Extras auf der Premium-Karte, für bis zu {0} Projekt-IDs pro Schlüssel.",
+  "fr": "Les extras de l’offre Premium, pour {0} identifiants de projet au plus par clé.",
+  "zh": "Premium 卡片上的扩展，每个密钥最多 {0} 个项目 ID。"
+ },
+ "Flisk's core is free and MIT, and stays that way.{0} Sponsors pay for the work behind it: releases, the demo that must always run, and answers to your issues.": {
+  "de": "Der Kern von Flisk ist kostenlos und unter MIT, und das bleibt so.{0} Sponsoren bezahlen die Arbeit dahinter: Releases, die Demo, die immer laufen muss, und Antworten auf deine Issues.",
+  "fr": "Le cœur de Flisk est gratuit et sous MIT, et le restera.{0} Les sponsors financent le travail derrière : les versions, la démo qui doit toujours marcher et les réponses à vos issues.",
+  "zh": "Flisk 的核心免费且采用 MIT 许可，并将一直如此。{0}赞助者为背后的工作买单：版本发布、必须始终可用的演示，以及对你的 issue 的回复。"
+ },
+ "Sponsor Flisk on GitHub": {
+  "de": "Flisk auf GitHub sponsern",
+  "fr": "Sponsoriser Flisk sur GitHub",
+  "zh": "在 GitHub 上赞助 Flisk"
+ },
+ "Get your{0}Premium license.": {
+  "de": "Hol dir deine{0}Premium-Lizenz.",
+  "fr": "Obtenez votre{0}licence Premium.",
+  "zh": "获取你的{0}Premium 许可证。"
+ },
+ "Core stays free. Premium is a separate key for the paid extras; no key required to run {0}flisk up": {
+  "de": "Der Kern bleibt kostenlos. Premium ist ein separater Schlüssel für die bezahlten Extras; kein Schlüssel nötig für {0}flisk up",
+  "fr": "Le cœur reste gratuit. Premium est une clé distincte pour les extras payants ; aucune clé requise pour lancer {0}flisk up",
+  "zh": "核心永久免费。Premium 是付费扩展的单独密钥；无需密钥即可运行 {0}flisk up"
+ },
+ "Request a license": {
+  "de": "Lizenz anfragen",
+  "fr": "Demander une licence",
+  "zh": "申请许可证"
+ },
+ "Your email {0}(required: it's the only way we can send your key or reply)": {
+  "de": "Deine E-Mail {0}(erforderlich: nur so können wir dir den Schlüssel schicken oder antworten)",
+  "fr": "Votre e-mail {0}(obligatoire : c’est le seul moyen de vous envoyer votre clé ou de répondre)",
+  "zh": "你的邮箱{0}（必填：这是我们发送密钥或回复你的唯一方式）"
+ },
+ "you@company.com": {
+  "de": "du@firma.de",
+  "fr": "vous@entreprise.fr",
+  "zh": "you@company.com"
+ },
+ "Which license do you want?": {
+  "de": "Welche Lizenz möchtest du?",
+  "fr": "Quelle licence voulez-vous ?",
+  "zh": "你想要哪种许可证？"
+ },
+ "Premium, ${0}/dev/mo": {
+  "de": "Premium, ${0}/Entwickler/Monat",
+  "fr": "Premium, ${0}/dév./mois",
+  "zh": "Premium，${0}/开发者/月"
+ },
+ "Which features interest you?": {
+  "de": "Welche Funktionen interessieren dich?",
+  "fr": "Quelles fonctions vous intéressent ?",
+  "zh": "你对哪些功能感兴趣？"
+ },
+ "Local service development": {
+  "de": "Lokale Service-Entwicklung",
+  "fr": "Développement local de services",
+  "zh": "本地服务开发"
+ },
+ "services": {
+  "de": "Dienste",
+  "fr": "services",
+  "zh": "个服务"
+ },
+ "Request my license →": {
+  "de": "Meine Lizenz anfragen →",
+  "fr": "Demander ma licence →",
+  "zh": "提交许可证申请 →"
+ },
+ "Free needs no license key: install and run {0}flisk up{1}. Premium requests are submitted directly, no mail client needed, no spam, unsubscribe anytime.": {
+  "de": "Die kostenlose Version braucht keinen Lizenzschlüssel: installieren und {0}flisk up{1} ausführen. Premium-Anfragen werden direkt übermittelt, ohne E-Mail-Programm, ohne Spam, jederzeit abbestellbar.",
+  "fr": "La version gratuite n’a pas besoin de clé : installez et lancez {0}flisk up{1}. Les demandes Premium sont envoyées directement, sans client de messagerie, sans spam, désinscription à tout moment.",
+  "zh": "免费版无需许可证密钥：安装后运行 {0}flisk up{1} 即可。Premium 申请直接提交，无需邮件客户端，没有垃圾邮件，可随时退订。"
+ },
+ "Request received. We'll follow up by email. Thanks for your interest in Flisk!": {
+  "de": "Anfrage erhalten. Wir melden uns per E-Mail. Danke für dein Interesse an Flisk!",
+  "fr": "Demande reçue. Nous vous répondrons par e-mail. Merci de votre intérêt pour Flisk !",
+  "zh": "已收到申请。我们会通过邮件跟进。感谢关注 Flisk！"
+ },
+ "Couldn't reach our server. {0}Click here to email us{1}, or": {
+  "de": "Unser Server war nicht erreichbar. {0}Hier klicken, um uns eine E-Mail zu schreiben{1}, oder",
+  "fr": "Impossible de joindre notre serveur. {0}Cliquez ici pour nous écrire{1}, ou",
+  "zh": "无法连接服务器。{0}点此给我们发邮件{1}，或"
+ },
+ "copy the message": {
+  "de": "die Nachricht kopieren",
+  "fr": "copiez le message",
+  "zh": "复制这段内容"
+ },
+ "One command.{0}{1}Your whole app.": {
+  "de": "Ein Befehl.{0}{1}Deine ganze App.",
+  "fr": "Une commande.{0}{1}Toute votre application.",
+  "zh": "一条命令。{0}{1}整个应用。"
+ },
+ "Flisk CLI on PeerPush": {
+  "de": "Flisk CLI auf PeerPush",
+  "fr": "Flisk CLI sur PeerPush",
+  "zh": "PeerPush 上的 Flisk CLI"
+ },
+ "Run the Flisk demo": {
+  "de": "Die Flisk-Demo starten",
+  "fr": "Lancer la démo Flisk",
+  "zh": "运行 Flisk 演示"
+ },
+ "Try it first. No signup, no global install.": {
+  "de": "Erst ausprobieren. Ohne Anmeldung, ohne globale Installation.",
+  "fr": "Essayez d’abord. Sans inscription ni installation globale.",
+  "zh": "先试一试。无需注册，无需全局安装。"
+ },
+ "Copy the Flisk demo command": {
+  "de": "Befehl für die Flisk-Demo kopieren",
+  "fr": "Copier la commande de la démo Flisk",
+  "zh": "复制 Flisk 演示命令"
+ },
+ "Needs Node.js {0}.{1} {2}Or try it in your browser": {
+  "de": "Braucht Node.js {0}.{1} {2}Oder im Browser ausprobieren",
+  "fr": "Nécessite Node.js {0}.{1} {2}Ou essayez dans votre navigateur",
+  "zh": "需要 Node.js {0}。{1}{2}或在浏览器里试用"
+ },
+ "Needs only Node.js {0}{1} {2}No terminal? Take the browser tour": {
+  "de": "Braucht nur Node.js {0}{1} {2}Kein Terminal? Mach die Tour im Browser",
+  "fr": "Nécessite seulement Node.js {0}{1} {2}Pas de terminal ? Faites la visite dans le navigateur",
+  "zh": "只需 Node.js {0}{1} {2}没有终端？在浏览器里逛一圈"
+ },
+ "MIT. Telemetry is off unless you say yes. Releases are signed with Sigstore. {0}Check one yourself": {
+  "de": "MIT. Telemetrie ist aus, außer du stimmst zu. Releases sind mit Sigstore signiert. {0}Prüf selbst eines",
+  "fr": "MIT. La télémétrie est désactivée sauf accord de votre part. Les versions sont signées avec Sigstore. {0}Vérifiez-en une vous-même",
+  "zh": "MIT 许可。除非你同意，遥测保持关闭。版本用 Sigstore 签名。{0}自己验证一个"
+ },
+ "Copied. Paste it in a terminal, then {0}run your own app": {
+  "de": "Kopiert. Füge es in ein Terminal ein und {0}starte dann deine eigene App",
+  "fr": "Copié. Collez-le dans un terminal, puis {0}lancez votre propre application",
+  "zh": "已复制。粘贴到终端运行，然后{0}运行你自己的应用"
+ },
+ "Copy these commands": {
+  "de": "Diese Befehle kopieren",
+  "fr": "Copier ces commandes",
+  "zh": "复制这些命令"
+ },
+ "Website": {
+  "de": "Website",
+  "fr": "Site web",
+  "zh": "网站"
+ },
+ "AI agent": {
+  "de": "KI-Agent",
+  "fr": "Agent IA",
+  "zh": "AI 智能体"
+ },
+ "MCP server": {
+  "de": "MCP-Server",
+  "fr": "Serveur MCP",
+  "zh": "MCP 服务器"
+ },
+ "Database": {
+  "de": "Datenbank",
+  "fr": "Base de données",
+  "zh": "数据库"
+ },
+ "Queue": {
+  "de": "Warteschlange",
+  "fr": "File d’attente",
+  "zh": "队列"
+ },
+ "Storage": {
+  "de": "Speicher",
+  "fr": "Stockage",
+  "zh": "存储"
+ },
+ "Local model": {
+  "de": "Lokales Modell",
+  "fr": "Modèle local",
+  "zh": "本地模型"
+ },
+ "Worker": {
+  "de": "Worker",
+  "fr": "Worker",
+  "zh": "后台任务"
+ },
+ "Websites": {
+  "de": "Websites",
+  "fr": "Sites web",
+  "zh": "网站"
+ },
+ "web frameworks": {
+  "de": "Web-Frameworks",
+  "fr": "frameworks web",
+  "zh": "个 Web 框架"
+ },
+ "API frameworks": {
+  "de": "API-Frameworks",
+  "fr": "frameworks d’API",
+  "zh": "个 API 框架"
+ },
+ "Data and AI": {
+  "de": "Daten und KI",
+  "fr": "Données et IA",
+  "zh": "数据与 AI"
+ },
+ "Languages": {
+  "de": "Sprachen",
+  "fr": "Langages",
+  "zh": "语言"
+ },
+ "languages": {
+  "de": "Sprachen",
+  "fr": "langages",
+  "zh": "种语言"
+ },
+ "Look": {
+  "de": "Ansehen",
+  "fr": "Observer",
+  "zh": "查看"
+ },
+ "these only read": {
+  "de": "diese lesen nur",
+  "fr": "ceux-ci ne font que lire",
+  "zh": "只读"
+ },
+ "Run": {
+  "de": "Ausführen",
+  "fr": "Exécuter",
+  "zh": "运行"
+ },
+ "start, stop, restart": {
+  "de": "starten, stoppen, neu starten",
+  "fr": "démarrer, arrêter, redémarrer",
+  "zh": "启动、停止、重启"
+ },
+ "Build": {
+  "de": "Bauen",
+  "fr": "Construire",
+  "zh": "构建"
+ },
+ "these write files in your project": {
+  "de": "diese schreiben Dateien in dein Projekt",
+  "fr": "ceux-ci écrivent des fichiers dans votre projet",
+  "zh": "会向项目写入文件"
+ },
+ "Restaurant": {
+  "de": "Restaurant",
+  "fr": "Restaurant",
+  "zh": "餐厅"
+ },
+ "bookings, kitchen and dining room": {
+  "de": "Reservierungen, Küche und Gastraum",
+  "fr": "réservations, cuisine et salle",
+  "zh": "订位、后厨和大堂"
+ },
+ "Subscription app": {
+  "de": "Abo-App",
+  "fr": "Application à abonnement",
+  "zh": "订阅应用"
+ },
+ "customer page and a payment button": {
+  "de": "Kundenseite und Bezahlknopf",
+  "fr": "page client et bouton de paiement",
+  "zh": "客户页面和支付按钮"
+ },
+ "Online shop": {
+  "de": "Onlineshop",
+  "fr": "Boutique en ligne",
+  "zh": "网店"
+ },
+ "shop front with a catalogue": {
+  "de": "Schaufenster mit Katalog",
+  "fr": "vitrine avec catalogue",
+  "zh": "带商品目录的店面"
+ },
+ "AI researcher": {
+  "de": "KI-Rechercheur",
+  "fr": "Chercheur IA",
+  "zh": "AI 研究员"
+ },
+ "plans, looks up, writes, checks": {
+  "de": "plant, recherchiert, schreibt, prüft",
+  "fr": "planifie, cherche, rédige, vérifie",
+  "zh": "规划、查资料、写作、核对"
+ },
+ "Company back office": {
+  "de": "Firmen-Backoffice",
+  "fr": "Back-office d’entreprise",
+  "zh": "企业后台"
+ },
+ "100 small services at once": {
+  "de": "100 kleine Dienste auf einmal",
+  "fr": "100 petits services à la fois",
+  "zh": "一次运行 100 个小服务"
+ },
+ "Sign-up and log-in": {
+  "de": "Registrierung und Anmeldung",
+  "fr": "Inscription et connexion",
+  "zh": "注册与登录"
+ },
+ "accounts and who may do what": {
+  "de": "Konten und wer was darf",
+  "fr": "comptes et droits d’accès",
+  "zh": "账户与权限"
+ },
+ "AI team": {
+  "de": "KI-Team",
+  "fr": "Équipe d’IA",
+  "zh": "AI 团队"
+ },
+ "one splits a goal, three do it": {
+  "de": "einer teilt das Ziel auf, drei erledigen es",
+  "fr": "un découpe l’objectif, trois l’exécutent",
+  "zh": "一个拆分目标，三个执行"
+ },
+ "Next.js and Postgres": {
+  "de": "Next.js und Postgres",
+  "fr": "Next.js et Postgres",
+  "zh": "Next.js 与 Postgres"
+ },
+ "website, API and a filled table": {
+  "de": "Website, API und eine gefüllte Tabelle",
+  "fr": "site web, API et une table remplie",
+  "zh": "网站、API 和一张有数据的表"
+ },
+ "Order tracker": {
+  "de": "Bestell-Tracker",
+  "fr": "Suivi de commandes",
+  "zh": "订单跟踪"
+ },
+ "saves orders, works in the background": {
+  "de": "speichert Bestellungen, arbeitet im Hintergrund",
+  "fr": "enregistre les commandes, travaille en arrière-plan",
+  "zh": "保存订单，后台处理"
+ },
+ "Developer portal": {
+  "de": "Entwicklerportal",
+  "fr": "Portail développeur",
+  "zh": "开发者门户"
+ },
+ "GitHub sign-in and access keys": {
+  "de": "GitHub-Anmeldung und Zugriffsschlüssel",
+  "fr": "connexion GitHub et clés d’accès",
+  "zh": "GitHub 登录和访问密钥"
+ },
+ "Start": {
+  "de": "Starten",
+  "fr": "Démarrer",
+  "zh": "启动"
+ },
+ "your whole app from what you already have.": {
+  "de": "deine ganze App aus dem, was du schon hast.",
+  "fr": "toute votre application à partir de ce que vous avez déjà.",
+  "zh": "用你现有的东西启动整个应用。"
+ },
+ "A plain Compose app answered %COMPOSE_IMPORT_TIME% after <code>flisk import</code> on a clean CI runner.": {
+  "de": "Eine einfache Compose-App antwortete %COMPOSE_IMPORT_TIME% nach <code>flisk import</code> auf einem frischen CI-Runner.",
+  "fr": "Une application Compose simple a répondu %COMPOSE_IMPORT_TIME% après <code>flisk import</code> sur un runner CI vierge.",
+  "zh": "在全新的 CI 运行器上，一个普通 Compose 应用在 <code>flisk import</code> 后 %COMPOSE_IMPORT_TIME% 给出响应。"
+ },
+ "How this was measured": {
+  "de": "So wurde gemessen",
+  "fr": "Comment la mesure a été faite",
+  "zh": "测量方法"
+ },
+ "Compose import": {
+  "de": "Compose-Import",
+  "fr": "Import Compose",
+  "zh": "导入 Compose"
+ },
+ "Flisk reads your Compose file. Every service keeps its ports, names and env values.": {
+  "de": "Flisk liest deine Compose-Datei. Jeder Dienst behält Ports, Namen und Umgebungswerte.",
+  "fr": "Flisk lit votre fichier Compose. Chaque service garde ses ports, ses noms et ses variables.",
+  "zh": "Flisk 读取你的 Compose 文件。每个服务保留端口、名称和环境变量。"
+ },
+ "Plain commands": {
+  "de": "Einfache Befehle",
+  "fr": "Commandes simples",
+  "zh": "普通命令"
+ },
+ "A service that declares a command runs as a local process. Your app's own runtime is all it needs.": {
+  "de": "Ein Dienst, der einen Befehl angibt, läuft als lokaler Prozess. Mehr als die Laufzeit deiner App braucht er nicht.",
+  "fr": "Un service qui déclare une commande tourne en processus local. Le runtime de votre application suffit.",
+  "zh": "声明了命令的服务以本地进程运行，只需要应用自身的运行时。"
+ },
+ "Wait for healthy": {
+  "de": "Warten, bis alles läuft",
+  "fr": "Attendre que tout soit prêt",
+  "zh": "等待健康"
+ },
+ "The wait flag returns once the stack is healthy, so the next step never runs against a half-started app.": {
+  "de": "Mit dem wait-Flag kehrt der Befehl erst zurück, wenn der Stack gesund ist. So läuft der nächste Schritt nie gegen eine halb gestartete App.",
+  "fr": "L’option wait rend la main quand la stack est prête : l’étape suivante ne vise jamais une application à moitié démarrée.",
+  "zh": "加上 wait 参数后，栈健康了命令才返回，下一步不会打到启动了一半的应用上。"
+ },
+ "Agent setup": {
+  "de": "Agent einrichten",
+  "fr": "Configuration de l’agent",
+  "zh": "配置智能体"
+ },
+ "One command gives Claude Code, Cursor or Codex an MCP server, skills and an AGENTS.md.": {
+  "de": "Ein Befehl gibt Claude Code, Cursor oder Codex einen MCP-Server, Skills und eine AGENTS.md.",
+  "fr": "Une commande donne à Claude Code, Cursor ou Codex un serveur MCP, des skills et un AGENTS.md.",
+  "zh": "一条命令为 Claude Code、Cursor 或 Codex 配好 MCP 服务器、技能和 AGENTS.md。"
+ },
+ "Check": {
+  "de": "Prüfen",
+  "fr": "Vérifier",
+  "zh": "检查"
+ },
+ "what is running, and why it is not.": {
+  "de": "was läuft, und warum etwas nicht läuft.",
+  "fr": "ce qui tourne, et pourquoi le reste ne tourne pas.",
+  "zh": "什么在运行，什么没运行以及为什么。"
+ },
+ "In one recorded agent run on a two-service app, <code>status</code> showed both services unhealthy and <code>logs</code> named the cause, <code>DATABASE_URL is not set</code>.": {
+  "de": "In einem aufgezeichneten Agentenlauf mit zwei Diensten zeigte <code>status</code> beide als nicht gesund, und <code>logs</code> nannte die Ursache: <code>DATABASE_URL is not set</code>.",
+  "fr": "Lors d’une exécution d’agent enregistrée sur une application à deux services, <code>status</code> a montré les deux en échec et <code>logs</code> a nommé la cause : <code>DATABASE_URL is not set</code>.",
+  "zh": "在一次录制的智能体运行中（双服务应用），<code>status</code> 显示两个服务都不健康，<code>logs</code> 指出原因：<code>DATABASE_URL is not set</code>。"
+ },
+ "Read the run": {
+  "de": "Den Lauf ansehen",
+  "fr": "Lire l’exécution",
+  "zh": "查看运行记录"
+ },
+ "The machine": {
+  "de": "Der Rechner",
+  "fr": "La machine",
+  "zh": "本机"
+ },
+ "Doctor checks your machine first and ranks failing checks by what blocks you most.": {
+  "de": "Doctor prüft zuerst deinen Rechner und sortiert Fehler danach, was dich am meisten blockiert.",
+  "fr": "Doctor vérifie d’abord votre machine et classe les échecs selon ce qui vous bloque le plus.",
+  "zh": "doctor 先检查你的电脑，并按阻碍程度排列失败项。"
+ },
+ "Service health": {
+  "de": "Zustand der Dienste",
+  "fr": "Santé des services",
+  "zh": "服务健康"
+ },
+ "In a big project, see only the services that are failing or still starting.": {
+  "de": "In großen Projekten siehst du nur die Dienste, die fehlschlagen oder noch starten.",
+  "fr": "Dans un gros projet, voyez seulement les services en échec ou encore en démarrage.",
+  "zh": "大项目中只看失败或仍在启动的服务。"
+ },
+ "Logs": {
+  "de": "Logs",
+  "fr": "Logs",
+  "zh": "日志"
+ },
+ "Read the recent logs of the services in trouble, and skip the rest.": {
+  "de": "Lies die neuesten Logs der Dienste mit Problemen und überspring den Rest.",
+  "fr": "Lisez les derniers logs des services en difficulté et ignorez le reste.",
+  "zh": "只读有问题的服务的最新日志。"
+ },
+ "Generated files": {
+  "de": "Generierte Dateien",
+  "fr": "Fichiers générés",
+  "zh": "生成的文件"
+ },
+ "Confirm the generated files still match your manifests.": {
+  "de": "Prüfe, ob die generierten Dateien noch zu deinen Manifesten passen.",
+  "fr": "Vérifiez que les fichiers générés correspondent toujours à vos manifestes.",
+  "zh": "确认生成的文件仍与清单一致。"
+ },
+ "Fix": {
+  "de": "Reparieren",
+  "fr": "Réparer",
+  "zh": "修复"
+ },
+ "it without leaving the loop.": {
+  "de": "und zwar ohne die Schleife zu verlassen.",
+  "fr": "sans sortir de la boucle.",
+  "zh": "无需跳出循环。"
+ },
+ "In that same run, the agent fixed the code, restarted the stack with <code>down</code> and <code>up</code>, and <code>status</code> showed both services ready.": {
+  "de": "Im selben Lauf hat der Agent den Code repariert, den Stack mit <code>down</code> und <code>up</code> neu gestartet, und <code>status</code> zeigte beide Dienste als bereit.",
+  "fr": "Dans la même exécution, l’agent a corrigé le code, redémarré la stack avec <code>down</code> et <code>up</code>, et <code>status</code> a montré les deux services prêts.",
+  "zh": "在同一次运行中，智能体修好代码，用 <code>down</code> 和 <code>up</code> 重启，<code>status</code> 显示两个服务都已就绪。"
+ },
+ "Agent tools": {
+  "de": "Agenten-Werkzeuge",
+  "fr": "Outils de l’agent",
+  "zh": "智能体工具"
+ },
+ "Your agent calls these as MCP tools, so it can act on what it reads without you relaying errors.": {
+  "de": "Dein Agent ruft diese als MCP-Werkzeuge auf und kann handeln, ohne dass du Fehler weiterreichen musst.",
+  "fr": "Votre agent les appelle comme outils MCP et agit sur ce qu’il lit, sans que vous relayiez les erreurs.",
+  "zh": "智能体以 MCP 工具调用它们，直接根据读到的内容行动，不需要你转述错误。"
+ },
+ "Restart one service": {
+  "de": "Einen Dienst neu starten",
+  "fr": "Redémarrer un service",
+  "zh": "重启单个服务"
+ },
+ "On the Docker and Tilt path, restart a single service and leave the others running.": {
+  "de": "Mit Docker und Tilt startest du einen einzelnen Dienst neu, während die anderen weiterlaufen.",
+  "fr": "Avec Docker et Tilt, redémarrez un seul service et laissez tourner les autres.",
+  "zh": "使用 Docker 和 Tilt 时，只重启一个服务，其他继续运行。"
+ },
+ "Plain processes": {
+  "de": "Einfache Prozesse",
+  "fr": "Processus simples",
+  "zh": "普通进程"
+ },
+ "Local processes do not reload on save. Stop and start the stack to pick up a change.": {
+  "de": "Lokale Prozesse laden beim Speichern nicht neu. Stoppe und starte den Stack, um eine Änderung zu übernehmen.",
+  "fr": "Les processus locaux ne se rechargent pas. Arrêtez et relancez la stack pour prendre un changement.",
+  "zh": "本地进程保存后不会重载。停止再启动栈即可生效。"
+ },
+ "Update on save": {
+  "de": "Aktualisieren beim Speichern",
+  "fr": "Mise à jour à l’enregistrement",
+  "zh": "保存即更新"
+ },
+ "On the Docker and Tilt path, containers update when you save a file.": {
+  "de": "Mit Docker und Tilt aktualisieren sich Container, sobald du eine Datei speicherst.",
+  "fr": "Avec Docker et Tilt, les conteneurs se mettent à jour quand vous enregistrez un fichier.",
+  "zh": "使用 Docker 和 Tilt 时，保存文件即更新容器。"
+ },
+ "Booting 5 to 100 example services": {
+  "de": "Start von 5 bis 100 Beispieldiensten",
+  "fr": "Démarrage de 5 à 100 services d’exemple",
+  "zh": "启动 5 到 100 个示例服务"
+ },
+ "stopped": {
+  "de": "gestoppt",
+  "fr": "arrêté",
+  "zh": "已停止"
+ },
+ "starting": {
+  "de": "startet",
+  "fr": "démarrage",
+  "zh": "启动中"
+ },
+ "failing": {
+  "de": "Fehler",
+  "fr": "en échec",
+  "zh": "出错"
+ },
+ "You": {
+  "de": "Du",
+  "fr": "Vous",
+  "zh": "你"
+ },
+ "Your agent": {
+  "de": "Dein Agent",
+  "fr": "Votre agent",
+  "zh": "你的智能体"
+ },
+ "or your agent": {
+  "de": "oder dein Agent",
+  "fr": "ou votre agent",
+  "zh": "或你的智能体"
+ },
+ "starts every part": {
+  "de": "startet jeden Teil",
+  "fr": "démarre chaque élément",
+  "zh": "启动所有部件"
+ },
+ "reads the log, fixes the cause and restarts": {
+  "de": "liest das Log, behebt die Ursache und startet neu:",
+  "fr": "lit le log, corrige la cause et redémarre",
+  "zh": "读日志、修复原因并重启"
+ },
+ "in this example. Tap a part to break it.": {
+  "de": "in diesem Beispiel. Tippe auf einen Teil, um ihn kaputtzumachen.",
+  "fr": "dans cet exemple. Touchez un élément pour le casser.",
+  "zh": "（示例）。点一个部件，让它出错。"
+ },
+ "of {0} ready": {
+  "de": "von {0} bereit",
+  "fr": "sur {0} prêts",
+  "zh": "/ {0} 已就绪"
+ },
+ "{0} of {0} ready": {
+  "de": "{0} von {0} bereit",
+  "fr": "{0} sur {0} prêts",
+  "zh": "{0} / {0} 已就绪"
+ },
+ "Copied": {
+  "de": "Kopiert",
+  "fr": "Copié",
+  "zh": "已复制"
+ },
+ "Copied to clipboard.": {
+  "de": "In die Zwischenablage kopiert.",
+  "fr": "Copié dans le presse-papiers.",
+  "zh": "已复制到剪贴板。"
+ },
+ "Could not copy automatically. Select and copy the command above.": {
+  "de": "Automatisches Kopieren ging nicht. Markiere den Befehl oben und kopiere ihn.",
+  "fr": "Copie automatique impossible. Sélectionnez la commande ci-dessus et copiez-la.",
+  "zh": "无法自动复制。请选中上面的命令手动复制。"
+ },
+ "Now save one line": {
+  "de": "Jetzt eine Zeile speichern",
+  "fr": "Enregistrez maintenant une ligne",
+  "zh": "现在保存一行"
+ },
+ "your compose app": {
+  "de": "deine Compose-App",
+  "fr": "votre application Compose",
+  "zh": "你的 Compose 应用"
+ },
+ "a broken app": {
+  "de": "eine kaputte App",
+  "fr": "une application en panne",
+  "zh": "一个出错的应用"
+ },
+ "Check the machine": {
+  "de": "Rechner prüfen",
+  "fr": "Vérifier la machine",
+  "zh": "检查电脑"
+ },
+ "Start the stack": {
+  "de": "Stack starten",
+  "fr": "Démarrer la stack",
+  "zh": "启动栈"
+ },
+ "Read the health": {
+  "de": "Zustand lesen",
+  "fr": "Lire l’état",
+  "zh": "查看健康状态"
+ },
+ "Read the logs": {
+  "de": "Logs lesen",
+  "fr": "Lire les logs",
+  "zh": "查看日志"
+ },
+ "Fix it and restart": {
+  "de": "Reparieren und neu starten",
+  "fr": "Corriger et redémarrer",
+  "zh": "修复并重启"
+ },
+ "Check it again": {
+  "de": "Nochmal prüfen",
+  "fr": "Vérifier à nouveau",
+  "zh": "再检查一次"
+ },
+ "Getting your key…": {
+  "de": "Dein Schlüssel wird geholt…",
+  "fr": "Récupération de votre clé…",
+  "zh": "正在获取密钥…"
+ },
+ "Could not issue a key right now. Request a paid license below, or try again shortly.": {
+  "de": "Gerade konnte kein Schlüssel ausgestellt werden. Frag unten eine bezahlte Lizenz an oder versuch es gleich noch einmal.",
+  "fr": "Impossible de délivrer une clé pour le moment. Demandez une licence payante ci-dessous ou réessayez bientôt.",
+  "zh": "暂时无法发放密钥。请在下方申请付费许可证，或稍后再试。"
+ },
+ "Could not reach the key service. Try again shortly.": {
+  "de": "Der Schlüsseldienst war nicht erreichbar. Versuch es gleich noch einmal.",
+  "fr": "Service de clés injoignable. Réessayez bientôt.",
+  "zh": "无法连接密钥服务。请稍后再试。"
+ },
+ "Please enter your email - we have no other way to send a key or a reply back to you.": {
+  "de": "Bitte gib deine E-Mail an. Nur so können wir dir einen Schlüssel oder eine Antwort schicken.",
+  "fr": "Indiquez votre e-mail : c’est le seul moyen de vous envoyer une clé ou une réponse.",
+  "zh": "请输入邮箱：否则我们无法发送密钥或回复你。"
+ },
+ "Sending your request…": {
+  "de": "Anfrage wird gesendet…",
+  "fr": "Envoi de votre demande…",
+  "zh": "正在提交申请…"
+ },
+ "Too many requests - try again shortly.": {
+  "de": "Zu viele Anfragen. Versuch es gleich noch einmal.",
+  "fr": "Trop de demandes. Réessayez bientôt.",
+  "zh": "请求过多，请稍后再试。"
+ },
+ "Request prepared ↓": {
+  "de": "Anfrage vorbereitet ↓",
+  "fr": "Demande préparée ↓",
+  "zh": "申请内容已备好 ↓"
+ },
+ "Copied!": {
+  "de": "Kopiert!",
+  "fr": "Copié !",
+  "zh": "已复制！"
+ },
+ "Couldn't copy - select the message manually": {
+  "de": "Kopieren ging nicht. Markiere die Nachricht von Hand.",
+  "fr": "Copie impossible. Sélectionnez le message à la main.",
+  "zh": "无法复制，请手动选中内容"
+ }
+}

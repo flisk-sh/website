@@ -184,14 +184,14 @@ function initCopyButtons() {
         document.body.removeChild(field);
       }
       if (copied) {
-        if (label) label.textContent = 'Copied';
-        if (status) status.textContent = 'Copied to clipboard.';
+        if (label) label.textContent = ((window.fliskWords && window.fliskWords['Copied']) || 'Copied');
+        if (status) status.textContent = ((window.fliskWords && window.fliskWords['Copied to clipboard.']) || 'Copied to clipboard.');
         if (next) next.hidden = false;
       } else if (status) {
-        status.textContent = 'Could not copy automatically. Select and copy the command above.';
+        status.textContent = ((window.fliskWords && window.fliskWords['Could not copy automatically. Select and copy the command above.']) || 'Could not copy automatically. Select and copy the command above.');
       }
       window.setTimeout(() => {
-        if (label) label.textContent = 'Copy';
+        if (label) label.textContent = ((window.fliskWords && window.fliskWords['Copy']) || 'Copy');
       }, 1800);
     });
 

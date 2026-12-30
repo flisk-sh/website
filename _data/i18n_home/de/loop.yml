@@ -1,0 +1,93 @@
+# Homepage "Start it. Check it. Fix it." section. Every command here exists in the CLI (cli/src/commands in flisk-sh/flisk-cli).
+# Keep the limits honest (POSITIONING.md, Known gaps): resource restart needs Docker and Tilt, and plain processes do not reload on save.
+# %COMPOSE_IMPORT_TIME% is filled from _data/flisk.yml, where the number and its source live.
+rows:
+  - id: start
+    verb: "Starten"
+    title: "deine ganze App aus dem, was du schon hast."
+    proof: "Eine einfache Compose-App antwortete %COMPOSE_IMPORT_TIME% nach <code>flisk import</code> auf einem frischen CI-Runner."
+    link_text: "So wurde gemessen"
+    link_href: /docs/claims/#compose-import
+    features:
+      - id: compose
+        tab: "Compose-Import"
+        text: "Flisk liest deine Compose-Datei. Jeder Dienst behält Ports, Namen und Umgebungswerte."
+        code: |-
+          $ flisk import .
+          $ flisk up --wait
+      - id: plain
+        tab: "Einfache Befehle"
+        text: "Ein Dienst, der einen Befehl angibt, läuft als lokaler Prozess. Mehr als die Laufzeit deiner App braucht er nicht."
+        code: |-
+          {
+            "appName": "api",
+            "command": "node server.js",
+            "port": 4000,
+            "healthCheckPath": "/health"
+          }
+      - id: wait
+        tab: "Warten, bis alles läuft"
+        text: "Mit dem wait-Flag kehrt der Befehl erst zurück, wenn der Stack gesund ist. So läuft der nächste Schritt nie gegen eine halb gestartete App."
+        code: $ flisk up --wait
+      - id: connect
+        tab: "Agent einrichten"
+        text: "Ein Befehl gibt Claude Code, Cursor oder Codex einen MCP-Server, Skills und eine AGENTS.md."
+        code: $ flisk connect claude
+
+  - id: check
+    verb: "Prüfen"
+    title: "was läuft, und warum etwas nicht läuft."
+    proof: "In einem aufgezeichneten Agentenlauf mit zwei Diensten zeigte <code>status</code> beide als nicht gesund, und <code>logs</code> nannte die Ursache: <code>DATABASE_URL is not set</code>."
+    link_text: "Den Lauf ansehen"
+    link_href: /docs/claims/#agent-run
+    features:
+      - id: doctor
+        tab: "Der Rechner"
+        text: "Doctor prüft zuerst deinen Rechner und sortiert Fehler danach, was dich am meisten blockiert."
+        code: $ flisk doctor
+      - id: status
+        tab: "Zustand der Dienste"
+        text: "In großen Projekten siehst du nur die Dienste, die fehlschlagen oder noch starten."
+        code: $ flisk status --unhealthy
+      - id: logs
+        tab: "Logs"
+        text: "Lies die neuesten Logs der Dienste mit Problemen und überspring den Rest."
+        code: $ flisk logs --unhealthy --tail 50
+      - id: verify
+        tab: "Generierte Dateien"
+        text: "Prüfe, ob die generierten Dateien noch zu deinen Manifesten passen."
+        code: $ flisk config verify --json
+
+  - id: fix
+    verb: "Reparieren"
+    title: "und zwar ohne die Schleife zu verlassen."
+    proof: "Im selben Lauf hat der Agent den Code repariert, den Stack mit <code>down</code> und <code>up</code> neu gestartet, und <code>status</code> zeigte beide Dienste als bereit."
+    link_text: "Den Lauf ansehen"
+    link_href: /docs/claims/#agent-run
+    features:
+      - id: tools
+        tab: "Agenten-Werkzeuge"
+        text: "Dein Agent ruft diese als MCP-Werkzeuge auf und kann handeln, ohne dass du Fehler weiterreichen musst."
+        code: |-
+          doctor
+          up
+          status
+          logs
+          down
+      - id: restart
+        tab: "Einen Dienst neu starten"
+        text: "Mit Docker und Tilt startest du einen einzelnen Dienst neu, während die anderen weiterlaufen."
+        code: $ flisk restart api
+      - id: processes
+        tab: "Einfache Prozesse"
+        text: "Lokale Prozesse laden beim Speichern nicht neu. Stoppe und starte den Stack, um eine Änderung zu übernehmen."
+        code: |-
+          $ flisk down
+          $ flisk up
+      - id: live
+        tab: "Aktualisieren beim Speichern"
+        text: "Mit Docker und Tilt aktualisieren sich Container, sobald du eine Datei speicherst."
+        code: |-
+          # edit api/server.js and save
+          $ curl localhost:4310
+          hello after save

@@ -1,57 +1,828 @@
 ---
 layout: default
 lang: fr
+home: true
 en_url: /
 zh_url: /zh/
 de_url: /de/
 title: "Flisk : toute votre application en local, en une commande"
-description: Lancez toute votre application multi-services en local avec une seule commande. Un serveur MCP permet à Claude Code, Cursor et Codex de la démarrer, de lire ses logs et de la réparer. Gratuit, MIT.
+description: "Lancez toute votre application multi-services en local avec une seule commande. Un serveur MCP permet à Claude Code, Cursor et Codex de la démarrer, de lire ses logs et de la réparer. Gratuit, MIT."
 image: /assets/images/flisk-social-card.png?v=2
 ---
+{% comment %} Written by scripts/translate-home.mjs from index.html. Do not edit. {% endcomment %}
+{%- assign home = site.data.i18n_home.fr.home -%}
+{%- assign tool_count = 0 %}{% for g in home.tools %}{% assign tool_count = tool_count | plus: g.items.size %}{% endfor -%}
+{%- assign block_count = home.types.size | plus: home.starters_all.size | plus: tool_count %}{% for g in home.blocks %}{% assign block_count = block_count | plus: g.items.size %}{% endfor -%}
 
-<div class="aw">
-  <section class="aw-section aw-docs-section">
-    <div class="aw-wrap aw-docs">
-      <div class="aw-docs-body aw-docs-body--tight">
-        <h1>Une commande, et toute votre application tourne sur votre portable.</h1>
-        <p class="aw-lead">Flisk démarre chaque service et chaque base de données de votre fichier Compose. Votre agent IA peut lire les logs et réparer ce qui casse.</p>
-        <p>
-          <a class="aw-btn aw-btn-solid" href="{{ '/fr/docs/quickstart/' | relative_url }}" data-cta="fr_hero_quickstart">Démarrage rapide</a>
-          <a class="aw-btn" href="{{ '/sandbox/' | relative_url }}" data-cta="fr_hero_sandbox">Voir sans installer</a>
-        </p>
-        <p>Gratuit, licence MIT, pas un outil de déploiement. <a href="https://github.com/flisk-sh/flisk-cli" target="_blank" rel="noopener" data-cta="fr_hero_github">Code source</a></p>
-        <p class="aw-docs-foot">Cette page est traduite automatiquement. Les corrections de locuteurs natifs sont les bienvenues. Les autres pages ne sont pour l’instant disponibles qu’en anglais.</p>
+<script>window.fliskWords = {"Run your whole app with {0}one command":"Toute votre application en {0}une commande","Claude Code, Cursor or Codex can start it too, read its health and logs, and fix what breaks.":"Claude Code, Cursor ou Codex peuvent aussi la démarrer, lire son état et ses logs, et réparer ce qui casse.","ready":"prêt","Run {0}your own app":"Lancez {0}votre propre application","Pick where you are starting from. Each path is a few commands.":"Choisissez votre point de départ. Chaque parcours tient en quelques commandes.","Where you are starting from":"Votre point de départ","I have a":"J’ai un","I am starting something new":"Je démarre quelque chose de nouveau","I build with an AI coding agent":"Je développe avec un agent de code IA","Every service keeps its ports, names and env values. Nothing starts until you run":"Chaque service garde ses ports, ses noms et ses variables d’environnement. Rien ne démarre avant que vous lanciez","How the import works":"Comment fonctionne l’import","Create the project, add services when you need them, and run them with one command.":"Créez le projet, ajoutez des services au besoin et lancez le tout avec une seule commande.","Read the quickstart":"Lire le démarrage rapide","Give Claude Code, Cursor or Codex the Flisk MCP server and skills, then describe the app you want.":"Donnez à Claude Code, Cursor ou Codex le serveur MCP et les skills Flisk, puis décrivez l’application voulue.","Set up Cursor, Codex or another agent":"Configurer Cursor, Codex ou un autre agent","Prefer pnpm, Bun or a prebuilt binary? See the {0}install options":"Vous préférez pnpm, Bun ou un binaire précompilé ? Voir les {0}options d’installation","Built in the open, {0}every day":"Développé au grand jour, {0}chaque jour","Last 30 days":"30 derniers jours","pull requests merged{0}across the Flisk projects":"pull requests fusionnées{0}dans les projets Flisk","releases shipped{0}signed, with notes":"versions publiées{0}signées, avec notes","npm downloads{0}of the Flisk CLI":"téléchargements npm{0}de la CLI Flisk","Built in the open by our contributors":"Développé au grand jour par nos contributeurs","Flisk contributors":"Contributeurs de Flisk","commit":"commit","All contributors on GitHub":"Tous les contributeurs sur GitHub","Adopters":"Utilisateurs","Trusted by engineers from":"Ils nous font confiance : des ingénieurs de","building blocks, {0}one command":"briques, {0}une commande","Kinds of part":"Types d’éléments","for flisk resource":"pour flisk resource","Yours":"À vous","Written for you":"Écrit pour vous","You keep in sync":"Ce que vous synchronisez","Have a Compose file?":"Vous avez un fichier Compose ?","What your agent does":"Ce que fait votre agent","FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json":"FliskOS avec une conversation Claude Code ouverte. Interrogé sur le mauvais état du service api, l’agent appelle les outils Flisk, constate que DATABASE_URL n’est pas définie et nomme le seul champ à ajouter dans api/service.json","A real Claude Code run in FliskOS, the Flisk console, on sample data. {0}How it was captured":"Une vraie exécution de Claude Code dans FliskOS, la console Flisk, sur des données d’exemple. {0}Comment elle a été capturée","Follow the bug {0}yourself":"Suivez le bug {0}vous-même","Open the failing app, read its logs and apply the fix, right here in your browser.":"Ouvrez l’application en panne, lisez ses logs et appliquez le correctif, ici même dans votre navigateur.","Ways to try Flisk here":"Façons d’essayer Flisk ici","Guided steps":"Étapes guidées","Click around, or follow the bug:":"Cliquez librement, ou suivez le bug :","Open the failing app":"Ouvrir l’application en panne","Read the api logs":"Lire les logs de l’API","See the agent's answer":"Voir la réponse de l’agent","Apply the fix":"Appliquer le correctif","Start over":"Recommencer","FliskOS, the desktop console for Flisk projects, with sample data":"FliskOS, la console de bureau des projets Flisk, avec des données d’exemple","This is the real FliskOS interface with sample data. Nothing starts on your machine and nothing leaves your browser. {0}How it was made":"C’est la véritable interface FliskOS avec des données d’exemple. Rien ne démarre sur votre machine et rien ne quitte votre navigateur. {0}Comment elle a été faite","Terminal replay of real Flisk output":"Relecture de vraies sorties Flisk dans un terminal","Choose a demo":"Choisir une démo","Run the demo":"Lancer la démo","Import Compose":"Importer Compose","Fix a bug":"Corriger un bug","The page the demo opens: a restaurant menu served by two services Flisk started as local processes":"La page ouverte par la démo : la carte d’un restaurant servie par deux services que Flisk a lancés en processus locaux","Run this on your app":"Lancer sur votre application","Replay":"Rejouer","Real output, replayed faster than it ran. Without Docker you get this two-service app. {0}How these were captured":"Sortie réelle, rejouée plus vite qu’à l’origine. Sans Docker, vous obtenez cette application à deux services. {0}Comment elles ont été capturées","tools {0}for your agent":"outils {0}pour votre agent","One command connects it":"Une commande le connecte","Copy":"Copier","They run on your machine. Many env values are masked before your agent sees a log. {0}More for agents":"Ils tournent sur votre machine. De nombreuses variables d’environnement sont masquées avant que votre agent voie un log. {0}En savoir plus sur les agents","Seconds until every {0}service is healthy":"Secondes avant que chaque {0}service soit opérationnel","healthy{0}in the largest run":"opérationnels{0}dans le plus grand essai","crashes{0}in every run":"plantage{0}à chaque essai","Tiny health-check services, one run per size, on a 16 GB computer. The run with 80 was busier than the one with 100. Real services need more. {0}All numbers and how they were measured":"De minuscules services de contrôle de santé, un essai par taille, sur un ordinateur de 16 Go. L’essai à 80 tournait sur une machine plus chargée que celui à 100. De vrais services demandent plus. {0}Tous les chiffres et leur mesure","apps {0}to start from":"applications {0}pour démarrer","The two dark ones start without Docker. {0} shows all":"Les deux foncées démarrent sans Docker. {0} les affiche toutes","What Flisk {0}does not do":"Ce que Flisk {0}ne fait pas","The limits first. Each line links to the file that says it.":"Les limites d’abord. Chaque ligne renvoie au fichier qui le dit.","Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.":"Stabilité : 1.x pour le développement local. Les fichiers générés sont un contrat ; vérifiez-les avec flisk config verify. La CLI principale est sous MIT et ne demande aucune clé. Premium est facultatif.","Honest {0}answers":"Réponses {0}honnêtes","The same answers we give in engineering reviews.":"Les mêmes réponses que nous donnons en revue technique.","Why not Docker Compose Watch?":"Pourquoi pas Docker Compose Watch ?","What does my AI agent see in the logs?":"Que voit mon agent IA dans les logs ?","The {0} tool returns recent log lines to your agent on your machine, and Flisk never sends them anywhere: its telemetry is off by default, and is only a weekly count if you say yes. Current releases mask many env values and common key formats, but this is not a full secret scanner. What your agent sends to its model provider is up to the agent.":"L’outil {0} renvoie les dernières lignes de log à votre agent sur votre machine, et Flisk ne les envoie jamais ailleurs : sa télémétrie est désactivée par défaut, et ce n’est qu’un comptage hebdomadaire si vous acceptez. Les versions actuelles masquent de nombreuses variables et les formats de clés courants, mais ce n’est pas un détecteur de secrets complet. Ce que votre agent envoie à son fournisseur de modèle dépend de l’agent.","Can I run two projects at once?":"Puis-je lancer deux projets à la fois ?","What if my Premium key expires?":"Et si ma clé Premium expire ?","still runs the free stack. Premium extras can stop working or be replaced by their free versions when Flisk next regenerates your project.":"lance toujours la stack gratuite. Les extras Premium peuvent cesser de fonctionner ou être remplacés par leurs versions gratuites à la prochaine régénération de votre projet par Flisk.","We need Kubernetes for production":"Il nous faut Kubernetes en production","Local dev doesn't need to match production. The 14 tiny services were healthy in 4.6s on a 16 GB M1 after images existed. Not a cold boot. Production stays on Helm. {0}Claim details":"Le développement local n’a pas à reproduire la production. Les 14 petits services étaient opérationnels en 4,6 s sur un M1 de 16 Go, images déjà présentes. Ce n’est pas un démarrage à froid. La production reste sur Helm. {0}Détails de l’affirmation","What about CI/CD?":"Et la CI/CD ?","Flisk is completely decoupled from your CI. Use it for local development and whatever you want for CI/CD. Nothing to migrate away from later.":"Flisk est totalement découplé de votre CI. Utilisez-le pour le développement local et ce que vous voulez pour la CI/CD. Rien à migrer plus tard.","Is {0} services locally realistic?":"{0} services en local, est-ce réaliste ?","Free. {0}Extras for a team":"Gratuit. {0}Des extras pour les équipes","Free":"Gratuit","/ MIT core":"/ cœur MIT","The full CLI, MIT-licensed, with no license key required.":"La CLI complète, sous licence MIT, sans clé de licence.",", scaffold, Traefik, Postgres, Tilt live update, golden layers":", scaffolding, Traefik, Postgres, mise à jour à chaud avec Tilt, couches de base","Playwright, C4 and AGENTS.md, if you generate them in your repo":"Playwright, C4 et AGENTS.md, si vous les générez dans votre dépôt","No key required to run the core CLI":"Aucune clé requise pour la CLI principale","Community support":"Support de la communauté","Start free →":"Commencer gratuitement →","/ dev / month":"/ dév. / mois","Unlocks the paid extras.":"Débloque les extras payants.","Everything in Free":"Tout ce qui est gratuit","Verdaccio private npm registry, DDD scaffold and Sablier idle stop":"Registre npm privé Verdaccio, squelette DDD et mise en veille avec Sablier","Ready-made Playwright, C4 and AGENTS.md implementations, downloaded with your key":"Implémentations prêtes de Playwright, C4 et AGENTS.md, téléchargées avec votre clé","Up to {0} project IDs per license key":"Jusqu’à {0} identifiants de projet par clé","Onboarding session for your stack":"Séance de prise en main pour votre stack","14 days free. No card. No automatic charge. Sign in with GitHub to get your key.":"14 jours gratuits. Sans carte. Aucun prélèvement automatique. Connectez-vous avec GitHub pour obtenir votre clé.","Start 14-day Premium trial":"Essayer Premium 14 jours","Your Premium key":"Votre clé Premium","Copy the export line":"Copier la ligne export","Already know you want to pay? {0}Request a paid license":"Vous savez déjà que vous voulez payer ? {0}Demander une licence payante","How ${0} compares":"Ce que valent ${0}","Free core vs Docker Compose":"Cœur gratuit et Docker Compose","Both cost nothing. If Compose already does what you need, keep it. Flisk's MIT core can import your Compose file and adds scaffolding, Traefik routing, Postgres, Tilt live update and golden layers.":"Les deux sont gratuits. Si Compose fait déjà ce qu’il vous faut, gardez-le. Le cœur MIT de Flisk peut importer votre fichier Compose et ajoute le scaffolding, le routage Traefik, Postgres, la mise à jour à chaud avec Tilt et les couches de base.","What ${0} adds":"Ce qu’ajoutent ${0}","The extras on the Premium card, for up to {0} project IDs per key.":"Les extras de l’offre Premium, pour {0} identifiants de projet au plus par clé.","Flisk's core is free and MIT, and stays that way.{0} Sponsors pay for the work behind it: releases, the demo that must always run, and answers to your issues.":"Le cœur de Flisk est gratuit et sous MIT, et le restera.{0} Les sponsors financent le travail derrière : les versions, la démo qui doit toujours marcher et les réponses à vos issues.","Sponsor Flisk on GitHub":"Sponsoriser Flisk sur GitHub","Get your{0}Premium license.":"Obtenez votre{0}licence Premium.","Core stays free. Premium is a separate key for the paid extras; no key required to run {0}flisk up":"Le cœur reste gratuit. Premium est une clé distincte pour les extras payants ; aucune clé requise pour lancer {0}flisk up","Request a license":"Demander une licence","Your email {0}(required: it's the only way we can send your key or reply)":"Votre e-mail {0}(obligatoire : c’est le seul moyen de vous envoyer votre clé ou de répondre)","you@company.com":"vous@entreprise.fr","Which license do you want?":"Quelle licence voulez-vous ?","Premium, ${0}/dev/mo":"Premium, ${0}/dév./mois","Which features interest you?":"Quelles fonctions vous intéressent ?","Local service development":"Développement local de services","services":"services","Request my license →":"Demander ma licence →","Request received. We'll follow up by email. Thanks for your interest in Flisk!":"Demande reçue. Nous vous répondrons par e-mail. Merci de votre intérêt pour Flisk !","copy the message":"copiez le message","Flisk CLI on PeerPush":"Flisk CLI sur PeerPush","Run the Flisk demo":"Lancer la démo Flisk","Try it first. No signup, no global install.":"Essayez d’abord. Sans inscription ni installation globale.","Copy the Flisk demo command":"Copier la commande de la démo Flisk","MIT. Telemetry is off unless you say yes. Releases are signed with Sigstore. {0}Check one yourself":"MIT. La télémétrie est désactivée sauf accord de votre part. Les versions sont signées avec Sigstore. {0}Vérifiez-en une vous-même","Copied. Paste it in a terminal, then {0}run your own app":"Copié. Collez-le dans un terminal, puis {0}lancez votre propre application","Copy these commands":"Copier ces commandes","Website":"Site web","AI agent":"Agent IA","MCP server":"Serveur MCP","Database":"Base de données","Queue":"File d’attente","Storage":"Stockage","Local model":"Modèle local","Worker":"Worker","Websites":"Sites web","web frameworks":"frameworks web","API frameworks":"frameworks d’API","Data and AI":"Données et IA","Languages":"Langages","languages":"langages","Look":"Observer","these only read":"ceux-ci ne font que lire","Run":"Exécuter","start, stop, restart":"démarrer, arrêter, redémarrer","Build":"Construire","these write files in your project":"ceux-ci écrivent des fichiers dans votre projet","Restaurant":"Restaurant","bookings, kitchen and dining room":"réservations, cuisine et salle","Subscription app":"Application à abonnement","customer page and a payment button":"page client et bouton de paiement","Online shop":"Boutique en ligne","shop front with a catalogue":"vitrine avec catalogue","AI researcher":"Chercheur IA","plans, looks up, writes, checks":"planifie, cherche, rédige, vérifie","Company back office":"Back-office d’entreprise","100 small services at once":"100 petits services à la fois","Sign-up and log-in":"Inscription et connexion","accounts and who may do what":"comptes et droits d’accès","AI team":"Équipe d’IA","one splits a goal, three do it":"un découpe l’objectif, trois l’exécutent","Next.js and Postgres":"Next.js et Postgres","website, API and a filled table":"site web, API et une table remplie","Order tracker":"Suivi de commandes","saves orders, works in the background":"enregistre les commandes, travaille en arrière-plan","Developer portal":"Portail développeur","GitHub sign-in and access keys":"connexion GitHub et clés d’accès","Start":"Démarrer","your whole app from what you already have.":"toute votre application à partir de ce que vous avez déjà.","How this was measured":"Comment la mesure a été faite","Compose import":"Import Compose","Flisk reads your Compose file. Every service keeps its ports, names and env values.":"Flisk lit votre fichier Compose. Chaque service garde ses ports, ses noms et ses variables.","Plain commands":"Commandes simples","A service that declares a command runs as a local process. Your app's own runtime is all it needs.":"Un service qui déclare une commande tourne en processus local. Le runtime de votre application suffit.","Wait for healthy":"Attendre que tout soit prêt","The wait flag returns once the stack is healthy, so the next step never runs against a half-started app.":"L’option wait rend la main quand la stack est prête : l’étape suivante ne vise jamais une application à moitié démarrée.","Agent setup":"Configuration de l’agent","One command gives Claude Code, Cursor or Codex an MCP server, skills and an AGENTS.md.":"Une commande donne à Claude Code, Cursor ou Codex un serveur MCP, des skills et un AGENTS.md.","Check":"Vérifier","what is running, and why it is not.":"ce qui tourne, et pourquoi le reste ne tourne pas.","Read the run":"Lire l’exécution","The machine":"La machine","Doctor checks your machine first and ranks failing checks by what blocks you most.":"Doctor vérifie d’abord votre machine et classe les échecs selon ce qui vous bloque le plus.","Service health":"Santé des services","In a big project, see only the services that are failing or still starting.":"Dans un gros projet, voyez seulement les services en échec ou encore en démarrage.","Logs":"Logs","Read the recent logs of the services in trouble, and skip the rest.":"Lisez les derniers logs des services en difficulté et ignorez le reste.","Generated files":"Fichiers générés","Confirm the generated files still match your manifests.":"Vérifiez que les fichiers générés correspondent toujours à vos manifestes.","Fix":"Réparer","it without leaving the loop.":"sans sortir de la boucle.","Agent tools":"Outils de l’agent","Your agent calls these as MCP tools, so it can act on what it reads without you relaying errors.":"Votre agent les appelle comme outils MCP et agit sur ce qu’il lit, sans que vous relayiez les erreurs.","Restart one service":"Redémarrer un service","On the Docker and Tilt path, restart a single service and leave the others running.":"Avec Docker et Tilt, redémarrez un seul service et laissez tourner les autres.","Plain processes":"Processus simples","Local processes do not reload on save. Stop and start the stack to pick up a change.":"Les processus locaux ne se rechargent pas. Arrêtez et relancez la stack pour prendre un changement.","Update on save":"Mise à jour à l’enregistrement","On the Docker and Tilt path, containers update when you save a file.":"Avec Docker et Tilt, les conteneurs se mettent à jour quand vous enregistrez un fichier.","Booting 5 to 100 example services":"Démarrage de 5 à 100 services d’exemple","stopped":"arrêté","starting":"démarrage","failing":"en échec","You":"Vous","Your agent":"Votre agent","or your agent":"ou votre agent","starts every part":"démarre chaque élément","reads the log, fixes the cause and restarts":"lit le log, corrige la cause et redémarre","in this example. Tap a part to break it.":"dans cet exemple. Touchez un élément pour le casser.","of {0} ready":"sur {0} prêts","Copied":"Copié","Copied to clipboard.":"Copié dans le presse-papiers.","Could not copy automatically. Select and copy the command above.":"Copie automatique impossible. Sélectionnez la commande ci-dessus et copiez-la.","Now save one line":"Enregistrez maintenant une ligne","your compose app":"votre application Compose","a broken app":"une application en panne","Check the machine":"Vérifier la machine","Start the stack":"Démarrer la stack","Read the health":"Lire l’état","Read the logs":"Lire les logs","Fix it and restart":"Corriger et redémarrer","Check it again":"Vérifier à nouveau","Getting your key…":"Récupération de votre clé…","Could not issue a key right now. Request a paid license below, or try again shortly.":"Impossible de délivrer une clé pour le moment. Demandez une licence payante ci-dessous ou réessayez bientôt.","Could not reach the key service. Try again shortly.":"Service de clés injoignable. Réessayez bientôt.","Please enter your email - we have no other way to send a key or a reply back to you.":"Indiquez votre e-mail : c’est le seul moyen de vous envoyer une clé ou une réponse.","Sending your request…":"Envoi de votre demande…","Too many requests - try again shortly.":"Trop de demandes. Réessayez bientôt.","Request prepared ↓":"Demande préparée ↓","Copied!":"Copié !","Couldn't copy - select the message manually":"Copie impossible. Sélectionnez le message à la main."};</script>
+<div class="aw aw-home">
 
-        <h2 id="how">Comment ça marche</h2>
-        <ol>
-          <li>Vous enregistrez un fichier.</li>
-          <li>Flisk met à jour son conteneur.</li>
-          <li>Vous voyez le changement sur votre portable.</li>
-          <li>Votre agent IA peut lire les erreurs et les corriger.</li>
-        </ol>
-
-        <h2 id="start">Démarrer en trois étapes</h2>
-        <div class="aw-codeblock">
-          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
-          <pre>curl -fsSL https://flisk.sh/install.sh | sh
-flisk doctor
-git clone https://github.com/flisk-sh/flisk-example
-cd flisk-example
-flisk up</pre>
+  <!-- ================= FIRST SCREEN: one command starts nine parts, one breaks, the agent fixes it. assets/js/front.js moves it; without scripts it stands still. ================= -->
+  <section class="aw-lead fr-hero" id="top">
+    <div class="aw-wrap">
+      <div class="fr-stage" id="fr-stage">
+        <svg class="fr-wires" aria-hidden="true"></svg>
+        <div class="fr-copy">
+          <h1>Toute votre application en <span class="fr-px">une commande</span></h1>
+          <p class="aw-lead-sub">Claude Code, Cursor ou Codex peuvent aussi la démarrer, lire son état et ses logs, et réparer ce qui casse.</p>
+          {% include i18n/fr/demo-box.html source="hero" compact=true %}
         </div>
-        <p>Il vous faut <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">Docker</a> en cours d’exécution et <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt</a> installé. macOS, Linux et Ubuntu sous WSL2 sont pris en charge. Toutes les étapes sont dans le <a href="{{ '/fr/docs/quickstart/' | relative_url }}">démarrage rapide</a>.</p>
-
-        <h2 id="agents">Avec votre agent IA</h2>
-        <p>Flisk fournit un serveur MCP. Les agents de code IA comme Claude Code, Cursor et Codex peuvent ainsi vérifier votre machine, démarrer toute l’application, interroger les logs, diagnostiquer les erreurs d’exécution et réparer le service défaillant. Plus de détails sur la <a href="{{ '/agents/' | relative_url }}">page des agents</a> (en anglais).</p>
-
-        <h2 id="limits">Ce que Flisk ne fait pas</h2>
-        <ul>
-          <li><strong>Pas un outil de déploiement.</strong> Il exécute l’application sur votre machine. En production, vous gardez Helm ou l’outil que vous utilisez déjà.</li>
-          <li>Les services exécutés comme processus locaux ne se rechargent pas automatiquement à l’enregistrement : arrêtez-les et relancez-les. Les piles de conteneurs se mettent à jour en direct.</li>
-          <li>Pas d’audit de sécurité externe, pas de contrat de support, deux mainteneurs.</li>
+        <div class="fr-flow">
+          <div class="fr-node">
+            <span class="fr-ball" id="fr-who"><svg width="36" height="36" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l7 7-7 7M17 25h10"/></svg></span>
+            <b id="fr-name">Vous</b><span class="fr-cap" id="fr-role">ou votre agent</span>
+          </div>
+          <span class="fr-chip" id="fr-chip">flisk up</span>
+          <span class="fr-tile" id="fr-tile"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="190" height="190"></span>
+        </div>
+        <p class="fr-say" id="fr-say"><b>{{ home.parts.size }} sur {{ home.parts.size }} prêts</b> dans cet exemple. Touchez un élément pour le casser.</p>
+        <ul class="fr-parts" id="fr-parts" aria-label="Une application d’exemple de {{ home.parts.size }} éléments. Appuyez sur un élément pour le casser et le voir réparé.">
+          {%- for p in home.parts %}
+          <li><button type="button" class="fr-part is-ok" style="--c: {{ p.color }}" data-id="{{ p.id }}" data-bad="{{ p.bad | escape }}" data-cta="hero_break_{{ p.id }}">
+            <span class="fr-led"></span><span class="fr-part-name">{{ p.name }}</span><span class="fr-state">prêt</span>
+            <span class="fr-drift" aria-hidden="true"><span style="--t: {{ p.logos.size | times: 5 | at_least: 24 }}s">
+              {%- comment %} The row is drawn twice so that it can move without a seam; a short list is repeated until it fills the row. {% endcomment -%}
+              {%- assign row = p.logos %}{% if p.logos.size < 3 %}{% assign row = p.logos | concat: p.logos | concat: p.logos %}{% endif %}{% if row.size < 5 %}{% assign row = row | concat: row %}{% endif -%}
+              {%- for pass in (1..2) %}{% for l in row %}{% include tool-logo.html logo=l %}{% endfor %}{% endfor -%}
+            </span></span>
+          </button></li>
+          {%- endfor %}
         </ul>
-        <p>La description complète et détaillée se trouve sur la <a href="{{ '/' | relative_url }}">page d’accueil en anglais</a>.</p>
       </div>
     </div>
   </section>
+
+  <div class="aw-wrap" style="padding-block: 24px"><p class="fr-note">Cette page est traduite automatiquement. Les corrections de locuteurs natifs sont les bienvenues. Les autres pages ne sont pour l’instant disponibles qu’en anglais.</p></div>
+
+  <!-- ================= PATHS: the visitor's own app, right below the first screen (docs/adr/0001) ================= -->
+  <section class="aw-section aw-paths is-alt" id="paths">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Lancez <em>votre propre application</em></h2>
+        <p>Choisissez votre point de départ. Chaque parcours tient en quelques commandes.</p>
+      </div>
+
+      <div class="aw-paths-grid" data-paths>
+        <div class="aw-paths-list" role="tablist" aria-label="Votre point de départ" aria-orientation="vertical">
+          <button type="button" role="tab" class="aw-paths-tab is-active" id="aw-path-tab-compose" aria-controls="aw-path-compose" aria-selected="true" data-cta="path_compose">J’ai un <code>docker-compose.yml</code></button>
+          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-new" aria-controls="aw-path-new" aria-selected="false" tabindex="-1" data-cta="path_new">Je démarre quelque chose de nouveau</button>
+          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-agent" aria-controls="aw-path-agent" aria-selected="false" tabindex="-1" data-cta="path_agent">Je développe avec un agent de code IA</button>
+        </div>
+
+        <div class="aw-paths-panels">
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-compose" aria-labelledby="aw-path-tab-compose" tabindex="0">
+            <p>Chaque service garde ses ports, ses noms et ses variables d’environnement. Rien ne démarre avant que vous lanciez <code>flisk up</code>.</p>
+            {% capture path_compose %}{{ site.data.flisk.install_npm }}
+cd your-project
+flisk import .
+flisk up{% endcapture %}
+            {% include i18n/fr/command-block.html text=path_compose cta="copy_path_compose" %}
+            <a class="aw-paths-more" href="{{ '/migrate/' | relative_url }}" data-cta="path_compose_more">Comment fonctionne l’import <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-new" aria-labelledby="aw-path-tab-new" tabindex="0" hidden>
+            <p>Créez le projet, ajoutez des services au besoin et lancez le tout avec une seule commande.</p>
+            {% capture path_new %}{{ site.data.flisk.install_npm }}
+flisk project
+flisk up{% endcapture %}
+            {% include i18n/fr/command-block.html text=path_new cta="copy_path_new" %}
+            <a class="aw-paths-more" href="{{ '/fr/docs/quickstart/' | relative_url }}" data-cta="path_new_more">Lire le démarrage rapide <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-agent" aria-labelledby="aw-path-tab-agent" tabindex="0" hidden>
+            <p>Donnez à Claude Code, Cursor ou Codex le serveur MCP et les skills Flisk, puis décrivez l’application voulue.</p>
+            {% capture path_agent %}{{ site.data.flisk.install_npm }}
+flisk connect claude{% endcapture %}
+            {% include i18n/fr/command-block.html text=path_agent cta="copy_path_agent" %}
+            <a class="aw-paths-more" href="{{ '/agents/' | relative_url }}" data-cta="path_agent_more">Configurer Cursor, Codex ou un autre agent <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="aw-paths-foot">Vous préférez pnpm, Bun ou un binaire précompilé ? Voir les <a href="{{ '/docs/quickstart/' | relative_url }}#install-options">options d’installation</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= PROOF: who builds it and who uses it ================= -->
+  <section class="aw-section aw-proof" id="adopters">
+    <div class="aw-wrap">
+      <h2>Développé au grand jour, <em>chaque jour</em></h2>
+      <ul class="aw-proof-stats fr-strip" aria-label="30 derniers jours">
+        <li><strong>{{ site.data.flisk.prs_merged_30d }}</strong><p>pull requests fusionnées<span>dans les projets Flisk</span></p></li>
+        <li><strong>{{ site.data.flisk.releases_30d }}</strong><p>versions publiées<span>signées, avec notes</span></p></li>
+        <li><strong>{{ site.data.flisk.npm_downloads_30d }}</strong><p>téléchargements npm<span>de la CLI Flisk</span></p></li>
+      </ul>
+      <p class="fr-note">30 jours jusqu’au 22 novembre 2026, tout est public sur <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">GitHub</a> et <a href="https://www.npmjs.com/package/@flisk-sh/flisk" target="_blank" rel="noopener">npm</a>.</p>
+
+      <div class="aw-proof-grid">
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">Développé au grand jour par nos contributeurs</p>
+          <ul class="aw-trust-faces" aria-label="Contributeurs de Flisk">
+            {%- for c in site.data.contributors limit: 10 %}
+            {%- capture av %}{% if c.avatar contains "http" %}{{ c.avatar }}{% elsif c.avatar %}{{ c.avatar | relative_url }}{% else %}https://avatars.githubusercontent.com/u/{{ c.id }}?s=96&amp;v=4{% endif %}{% endcapture %}
+            <li>
+              <a href="https://github.com/{{ c.login }}" target="_blank" rel="noopener" aria-label="{{ c.name }}, {{ c.commits }} commits">
+                <img src="{{ av }}" width="44" height="44" alt="" loading="lazy" decoding="async">
+              </a>
+              <span class="aw-trust-card" aria-hidden="true">
+                <img src="{{ av }}" width="40" height="40" alt="" loading="lazy">
+                <span><strong>{{ c.name }}</strong><small>{% if c.sub != "" %}{{ c.sub }}, {% endif %}{{ c.commits }} commit{% if c.commits != 1 %}s{% endif %}</small></span>
+              </span>
+            </li>
+            {%- endfor %}
+            <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="Tous les contributeurs sur GitHub"><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">Des équipes qui lancent <span class="aw-mono">flisk up</span> sur leur propre code, <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">citées dans ADOPTERS.md</a></p>
+          <ul class="aw-proof-logos" aria-label="Utilisateurs">
+            <li style="--logo-bg: #152842"><a href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="28" height="28" loading="lazy"><span>TubeHaus</span></a></li>
+            <li style="--logo-bg: #fff"><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="Lekast" width="110" height="28" loading="lazy"></a></li>
+            <li style="--logo-bg: #3d3d3d"><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="mfin.services" width="49" height="28" loading="lazy"></a></li>
+            <li style="--logo-bg: #8a4c7f"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer-mark.png' | relative_url }}" alt="" width="28" height="28" loading="lazy"><span>MakeOffer</span></a></li>
+            <li class="is-wide" style="--logo-bg: #331c1c"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="Red Moon Digital" width="54" height="28" loading="lazy"></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aw-proof-row">
+        <p class="aw-proof-label">Ils nous font confiance : des ingénieurs de</p>
+        <ul class="aw-proof-brands">
+          <li><img src="{{ '/assets/img/employers/bloomberg.svg' | relative_url }}" alt="Bloomberg" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/employers/microsoft.svg' | relative_url }}" alt="Microsoft" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/employers/oracle.svg' | relative_url }}" alt="Oracle" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTS: everything Flisk can run ================= -->
+  <section class="aw-section is-alt" id="parts">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ block_count }}</span> briques, <em>une commande</em></h2>
+      <div class="fr-dir">
+        {%- for g in home.blocks %}
+        <div>
+          <div><h3>{{ g.name }}</h3><p class="fr-cap">{{ g.items.size }} {{ g.what }}</p></div>
+          <ul>
+            {%- for i in g.items %}
+            <li>{% include tool-logo.html logo=i.logo name=i.name %}<b>{{ i.name }}</b></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+        <div>
+          <div><h3>Types d’éléments</h3><p class="fr-cap">{{ home.types.size }} pour flisk resource</p></div>
+          <p class="fr-tags">{% for t in home.types %}<code>{{ t }}</code>{% endfor %}</p>
+        </div>
+      </div>
+      <p class="fr-note">Les {{ tool_count | plus: home.starters_all.size }} autres briques sont les <a href="#tools">{{ tool_count }} outils pour votre agent</a> et les <a href="#starters">{{ home.starters_all.size }} modèles de départ</a>. Tout le reste tourne depuis sa propre image ou commande.</p>
+    </div>
+  </section>
+
+  <!-- ================= ONE FILE: what you write and what Flisk writes, both from flisk-restaurant-example ================= -->
+  {%- assign manifest = site.data.explorer.tabs | where: "id", "manifest" | first %}
+  {%- assign written = site.data.explorer.api_generated %}
+  <section class="aw-section" id="file">
+    <div class="aw-wrap">
+      <h2>Vous écrivez un petit fichier<br><em>Flisk en écrit</em> <span class="fr-px">{{ written.size }}</span></h2>
+      <div class="fr-duo">
+        <div>
+          <h3>À vous</h3>
+          <div class="fr-card fr-manifest"><p class="fr-cap">{{ manifest.file }}</p><div class="fr-code" tabindex="0" role="region" aria-label="service.json of the reservation service">{% for l in manifest.lines %}<code>{{ l | escape }}</code>{% endfor %}</div></div>
+        </div>
+        <span class="fr-arrow" aria-hidden="true">→</span>
+        <div class="fr-glow">
+          <h3>Écrit pour vous</h3>
+          <div class="fr-paper">
+            <p class="fr-cap">flisk up</p>
+            <ul>{% for f in written %}<li style="--i: {{ forloop.index0 }}">{{ f }}<span>✓</span></li>{% endfor %}</ul>
+            <p class="fr-sum"><span class="fr-cap">Ce que vous synchronisez</span><b>0</b></p>
+          </div>
+        </div>
+      </div>
+      <p class="fr-note">Les deux côtés montrent le service de réservation de <a href="{{ site.data.explorer.repo }}" target="_blank" rel="noopener">flisk-restaurant-example</a>. Une petite application n’a besoin de rien de tout cela : elle tourne en simples processus, sans Docker.</p>
+      <div class="fr-fee">
+        <h3>Vous avez un fichier Compose ? <span>{{ site.data.flisk.compose_import_time }}.</span></h3>
+        <p class="fr-term"><i>$</i> flisk import . <i>&amp;&amp;</i> flisk up<u></u></p>
+        <p class="fr-note"><code>flisk import</code> de l’import à la première réponse : une API Node et Postgres sur un runner CI vierge, une exécution. <a href="{{ '/docs/claims/' | relative_url }}#compose-import">Comment la mesure a été faite</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START, CHECK, FIX: _data/loop.yml ================= -->
+  <section class="aw-section aw-loop is-alt" id="agent-loop">
+    <div id="how-it-works" class="aw-anchor-target"></div>
+    <div class="aw-wrap">
+      <h2>Votre agent la lance<br><em>et voit pourquoi elle a cassé</em></h2>
+      <div class="fr-board" data-tabs>
+        <div class="fr-jobs" role="tablist" aria-label="Ce que fait votre agent" aria-orientation="vertical">
+          {%- for row in site.data.i18n_home.fr.loop.rows %}
+          <button type="button" role="tab" id="fr-job-{{ row.id }}" aria-controls="fr-steps-{{ row.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-cta="loop_{{ row.id }}"><b>{{ row.verb }}</b><small>{{ row.title }}</small></button>
+          {%- endfor %}
+        </div>
+        <div class="fr-table">
+          {%- for row in site.data.i18n_home.fr.loop.rows %}
+          <div role="tabpanel" id="fr-steps-{{ row.id }}" aria-labelledby="fr-job-{{ row.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+            {%- for f in row.features %}
+            <div class="fr-step"><div><b>{{ f.tab }}</b><p>{{ f.text }}</p></div><div class="fr-code">{% assign lines = f.code | newline_to_br | split: "<br />" %}{% for l in lines %}<code>{{ l | strip_newlines | escape }}</code>{% endfor %}</div></div>
+            {%- endfor %}
+            <p class="fr-note">{{ row.proof | replace: "%COMPOSE_IMPORT_TIME%", site.data.flisk.compose_import_time }} <a href="{{ row.link_href | relative_url }}">{{ row.link_text }}</a></p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+      <figure class="fr-shot">
+        <img src="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }}" srcset="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }} 1360w, {{ '/assets/img/home/fliskos-agent-2720.webp' | relative_url }} 2720w" sizes="(max-width: 1232px) calc(100vw - 2.5rem), 1160px" width="2720" height="1600" loading="lazy" decoding="async" alt="FliskOS avec une conversation Claude Code ouverte. Interrogé sur le mauvais état du service api, l’agent appelle les outils Flisk, constate que DATABASE_URL n’est pas définie et nomme le seul champ à ajouter dans api/service.json">
+        <figcaption>Une vraie exécution de Claude Code dans FliskOS, la console Flisk, sur des données d’exemple. <a href="{{ '/docs/claims/' | relative_url }}#console">Comment elle a été capturée</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= PLAY: the same bug, clickable ================= -->
+  <section class="aw-section aw-play" id="play">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Suivez le bug <em>vous-même</em></h2>
+        <p>Ouvrez l’application en panne, lisez ses logs et appliquez le correctif, ici même dans votre navigateur.</p>
+      </div>
+    <div class="aw-stage" data-tabs data-stage>
+      <div class="aw-stage-chrome">
+        <span class="aw-stage-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="aw-stage-address"><span data-stage-host>FliskOS</span><a href="https://os.flisk.si/" target="_blank" rel="noopener" data-stage-open data-cta="stage_open">Ouvrir <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <div class="aw-stage-bar">
+        <div class="aw-stage-tabs" role="tablist" aria-label="Façons d’essayer Flisk ici">
+          <button type="button" role="tab" class="aw-stage-tab is-active" id="aw-stage-tab-console" aria-controls="aw-stage-console" aria-selected="true" data-stage-host-name="FliskOS" data-stage-url="https://os.flisk.si/" data-cta="stage_console"><img src="{{ '/assets/img/products/fliskos.svg' | relative_url }}" alt="" width="18" height="18">FliskOS</button>
+          <button type="button" role="tab" class="aw-stage-tab" id="aw-stage-tab-terminal" aria-controls="aw-stage-terminal" aria-selected="false" tabindex="-1" data-stage-host-name="Flisk CLI" data-stage-url="{{ '/fr/docs/quickstart/' | relative_url }}" data-cta="stage_terminal"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="18" height="18">Flisk CLI</button>
+        </div>
+      </div>
+
+      <!-- The real FliskOS frontend (console/, copied from flisk-sh/fliskos) answering from sample data; see /docs/claims/#console. -->
+      <div class="aw-stage-panel" role="tabpanel" id="aw-stage-console" aria-labelledby="aw-stage-tab-console">
+        <div class="aw-stage-guide" role="group" aria-label="Étapes guidées" data-stage-guide>
+          <span>Cliquez librement, ou suivez le bug :</span>
+          <button type="button" data-stage-step="project" data-cta="stage_step_project">Ouvrir l’application en panne</button>
+          <button type="button" data-stage-step="logs" data-cta="stage_step_logs">Lire les logs de l’API</button>
+          <button type="button" data-stage-step="agent" data-cta="stage_step_agent">Voir la réponse de l’agent</button>
+          <button type="button" data-stage-step="fix" data-cta="stage_step_fix">Appliquer le correctif</button>
+          <button type="button" class="aw-stage-reset" data-stage-step="reset" data-cta="stage_step_reset">Recommencer</button>
+        </div>
+        <iframe class="aw-stage-frame" loading="lazy" src="{{ '/console/' | relative_url }}?v={{ site.time | date: '%s' }}" title="FliskOS, la console de bureau des projets Flisk, avec des données d’exemple" data-stage-frame></iframe>
+        <p class="aw-try-note">C’est la véritable interface FliskOS avec des données d’exemple. Rien ne démarre sur votre machine et rien ne quitte votre navigateur. <a href="{{ '/docs/claims/' | relative_url }}#console">Comment elle a été faite</a></p>
+      </div>
+
+      <div class="aw-stage-panel aw-stage-terminal" role="tabpanel" id="aw-stage-terminal" aria-labelledby="aw-stage-tab-terminal" hidden>
+      <!-- Real output, not a mock-up. Scene 1: the published CLI's local-process demo. Scene 2: flisk import on a one-service
+           Compose app, then one saved line. Both captured with CLI {{ site.data.flisk.terminal_capture_version }}; see _data/flisk.yml. -->
+      <aside class="aw-try" id="demo" aria-label="Relecture de vraies sorties Flisk dans un terminal" data-try>
+        <div class="aw-terminal">
+          <div class="aw-terminal-bar"><i></i><i></i><i></i><span data-try-title>try flisk</span></div>
+          <div class="aw-try-tabs" role="group" aria-label="Choisir une démo" data-try-tabs hidden>
+            <button type="button" class="aw-try-tab" data-try-scene="1" aria-pressed="false" data-cta="try_tab_demo">Lancer la démo</button>
+            <button type="button" class="aw-try-tab" data-try-scene="2" aria-pressed="false" data-cta="try_tab_compose">Importer Compose</button>
+            <button type="button" class="aw-try-tab" data-try-scene="3" aria-pressed="false" data-cta="try_tab_fix">Corriger un bug</button>
+          </div>
+          <div class="aw-try-stage">
+            <div class="aw-terminal-body aw-try-body" data-try-body>
+              <span class="aw-tline" data-scene="1" data-cmd><span class="p">$ </span><span data-text>npx @flisk-sh/flisk demo</span></span>
+              <span class="aw-tline" data-scene="1"><span class="dim">Flisk demo, without Docker</span></span>
+              <span class="aw-tline" data-scene="1"><span class="ok">✔</span>  Writing the demo app            <span class="dim">0.0s</span></span>
+              <span class="aw-tline" data-scene="1" data-wait="650"><span class="ok">✔</span>  Starting services (no Docker)   <span class="dim">0.8s</span></span>
+              <span class="aw-tline" data-scene="1">2 of 2 services ready</span>
+              <span class="aw-tline" data-scene="1"><span class="ok">✔</span>  Your stack is running           <span class="dim">0.8s</span></span>
+              <span class="aw-tline" data-scene="1">   <span class="hot">http://localhost:3001</span></span>
+              <span class="aw-tline" data-scene="1">   <span class="hot">http://localhost:4000/api/menu</span></span>
+
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>flisk import . --yes</span></span>
+              <span class="aw-tline" data-scene="2">Found 1 service(s) and 0 job(s)</span>
+              <span class="aw-tline" data-scene="2">  api  <span class="dim">port 4310 (from Compose), routed through Traefik</span></span>
+              <span class="aw-tline" data-scene="2"><span class="ok">Wrote 1 service.json file(s)</span></span>
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>flisk up --wait</span></span>
+              <span class="aw-tline" data-scene="2" data-wait="900"><span class="ok">Stack is healthy.</span></span>
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>curl localhost:4310</span></span>
+              <span class="aw-tline" data-scene="2">hello from compose</span>
+              <span class="aw-tline" data-scene="2" data-wait="500"><span class="dim"># edit api/server.js and save</span></span>
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>curl localhost:4310</span></span>
+              <span class="aw-tline" data-scene="2" data-wait="500"><span class="ok">hello after save</span> <span class="dim"># {{ site.data.flisk.save_update }} after the save</span></span>
+
+              <!-- Scene 3: one captured run of a two-service app with DATABASE_URL missing, shortened; see /docs/claims/#homepage-terminal. Each data-step is one click. -->
+              <span class="aw-tline" data-scene="3" data-step="1" data-step-label="Check the machine" data-cmd><span class="p">$ </span><span data-text>flisk doctor</span></span>
+              <span class="aw-tline" data-scene="3" data-step="1"><span class="ok">✓</span> Local processes: 2 services declare a command</span>
+              <span class="aw-tline" data-scene="3" data-step="1"><span class="ok">✓ Doctor passed.</span> <span class="dim">Next: flisk up</span></span>
+              <span class="aw-tline" data-scene="3" data-step="2" data-step-label="Start the stack" data-cmd><span class="p">$ </span><span data-text>flisk up --wait --wait-timeout 12</span></span>
+              <span class="aw-tline" data-scene="3" data-step="2" data-wait="900"><span class="bad">the stack was not healthy after 12 seconds</span></span>
+              <span class="aw-tline" data-scene="3" data-step="3" data-step-label="Read the health" data-cmd><span class="p">$ </span><span data-text>flisk status</span></span>
+              <span class="aw-tline" data-scene="3" data-step="3">Runtime: local processes (no Docker, no Tilt)</span>
+              <span class="aw-tline" data-scene="3" data-step="3">0/2 healthy</span>
+              <span class="aw-tline" data-scene="3" data-step="3">  … web  <span class="dim">pending (starting)</span></span>
+              <span class="aw-tline" data-scene="3" data-step="3">  … api  <span class="dim">pending (starting)</span></span>
+              <span class="aw-tline" data-scene="3" data-step="4" data-step-label="Read the logs" data-cmd><span class="p">$ </span><span data-text>flisk logs --unhealthy --tail 5</span></span>
+              <span class="aw-tline" data-scene="3" data-step="4"><span class="bad">api | api: DATABASE_URL is not set</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-step-label="Fix it and restart"><span class="dim"># give DATABASE_URL a default in api/server.mjs</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-cmd><span class="p">$ </span><span data-text>flisk down -y</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5">Stopped local processes: web, api</span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-cmd><span class="p">$ </span><span data-text>flisk up --wait --wait-timeout 12</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-wait="900"><span class="ok">Stack is healthy.</span></span>
+              <span class="aw-tline" data-scene="3" data-step="6" data-step-label="Check it again" data-cmd><span class="p">$ </span><span data-text>flisk status</span></span>
+              <span class="aw-tline" data-scene="3" data-step="6">2/2 healthy</span>
+              <span class="aw-tline" data-scene="3" data-step="6">  <span class="ok">✓</span> web  ready</span>
+              <span class="aw-tline" data-scene="3" data-step="6">  <span class="ok">✓</span> api  ready</span>
+            </div>
+            <figure class="aw-try-shot" data-try-shot>
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    {{ '/assets/images/demo-menu-page-640.webp' | relative_url }} 640w,
+                    {{ '/assets/images/demo-menu-page-1000.webp' | relative_url }} 1000w,
+                    {{ '/assets/images/demo-menu-page-1200.webp' | relative_url }} 1200w,
+                    {{ '/assets/images/demo-menu-page-2000.webp' | relative_url }} 2000w
+                  "
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                >
+                <source
+                  type="image/jpeg"
+                  srcset="
+                    {{ '/assets/images/demo-menu-page-640.jpg' | relative_url }} 640w,
+                    {{ '/assets/images/demo-menu-page-1000.jpg' | relative_url }} 1000w,
+                    {{ '/assets/images/demo-menu-page-1200.jpg' | relative_url }} 1200w,
+                    {{ '/assets/images/demo-menu-page-2000.jpg' | relative_url }} 2000w
+                  "
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                >
+                <img src="{{ '/assets/images/demo-menu-page.jpg' | relative_url }}" alt="La page ouverte par la démo : la carte d’un restaurant servie par deux services que Flisk a lancés en processus locaux" width="2000" height="1250" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </div>
+          <div class="aw-try-controls" data-try-controls hidden>
+            <button type="button" class="aw-btn aw-btn-solid aw-try-run" data-try-run data-cta="try_run_demo"><kbd aria-hidden="true">Entrée</kbd><span data-try-run-label>Lancer</span></button>
+            <a class="aw-btn aw-btn-solid aw-try-run" href="#paths" data-try-own data-cta="try_own_app" hidden>Lancer sur votre application</a>
+            <button type="button" class="aw-try-replay" data-try-replay hidden>Rejouer</button>
+          </div>
+        </div>
+        <p class="aw-try-note" data-try-note>Sortie réelle, rejouée plus vite qu’à l’origine. Sans Docker, vous obtenez cette application à deux services. <a href="{{ '/docs/claims/' | relative_url }}#homepage-terminal">Comment elles ont été capturées</a></p>
+      </aside>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS: what `flisk connect` gives an agent ================= -->
+  <section class="aw-section is-alt" id="tools">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ tool_count }}</span> outils <em>pour votre agent</em></h2>
+      <div class="fr-trio">
+        <div class="fr-three">
+          {%- for g in home.tools %}
+          <div><h3>{{ g.name }} <span>{{ g.items.size }}</span></h3><p class="fr-cap">{{ g.what }}</p><p class="fr-tags">{% for t in g.items %}<code>{{ t }}</code>{% endfor %}</p></div>
+          {%- endfor %}
+        </div>
+        <div class="fr-dark">
+          <p class="fr-cap">Une commande le connecte</p>
+          <ul>
+            {%- for c in home.connect %}
+            <li data-copy-box>{% include tool-logo.html logo=c.logo name=c.name %}<b>{{ c.name }}</b><code>{{ c.command }}</code><button class="aw-install-copy" type="button" data-copy-text="{{ c.command }}" data-cta="copy_{{ c.command | slugify }}" aria-label="Copier la commande pour {{ c.name }}"><i class="bi bi-copy" aria-hidden="true"></i><span>Copier</span></button><span class="visually-hidden" data-copy-status aria-live="polite"></span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="fr-note">Ils tournent sur votre machine. De nombreuses variables d’environnement sont masquées avant que votre agent voie un log. <a href="{{ '/agents/' | relative_url }}">En savoir plus sur les agents</a></p>
+    </div>
+  </section>
+
+  <!-- ================= SCALE: the "boot" and "memory" runs in _data/benchmarks.yml ================= -->
+  {%- assign boot = site.data.i18n_home.fr.benchmarks | where: "id", "boot" | first %}
+  {%- assign memory = site.data.i18n_home.fr.benchmarks | where: "id", "memory" | first %}
+  <section class="aw-section" id="scale">
+    <div class="aw-wrap">
+      <h2>{{ site.data.flisk.scale_plain }} services<br><em>sur un seul ordinateur</em></h2>
+      <p class="fr-aside">Secondes avant que chaque <br>service soit opérationnel</p>
+      <div class="fr-chart" role="list" aria-label="{{ boot.title }}, en secondes">
+        {%- for r in boot.rows %}
+        <div role="listitem" class="fr-col{% if r.key %} is-key{% endif %}" style="--h: {{ r.value | times: 100.0 | divided_by: boot.scale | round: 1 }}%; --i: {{ forloop.index0 }}"><i></i><b>{{ r.display }}</b><p>{{ r.label }}<span>{{ boot.row_suffix }}</span></p></div>
+        {%- endfor %}
+      </div>
+      <ul class="fr-strip">
+        <li><strong>{{ boot.stats[0].value | remove: " " }}</strong><p>opérationnels<span>dans le plus grand essai</span></p></li>
+        <li><strong>{{ memory.stats[0].value }}</strong><p>de mémoire<span>pour les {{ site.data.flisk.scale_plain }} réunis</span></p></li>
+        <li><strong>{{ boot.stats[1].value }}</strong><p>plantage<span>à chaque essai</span></p></li>
+      </ul>
+      <p class="fr-note">De minuscules services de contrôle de santé, un essai par taille, sur un ordinateur de 16 Go. L’essai à 80 tournait sur une machine plus chargée que celui à 100. De vrais services demandent plus. <a href="{{ '/docs/claims/' | relative_url }}#benchmark-panel">Tous les chiffres et leur mesure</a></p>
+    </div>
+  </section>
+
+  <!-- ================= STARTERS ================= -->
+  <section class="aw-section is-alt" id="starters">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ home.starters_all.size }}</span> applications <em>pour démarrer</em></h2>
+      <ul class="fr-apps">
+        {%- for s in home.starters %}
+        <li><a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/starters.md" target="_blank" rel="noopener" data-cta="starter_{{ s.key }}">
+          <span class="fr-thumb{% unless s.docker %} is-dark{% endunless %}"><img src="{{ '/assets/img/' | append: s.icon | append: '.svg' | relative_url }}" alt="" width="58" height="58" loading="lazy"><code>flisk project {{ s.key }}</code></span>
+          <b>{{ s.name }}</b><span>{{ s.text }}</span></a></li>
+        {%- endfor %}
+      </ul>
+      <p class="fr-note">Les deux foncées démarrent sans Docker. <code>flisk project --list</code> les affiche toutes {{ home.starters_all.size }}.</p>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS: the bad news, stated where the decision is made. Every line points at the file that says it. ================= -->
+  <section class="aw-section aw-limits" id="limits">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Ce que Flisk <em>ne fait pas</em></h2>
+        <p>Les limites d’abord. Chaque ligne renvoie au fichier qui le dit.</p>
+      </div>
+      <ul class="aw-limits-list">
+        <li><strong>Pas un outil de déploiement.</strong> Il lance votre application sur votre machine. La production reste sur Helm ou sur ce que vous utilisez déjà. <a href="{{ '/docs/claims/' | relative_url }}">Affirmations et preuves</a></li>
+        <li><strong>Les simples processus ne se rechargent pas à l’enregistrement.</strong> Un service lancé en processus local doit être arrêté puis relancé pour prendre un changement. Les stacks en conteneurs se mettent à jour à chaud. <a href="{{ '/fr/docs/quickstart/' | relative_url }}">Démarrage rapide</a></li>
+        <li><strong>Les images de conteneurs sont fixées par tag de version, pas par digest.</strong> Le téléchargement de l’image de base ne vérifie aucune signature. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#images" target="_blank" rel="noopener">Notes de sécurité</a></li>
+        <li><strong>La signature couvre les sommes de contrôle, pas chaque binaire.</strong> Il n’y a pas encore de SBOM. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#releases" target="_blank" rel="noopener">Comment vérifier une version</a></li>
+        <li><strong>Aucun audit de sécurité externe.</strong> Ce qui a été vérifié, et ce qui ne l’a pas été, est détaillé ligne par ligne. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">Dossier d’assurance</a></li>
+        <li><strong>Deux mainteneurs, pas de contrat de support.</strong> Les correctifs vont dans la dernière version. Nous visons une réponse sous un jour ouvré. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">À quoi vous attendre</a></li>
+      </ul>
+      <p class="aw-limits-status">Stabilité : 1.x pour le développement local. Les fichiers générés sont un contrat ; vérifiez-les avec flisk config verify. La CLI principale est sous MIT et ne demande aucune clé. Premium est facultatif.</p>
+      <p class="aw-bench-share">Curieux de sa vitesse ? <a href="{{ '/docs/claims/' | relative_url }}">Voyez les chiffres mesurés</a> ou <a href="https://github.com/flisk-sh/flisk-cli/discussions/categories/show-and-tell" target="_blank" rel="noopener">partagez les vôtres ↗</a></p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ: plain list with + and - toggles ================= -->
+  <section class="aw-section aw-faq is-alt" id="faq">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Réponses <em>honnêtes</em></h2>
+        <p>Les mêmes réponses que nous donnons en revue technique.</p>
+      </div>
+
+      <div class="aw-faq-list">
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Pourquoi pas Docker Compose Watch ?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">Compose Watch synchronise, reconstruit ou redémarre à l’enregistrement (<a href="https://docs.docker.com/compose/how-tos/file-watch/" target="_blank" rel="noopener">documentation Docker</a>, vérifié en novembre 2026). Si cela vous suffit, gardez-le. Un agent peut déjà lancer <code>docker compose</code> ; <code>flisk connect</code> ajoute des outils MCP pour les vérifications de la machine, l’état, les logs et les redémarrages. Flisk peut importer votre fichier Compose.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Que voit mon agent IA dans les logs ?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">L’outil <code>logs</code> renvoie les dernières lignes de log à votre agent sur votre machine, et Flisk ne les envoie jamais ailleurs : sa télémétrie est désactivée par défaut, et ce n’est qu’un comptage hebdomadaire si vous acceptez. Les versions actuelles masquent de nombreuses variables et les formats de clés courants, mais ce n’est pas un détecteur de secrets complet. Ce que votre agent envoie à son fournisseur de modèle dépend de l’agent.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Puis-je lancer deux projets à la fois ?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">En général oui, pour des stacks en conteneurs avec des noms de projet différents : quand des ports sont pris, Flisk déplace Traefik, Postgres et l’interface Tilt vers des ports libres. Les ports que vous fixez vous-même, y compris <code>extraPorts</code>, ne sont pas déplacés. Un service en processus local n’est pas déplacé, donc <code>flisk up</code> échoue si son port est occupé.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Et si ma clé Premium expire ?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a"><code>flisk up</code> lance toujours la stack gratuite. Les extras Premium peuvent cesser de fonctionner ou être remplacés par leurs versions gratuites à la prochaine régénération de votre projet par Flisk.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Il nous faut Kubernetes en production</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">Le développement local n’a pas à reproduire la production. Les 14 petits services étaient opérationnels en 4,6 s sur un M1 de 16 Go, images déjà présentes. Ce n’est pas un démarrage à froid. La production reste sur Helm. <a href="{{ '/docs/claims/' | relative_url }}">Détails de l’affirmation</a>.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Et la CI/CD ?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">Flisk est totalement découplé de votre CI. Utilisez-le pour le développement local et ce que vous voulez pour la CI/CD. Rien à migrer plus tard.</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>{{ site.data.flisk.scale_plain }} services en local, est-ce réaliste ?</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">Comme test de démarrage, oui : ce jeu d’essai <code>/health</code> généré contient {{ site.data.flisk.scale_plain }} petits services (environ 20 lignes chacun), tous devenus opérationnels via Traefik en {{ site.data.flisk.erp_boot_seconds }} s sur un runner CI vierge, images construites de zéro (<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">le jeu d’essai</a>). C’est un test de montée en charge, pas un vrai ERP. De vrais services avec de vraies dépendances consomment plus de mémoire. Le démarrage sélectif ne lance que ce sur quoi vous travaillez, et les couches de base L1 à L4 sont réutilisées lors des reconstructions. Le démon de découverte ne régénère que ce qui a changé. Notre quotidien est une stack de {{ site.data.flisk.demo_services }} services sur un {{ site.data.flisk.machine }} ; le même moteur fait tourner chaque jour un monorepo de {{ site.data.flisk.monorepo_services }} services.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING (Action) ================= -->
+  <section class="aw-section aw-pricing-band" id="pricing">
+    <div id="replaces" class="aw-anchor-target"></div>
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Gratuit. <em>Des extras pour les équipes</em></h2>
+        <p>Le cœur reste gratuit, et la plupart des équipes devraient s’en tenir là. Premium est une clé distincte pour les extras payants ; aucune clé n’est requise pour lancer <span class="aw-mono">flisk up</span>. <a href="{{ '/waiting/' | relative_url }}">Voir ce que coûte l’attente</a>.</p>
+      </div>
+
+      <div class="aw-pricing-grid">
+        <div class="aw-price-card">
+          <div class="aw-price-name">Gratuit</div>
+          <div class="aw-price-value">{{ site.data.flisk.community_price }} <small>/ cœur MIT</small></div>
+          <p class="aw-price-desc">La CLI complète, sous licence MIT, sans clé de licence.</p>
+          <ul class="aw-price-list">
+            <li><code>flisk up</code>, scaffolding, Traefik, Postgres, mise à jour à chaud avec Tilt, couches de base</li>
+            <li>Playwright, C4 et AGENTS.md, si vous les générez dans votre dépôt</li>
+            <li>Aucune clé requise pour la CLI principale</li>
+            <li>Support de la communauté</li>
+          </ul>
+          <a class="aw-price-cta" href="{{ '/fr/docs/quickstart/' | relative_url }}" data-cta="pricing_free">Commencer gratuitement →</a>
+        </div>
+
+        <div class="aw-price-card aw-price-featured">
+          <div class="aw-price-name">Premium</div>
+          <div class="aw-price-value">${{ site.data.flisk.team_price }} <small>/ dév. / mois</small></div>
+          <p class="aw-price-desc">Débloque les extras payants.</p>
+          <ul class="aw-price-list">
+            <li>Tout ce qui est gratuit</li>
+            <li>Registre npm privé Verdaccio, squelette DDD et mise en veille avec Sablier</li>
+            <li>Implémentations prêtes de Playwright, C4 et AGENTS.md, téléchargées avec votre clé</li>
+            <li>Jusqu’à {{ site.data.flisk.premium_project_limit }} identifiants de projet par clé</li>
+            <li>Séance de prise en main pour votre stack</li>
+          </ul>
+          <p class="aw-price-footnote aw-trial-note">14 jours gratuits. Sans carte. Aucun prélèvement automatique. Connectez-vous avec GitHub pour obtenir votre clé.</p>
+          <button type="button" class="aw-price-cta aw-trial-btn" id="trial-btn" data-cta="pricing_trial">Essayer Premium 14 jours</button>
+          <p class="aw-trial-error" id="trial-error" role="alert" hidden></p>
+          <div class="aw-trial-key" id="trial-key-panel" hidden>
+            <p class="aw-trial-key-head">Votre clé Premium <span id="trial-expires"></span></p>
+            <code class="aw-trial-key-value" id="trial-key"></code>
+            <button type="button" class="aw-trial-copy" id="trial-copy">Copier la ligne export</button>
+            <p class="aw-price-footnote">Exécutez ceci une fois dans votre shell, puis <span class="aw-mono">flisk up</span>. Gardez la clé secrète : elle débloque les extras payants pour votre équipe.</p>
+          </div>
+          <p class="aw-price-footnote">Vous savez déjà que vous voulez payer ? <a href="#waitlist" data-cta="pricing_premium">Demander une licence payante</a>.</p>
+        </div>
+      </div>
+
+      <div class="aw-why">
+        <h3>Ce que valent ${{ site.data.flisk.team_price }}</h3>
+        <div class="aw-why-grid">
+          <div class="aw-why-item">
+            <strong>Cœur gratuit et Docker Compose</strong>
+            <p>Les deux sont gratuits. Si Compose fait déjà ce qu’il vous faut, gardez-le. Le cœur MIT de Flisk peut importer votre fichier Compose et ajoute le scaffolding, le routage Traefik, Postgres, la mise à jour à chaud avec Tilt et les couches de base.</p>
+          </div>
+          <div class="aw-why-item">
+            <strong>Ce qu’ajoutent ${{ site.data.flisk.team_price }}</strong>
+            <p>Les extras de l’offre Premium, pour {{ site.data.flisk.premium_project_limit }} identifiants de projet au plus par clé.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPONSOR ================= -->
+  <section class="aw-section aw-sponsor is-alt" id="sponsor">
+    <div class="aw-wrap">
+      <p class="aw-sponsor-text"><strong>Le cœur de Flisk est gratuit et sous MIT, et le restera.</strong> Les sponsors financent le travail derrière : les versions, la démo qui doit toujours marcher et les réponses à vos issues.</p>
+      <a class="aw-btn aw-btn-solid" href="https://github.com/sponsors/flisk-sh" target="_blank" rel="noopener" data-cta="sponsor_section">Sponsoriser Flisk sur GitHub</a>
+    </div>
+  </section>
+
+  <!-- ================= CTA / LICENSE REQUEST (Action) ================= -->
+  <section class="aw-section aw-cta aw-cta-quiet" id="waitlist">
+    <div class="aw-wrap">
+      <h2>Obtenez votre<br />licence Premium.</h2>
+      <p class="aw-cta-sub">Le cœur reste gratuit. Premium est une clé distincte pour les extras payants ; aucune clé requise pour lancer <span class="aw-mono">flisk up</span>.</p>
+
+      <details class="aw-license" data-license>
+        <summary class="aw-btn aw-btn-ghost" data-cta="license_open">Demander une licence</summary>
+      <form class="aw-form" onsubmit="handleLicenseSubmit(event); return false;">
+        <label for="waitlist-email">Votre e-mail <span class="aw-form-hint">(obligatoire : c’est le seul moyen de vous envoyer votre clé ou de répondre)</span></label>
+        <input type="email" id="waitlist-email" placeholder="vous@entreprise.fr" required />
+
+        <label>Quelle licence voulez-vous ?</label>
+        <div class="aw-features">
+          <label><input type="radio" name="license-plan" class="plan-radio" value="Premium — ${{ site.data.flisk.team_price }}/dev/month, up to {{ site.data.flisk.premium_project_limit }} project IDs per key" checked /> Premium, ${{ site.data.flisk.team_price }}/dév./mois</label>
+        </div>
+
+        <label>Quelles fonctions vous intéressent ?</label>
+        <div class="aw-features">
+          <label><input type="checkbox" class="feature-checkbox" value="Local service development" /> Développement local de services</label>
+          <label><input type="checkbox" class="feature-checkbox" value="{{ site.data.flisk.scale_services }} services scale" /> {{ site.data.flisk.scale_services }} services</label>
+          {% for feature in site.data.flisk.waitlist_features %}
+          <label><input type="checkbox" class="feature-checkbox" value="{{ feature }}" /> {{ feature }}</label>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="aw-btn aw-btn-solid" id="waitlist-submit-btn">Demander ma licence →</button>
+        <p class="aw-form-note">La version gratuite n’a pas besoin de clé : installez et lancez <span class="aw-mono">flisk up</span>. Les demandes Premium sont envoyées directement, sans client de messagerie, sans spam, désinscription à tout moment.</p>
+        <div class="aw-form-note aw-issued-key" id="waitlist-request-received" style="display:none;">
+          Demande reçue. Nous vous répondrons par e-mail. Merci de votre intérêt pour Flisk !
+        </div>
+        <p class="aw-form-note aw-inline-error" id="waitlist-inline-error" style="display:none;"></p>
+        <p class="aw-form-note aw-mailto-fallback" id="waitlist-mailto-fallback" style="display:none;">
+          Impossible de joindre notre serveur. <a id="waitlist-mailto-link" href="#">Cliquez ici pour nous écrire</a>, ou
+          <button type="button" id="waitlist-copy-btn" class="aw-btn-link">copiez le message</button>.
+        </p>
+      </form>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= CLOSE: back to the one action ================= -->
+  <section class="aw-section aw-final" id="try">
+    <div class="aw-wrap">
+      <div>
+        <h2>Une commande.<br><em>Toute votre application.</em></h2>
+        {% include i18n/fr/demo-box.html source="final" %}
+        <a class="fr-listed" href="https://peerpush.com/p/flisk-cli" target="_blank" rel="noopener"><img src="https://peerpush.com/p/flisk-cli/badge.png" alt="Flisk CLI sur PeerPush" width="230" height="65" loading="lazy"></a>
+      </div>
+      <span class="fr-badge" aria-hidden="true"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="118" height="118" loading="lazy"></span>
+    </div>
+  </section>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Premium requests are filed via the worker for manual follow-up.
+   Free needs no license key; the quickstart is the path for free users.
+   mailto is only a last-resort fallback if the worker itself is unreachable. */
+var REQUEST_LICENSE_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/request-license';
+
+/* Premium trial key. The button sends the visitor to login.flisk.si (GitHub sign-in). They come back with a
+   60-second signed ?flisk_token=. We strip it from the address at once, post it to the worker, and show the key.
+   One trial per GitHub account; asking again while it runs shows the same key. */
+var TRIAL_KEY_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/trial-key';
+var LOGIN_START_URL = 'https://login.flisk.si/start?return=';
+
+function trialEls() {
+  return {
+    btn: document.getElementById('trial-btn'), err: document.getElementById('trial-error'),
+    panel: document.getElementById('trial-key-panel'), key: document.getElementById('trial-key'),
+    expires: document.getElementById('trial-expires'), copy: document.getElementById('trial-copy')
+  };
+}
+
+function trialFail(message) {
+  var el = trialEls();
+  el.err.textContent = message;
+  el.err.hidden = false;
+  el.btn.disabled = false;
+  el.btn.textContent = 'Essayer Premium 14 jours';
+}
+
+async function redeemTrialToken(token) {
+  var el = trialEls();
+  el.btn.disabled = true;
+  el.btn.textContent = 'Récupération de votre clé…';
+  try {
+    var res = await fetch(TRIAL_KEY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    });
+    var body = await res.json().catch(function () { return {}; });
+    if (!res.ok || !body.key) {
+      trialFail(body.error || 'Impossible de délivrer une clé pour le moment. Demandez une licence payante ci-dessous ou réessayez bientôt.');
+      return;
+    }
+    el.key.textContent = body.key;
+    el.expires.textContent = body.expires ? '(works until ' + body.expires + ')' : '';
+    el.panel.hidden = false;
+    el.btn.hidden = true;
+    el.copy.onclick = function () {
+      var line = 'export FLISK_LICENSE_KEY=' + body.key;
+      if (navigator.clipboard) navigator.clipboard.writeText(line).then(function () { el.copy.textContent = 'Copié'; });
+    };
+  } catch (err) {
+    trialFail('Service de clés injoignable. Réessayez bientôt.');
+  }
+}
+
+(function initTrial() {
+  var el = trialEls();
+  if (!el.btn) return;
+  el.btn.addEventListener('click', function () {
+    window.location.href = LOGIN_START_URL + encodeURIComponent(window.location.origin + window.location.pathname + '#pricing');
+  });
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('flisk_token');
+  if (!token) return;
+  params.delete('flisk_token');
+  var rest = params.toString();
+  history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+  redeemTrialToken(token);
+})();
+
+async function handleLicenseSubmit(event) {
+  event.preventDefault();
+  // Disable immediately, before any awaiting, so a slow network request
+  // can't be mistaken for a dead button and mashed repeatedly.
+  var btn = document.getElementById('waitlist-submit-btn');
+  var originalLabel = btn.textContent;
+  btn.disabled = true;
+  hideInlineError();
+
+  var emailInput = document.getElementById('waitlist-email').value.trim();
+  var planRadio = document.querySelector('.plan-radio:checked');
+  var plan = planRadio ? planRadio.value : 'Premium — ${{ site.data.flisk.team_price }}/dev/month';
+
+  // Belt-and-braces on top of the input's `required` attribute: without an
+  // email there is no way left to send a key or follow up on a
+  // request (mailto no longer runs on the happy path), so a submission
+  // with no email is never useful - refuse it outright instead of filing
+  // a request nobody can act on.
+  if (!emailInput) {
+    showInlineError('Indiquez votre e-mail : c’est le seul moyen de vous envoyer une clé ou une réponse.');
+    btn.disabled = false;
+    btn.textContent = originalLabel;
+    return;
+  }
+
+  btn.textContent = 'Envoi de votre demande…';
+  var checkboxes = document.querySelectorAll('.feature-checkbox:checked');
+  var requestedFeatures = [];
+  checkboxes.forEach(function (cb) { requestedFeatures.push(cb.value); });
+
+  try {
+    var reqRes = await fetch(REQUEST_LICENSE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan: plan, email: emailInput, requestedFeatures: requestedFeatures })
+    });
+    if (reqRes.status === 429) {
+      var reqLimitBody = await reqRes.json().catch(function () { return {}; });
+      showInlineError(reqLimitBody.error || 'Trop de demandes. Réessayez bientôt.');
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+      return;
+    }
+    if (!reqRes.ok) throw new Error('request failed: HTTP ' + reqRes.status);
+    showRequestReceived();
+    // Request is filed - remove the button so it can't be resubmitted.
+    btn.style.display = 'none';
+  } catch (err) {
+    console.warn('License request submission failed, falling back to email:', err);
+    sendWaitlistEmail(btn, originalLabel);
+  }
+}
+
+function showRequestReceived() {
+  var box = document.getElementById('waitlist-request-received');
+  if (!box) return;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function showInlineError(message) {
+  var box = document.getElementById('waitlist-inline-error');
+  if (!box) return;
+  box.textContent = message;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function hideInlineError() {
+  var box = document.getElementById('waitlist-inline-error');
+  if (box) box.style.display = 'none';
+}
+
+/* License request mailto */
+function sendWaitlistEmail(btn, originalLabel) {
+  var emailInput = document.getElementById('waitlist-email').value.trim();
+  var email = emailInput || '(see From: in your email app)';
+  var planRadio = document.querySelector('.plan-radio:checked');
+  var plan = planRadio ? planRadio.value : 'Premium — ${{ site.data.flisk.team_price }}/dev/month';
+  var checkboxes = document.querySelectorAll('.feature-checkbox:checked');
+  var features = [];
+  checkboxes.forEach(function (cb) { features.push(cb.value); });
+  var featuresList = features.length > 0
+    ? features.map(function (f) { return '[x] ' + f; }).join('\n')
+    : '(no features selected)';
+  var subject = 'Flisk License Request - ' + plan.split(' — ')[0];
+  var body = 'Hi Flisk team!\n\n' +
+    "I'd like to request a Flisk license.\n\n" +
+    'Plan: ' + plan + '\n' +
+    'My email: ' + email + '\n\n' +
+    "I'm interested in these features:\n" + featuresList + '\n\n' +
+    "What I'm building: (tell us about your project)\n\nThanks!\n---\nSent from https://flisk.sh/";
+  var mailtoUrl = 'mailto:hello@flisk.sh?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+  // A real anchor click hands off to the OS mail-client protocol handler more
+  // reliably across browsers/macOS versions than a script-set location.href.
+  var link = document.createElement('a');
+  link.href = mailtoUrl;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  // There is no reliable "mailto succeeded" signal across browsers/OSes, so
+  // rather than guess (and risk the click looking dead when no mail client
+  // is configured), always reveal the manual fallback right away.
+  var fallback = document.getElementById('waitlist-mailto-fallback');
+  var fallbackLink = document.getElementById('waitlist-mailto-link');
+  var copyBtn = document.getElementById('waitlist-copy-btn');
+  fallbackLink.href = mailtoUrl;
+  fallback.style.display = 'block';
+  fallback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  // Confirm the click registered even when the OS has no default mail
+  // client to actually open — otherwise the button looks unchanged and
+  // invites repeat clicks.
+  if (btn) {
+    btn.textContent = 'Demande préparée ↓';
+    window.setTimeout(function () {
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }, 1800);
+  }
+
+  copyBtn.onclick = function () {
+    var fullMessage = 'To: hello@flisk.sh\nSubject: ' + subject + '\n\n' + body;
+    navigator.clipboard.writeText(fullMessage).then(function () {
+      copyBtn.textContent = 'Copié !';
+      window.setTimeout(function () { copyBtn.textContent = 'copiez le message'; }, 2000);
+    }, function () {
+      copyBtn.textContent = 'Copie impossible. Sélectionnez le message à la main.';
+      window.setTimeout(function () { copyBtn.textContent = 'copiez le message'; }, 2500);
+    });
+  };
+}
+
+window.handleLicenseSubmit = handleLicenseSubmit;
+});
+</script>
+<script src="{{ site.baseurl }}/assets/js/home-journey.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ site.baseurl }}/assets/js/front.js?v={{ site.time | date: '%s' }}" data-three="{{ '/assets/vendor/three-0.128.0.min.js' | relative_url }}" data-mark="{{ site.baseurl }}/assets/js/front-mark.js?v={{ site.time | date: '%s' }}" defer></script>
