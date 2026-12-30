@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // Finds the text a visitor reads in the English home page, and puts another language in its place.
 // A unit is a run of text with its inline tags and Liquid values, written as {0}, {1}, so a sentence stays whole.
-const TOKEN = /(<!--[\s\S]*?-->|\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|\{%-?\s*capture[\s\S]*?endcapture\s*-?%\}|<(script|style|pre|svg)\b[\s\S]*?<\/\2>|<code\b[^>]*>(?:\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|[\s\S])*?<\/code>|\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}|<\/?[a-zA-Z](?:\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|"[^"]*"|'[^']*'|[^>"'])*>)/g;
+const TOKEN = /(<!--[\s\S]*?-->|\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|\{%-?\s*capture[\s\S]*?endcapture\s*-?%\}|<(script|style|pre|svg)\b[\s\S]*?<\/\2>|<code\b[^>]*>(?:\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|[^{]|\{(?!\{|\%))*?<\/code>|\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}|<\/?[a-zA-Z](?:\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|"[^"]*"|'[^']*'|[^>"'])*>)/g;
 const INLINE = /^(\{\{|<code\b|<\/?(a|strong|em|span|b|br|i|small|kbd|sup)\b)/;
 const ATTRIBUTE = /\b(alt|aria-label|title|placeholder|data-step-label)="([^"]*)"/g;
 // Replayed terminal output and code stay as they were printed.
