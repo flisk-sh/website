@@ -1,0 +1,80 @@
+---
+layout: default
+lang: es
+en_url: /docs/quickstart/
+zh_url: /zh/docs/quickstart/
+de_url: /de/docs/quickstart/
+fr_url: /fr/docs/quickstart/
+title: Inicio rápido - Flisk CLI
+description: "Instala Flisk, revisa tu ordenador con flisk doctor y arranca una app lista con flisk up. Cada paso muestra qué ejecutar y qué deberías ver."
+---
+
+<div class="aw">
+  <section class="aw-section aw-docs-section">
+    <div class="aw-wrap aw-docs">
+      <div class="aw-docs-body aw-docs-body--tight">
+        <h1>Inicio rápido</h1>
+        <p class="aw-lead">Instala Flisk y arranca una app lista: un rastreador de pedidos con API, base de datos Postgres, tarea en segundo plano y sitio web.</p>
+        <p>Necesitas <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">Docker</a> en marcha y <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt</a> instalado. Se admiten macOS, Linux y Ubuntu en WSL2. Para Windows mira <a href="#windows-setup">Windows</a>. ¿Sin Docker? Prueba la <a href="#just-look">demo de un solo comando</a>.</p>
+        <p class="aw-docs-foot">Esta página está traducida automáticamente. Las correcciones de hablantes nativos son bienvenidas. Las demás páginas de la documentación solo están disponibles por ahora en <a href="{{ '/docs/' | relative_url }}">inglés</a>.</p>
+
+        <h2 id="install">1. Instalar Flisk</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>curl -fsSL https://flisk.sh/install.sh | sh
+flisk --version</pre>
+        </div>
+        <p><strong>Deberías ver:</strong> un número de versión. Si ves <code>command not found</code>, ve a <a href="#if-it-fails">Si falla</a>.</p>
+        <p>También puedes dejar la instalación a tu agente de IA: pega esta línea en el chat de tu herramienta de programación con IA: <code>Please install Flisk and configure its local MCP server for this agent: {{ '/llms.txt' | absolute_url }}</code>. Otras formas de instalar (npm, pnpm, bun) están en la <a href="{{ '/docs/quickstart/' | relative_url }}#install">versión en inglés</a>.</p>
+
+        <h2 id="check">2. Revisar tu ordenador</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>flisk doctor</pre>
+        </div>
+        <p><strong>Deberías ver:</strong> una lista de comprobaciones, cuya última línea empieza por <code>Doctor passed</code>. Las líneas amarillas son avisos, no errores. Si una comprobación falla, doctor te dice qué instalar o arrancar.</p>
+
+        <h2 id="run">3. Arrancar la app</h2>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>git clone https://github.com/flisk-sh/flisk-example
+cd flisk-example
+flisk up</pre>
+        </div>
+        <p><strong>Deberías ver:</strong> Flisk explica cada paso y luego muestra los enlaces a la web y a la API. Abre uno y deja <code>flisk up</code> en marcha. ¿No aparecen enlaces? Ejecuta <code>flisk networks</code> en una segunda terminal. Para parar todos los servicios: <code>flisk down</code>.</p>
+
+        <h2 id="if-it-fails">Si falla</h2>
+        <div class="aw-docs-table-wrap">
+          <table class="aw-docs-table">
+            <thead><tr><th scope="col">Ves</th><th scope="col">Qué haces</th></tr></thead>
+            <tbody>
+              <tr><td><code>flisk: command not found</code></td><td>El instalador mostró una línea <code>export PATH=…</code>. Ejecútala y abre una terminal nueva.</td></tr>
+              <tr><td><code>Docker (or a compatible container runtime) is not running</code></td><td>Arranca Docker Desktop, o ejecuta <code>colima start</code>; en Linux, <code>sudo systemctl start docker</code>. Comprueba con <code>docker ps</code>.</td></tr>
+              <tr><td><code>Tilt CLI is not installed</code></td><td>En macOS: <code>brew install tilt</code>. En Linux sigue la <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">página de instalación de Tilt</a>. Comprueba con <code>tilt version</code>.</td></tr>
+              <tr><td><code>Ports Flisk needs are taken</code></td><td>Otro programa ocupa el puerto. Mira <a href="{{ '/docs/troubleshooting/' | relative_url }}#ports">Puertos</a> (en inglés).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>¿Otra cosa? Ejecuta <code>flisk doctor</code> y busca el mensaje en <a href="{{ '/docs/troubleshooting/' | relative_url }}">Solución de problemas</a> (en inglés).</p>
+
+        <h2 id="more">Si lo necesitas</h2>
+        <h3 id="just-look">¿Sin Docker? La demo de un solo comando</h3>
+        <p>Necesita Node.js {{ site.data.flisk.prereq_node }}. No hay nada que instalar. Arranca una app pequeña (una web y una API) y la abre en el navegador.</p>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre>npx @flisk-sh/flisk demo</pre>
+        </div>
+
+        <h3 id="windows-setup">Windows</h3>
+        <p>Lo mejor es Ubuntu en WSL2 y luego los tres pasos de arriba. Aquí tienes la <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/wsl2.md">configuración de Ubuntu en WSL2</a>. En Windows normal (AMD64) puedes instalar Flisk y ejecutar <code>flisk demo</code>, pero no arrancar apps con Docker. Instalación en PowerShell:</p>
+        <div class="aw-codeblock">
+          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>PowerShell</span></div>
+          <pre>irm https://flisk.sh/install.ps1 | iex</pre>
+        </div>
+        <p>Cierra PowerShell, abre una ventana nueva y comprueba: <code>flisk --version</code>, <code>flisk runtime --check-assets</code>, <code>flisk doctor</code>. En Windows normal, <code>flisk doctor</code> dirá que las apps con Docker necesitan WSL2 Ubuntu. Es lo esperado. No hay versión para Windows ARM64.</p>
+
+        <p id="next"><strong>Después:</strong> <a href="{{ '/docs/examples/' | relative_url }}">copia otra app lista</a>, <a href="{{ '/docs/configuration/' | relative_url }}">mira todos los ajustes en <code>service.json</code></a> o <a href="{{ '/docs/cli/' | relative_url }}">todos los comandos en una página</a> (todo en inglés).</p>
+      </div>
+    </div>
+  </section>
+</div>

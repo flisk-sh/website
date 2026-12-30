@@ -11,6 +11,7 @@ const languages = [
   { code: 'zh', lang: 'zh-Hans', label: '中文', machineNote: /机器翻译/ },
   { code: 'de', lang: 'de', label: 'Deutsch', machineNote: /maschinell übersetzt/ },
   { code: 'fr', lang: 'fr', label: 'Français', machineNote: /traduite automatiquement/ },
+  { code: 'es', lang: 'es', label: 'Español', machineNote: /traducida automáticamente/ },
 ];
 const pages = [
   ['index.html', '/'],

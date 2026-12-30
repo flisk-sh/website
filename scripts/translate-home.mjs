@@ -11,7 +11,7 @@ import { translate } from './home-text.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(ROOT + p, 'utf8');
-export const LANGUAGES = ['de', 'fr', 'zh'];
+export const LANGUAGES = ['de', 'fr', 'zh', 'es'];
 const INCLUDES = ['demo-box.html', 'command-block.html'];
 const DATA = ['home', 'loop', 'benchmarks'];
 const TRANSLATED_KEYS = new Set(['name', 'what', 'text', 'title', 'verb', 'tab', 'proof', 'link_text', 'row_suffix']);
@@ -20,11 +20,13 @@ const NOTES = {
   de: 'Diese Seite ist maschinell übersetzt. Korrekturen von Muttersprachlern sind willkommen. Die übrigen Seiten gibt es vorerst nur auf Englisch.',
   fr: 'Cette page est traduite automatiquement. Les corrections de locuteurs natifs sont les bienvenues. Les autres pages ne sont pour l’instant disponibles qu’en anglais.',
   zh: '本页为机器翻译，欢迎母语者指正。其他页面目前仅提供英文版。',
+  es: 'Esta página está traducida automáticamente. Las correcciones de hablantes nativos son bienvenidas. Las demás páginas solo están disponibles en inglés por ahora.',
 };
 const HEAD = {
   de: { lang: 'de', title: 'Flisk: Deine ganze App lokal mit einem Befehl', description: 'Starte deine ganze Multi-Service-App lokal mit einem Befehl. Ein MCP-Server lässt Claude Code, Cursor und Codex sie starten, ihre Logs lesen und Fehler beheben. Kostenlos, MIT.' },
   fr: { lang: 'fr', title: 'Flisk : toute votre application en local, en une commande', description: 'Lancez toute votre application multi-services en local avec une seule commande. Un serveur MCP permet à Claude Code, Cursor et Codex de la démarrer, de lire ses logs et de la réparer. Gratuit, MIT.' },
   zh: { lang: 'zh-Hans', title: 'Flisk：一条命令在本地运行整个应用', description: '用一条命令在本地运行整个多服务应用。MCP 服务器让 Claude Code、Cursor 和 Codex 启动它、读取日志并修复问题。免费，MIT 许可。' },
+  es: { lang: 'es', title: 'Flisk: toda tu app en local con un solo comando', description: 'Ejecuta toda tu app de varios servicios en local con un solo comando. Un servidor MCP permite que Claude Code, Cursor y Codex la inicien, lean sus logs y reparen lo que falle. Gratis, MIT.' },
 };
 
 export const words = () => JSON.parse(read('scripts/home-words.json'));
@@ -61,7 +63,7 @@ function build(lang, dict) {
 
   for (const name of INCLUDES) out[`_includes/i18n/${lang}/${name}`] = stops(markup(read(`_includes/${name}`)));
 
-  const others = ['zh', 'de', 'fr'].filter((l) => l !== lang).map((l) => `${l}_url: /${l}/`);
+  const others = ['zh', 'de', 'fr', 'es'].filter((l) => l !== lang).map((l) => `${l}_url: /${l}/`);
   const { lang: tag, title, description } = HEAD[lang];
   const head = ['---', 'layout: default', `lang: ${tag}`, 'home: true', 'en_url: /', ...others, `title: ${JSON.stringify(title)}`, `description: ${JSON.stringify(description)}`, 'image: /assets/images/flisk-social-card.png?v=2', '---', ''].join('\n');
   // words that the scripts of the page write into it
