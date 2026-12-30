@@ -1,0 +1,103 @@
+# The English home page (index.html). Numbers are counted from these lists, so a list and its number cannot disagree.
+# parts:  the example app in the first picture. Every kind is a type that `flisk resource --type` knows.
+# blocks: what Flisk can run, copied from docs/assets/ecosystem.svg in flisk-sh/flisk-cli, which a script there builds
+#         from the CLI's own registries. Checked with CLI 1.4.100 on 2026-12-27.
+# tools:  the MCP tools in flisk-sh/flisk-cli cli/src/mcp/tools/table.ts, split by their own annotations:
+#         look = readOnlyHint, the rest writes on your machine. test: scripts/home-data.test.mjs.
+# logo:   a symbol in assets/img/home/tools.svg. Leave it out when there is none; the first two letters are shown.
+
+parts:
+  - { id: web, name: "Sitio web", color: "#3f7be0", logos: [react, vuedotjs, svelte, nextdotjs, solid, preact, qwik, lit], bad: "Cannot find module ./menu" }
+  - { id: api, name: API, color: "#d98a1f", logos: [hono, fastapi, express, go, nestjs, fastify, rust, koa], bad: "DATABASE_URL is not set" }
+  - { id: worker, name: "Trabajador", color: "#8a5fe0", logos: [bun, nodedotjs, python, go, rust], bad: "queue refused the connection" }
+  - { id: agent, name: "Agente de IA", color: "#d9538f", logos: [langgraph, python, bun], bad: "no API key for the model" }
+  - { id: mcp, name: "Servidor MCP", color: "#1f97a8", logos: [modelcontextprotocol, typescript, bun], bad: "port 3333 is already in use" }
+  - { id: db, name: "Base de datos", color: "#3f9b46", logos: [postgresql, mysql, mongodb, clickhouse, qdrant, redis], bad: "password was not accepted" }
+  - { id: queue, name: "Cola", color: "#dd6a3c", logos: [natsdotio, rabbitmq], bad: "still starting after 12 seconds" }
+  - { id: storage, name: "Almacenamiento", color: "#b4852a", logos: [minio], bad: "bucket uploads does not exist" }
+  - { id: model, name: "Modelo local", color: "#5a6bd8", logos: [ollama], bad: "the model is not downloaded yet" }
+
+blocks:
+  - name: "Sitios web"
+    what: "frameworks web"
+    items:
+      - { name: React, logo: react }
+      - { name: Vue, logo: vuedotjs }
+      - { name: Svelte, logo: svelte }
+      - { name: Solid, logo: solid }
+      - { name: Preact, logo: preact }
+      - { name: Qwik, logo: qwik }
+      - { name: Lit, logo: lit }
+      - { name: Next.js, logo: nextdotjs }
+      - { name: TanStack Router, logo: tanstack }
+      - { name: Vanilla TS, logo: typescript }
+  - name: APIs
+    what: "frameworks de API"
+    items:
+      - { name: Hono, logo: hono }
+      - { name: Express, logo: express }
+      - { name: Elysia }
+      - { name: Fastify, logo: fastify }
+      - { name: NestJS, logo: nestjs }
+      - { name: Koa, logo: koa }
+      - { name: h3, logo: h3 }
+      - { name: FastAPI, logo: fastapi }
+      - { name: axum, logo: rust }
+      - { name: Go net/http, logo: go }
+      - { name: "Rattle std::net" }
+  - name: "Datos e IA"
+    what: "servicios"
+    items:
+      - { name: Postgres, logo: postgresql }
+      - { name: Redis, logo: redis }
+      - { name: Qdrant, logo: qdrant }
+      - { name: MinIO, logo: minio }
+      - { name: MLflow, logo: mlflow }
+      - { name: NATS, logo: natsdotio }
+      - { name: RabbitMQ, logo: rabbitmq }
+      - { name: Ollama, logo: ollama }
+      - { name: MySQL, logo: mysql }
+      - { name: MongoDB, logo: mongodb }
+      - { name: ClickHouse, logo: clickhouse }
+  - name: "Lenguajes"
+    what: "lenguajes"
+    items:
+      - { name: Bun, logo: bun }
+      - { name: Node.js, logo: nodedotjs }
+      - { name: Python, logo: python }
+      - { name: Go, logo: go }
+      - { name: Rust, logo: rust }
+      - { name: Rattle }
+
+# The kinds of part (`flisk resource --type`). They count as building blocks and are shown as words.
+types: [backend, frontend, worker, agent, mcp, inference, database, queue, storage, mail, payment, sdk, bring-your-own]
+
+tools:
+  - name: "Aspecto"
+    what: "solo leen"
+    items: [doctor, status, wait, logs, resource_list, agent_list, agent_sessions, stack_list, project_info, project_templates, network_list, config_verify, config_explain, runtime_check]
+  - name: "Ejecutar"
+    what: "iniciar, parar, reiniciar"
+    items: [up, down, resource_restart, resource_run]
+  - name: "Construir"
+    what: "estos escriben archivos en tu proyecto"
+    items: [resource_create, tool_add, stack_assign, project_init, project_import, project_eject, config_regenerate]
+
+# `flisk project <key>`: docs/starters.md in flisk-sh/flisk-cli, also checked there by a test. `docker: false` starts as plain processes.
+starters:
+  - { key: restaurant, name: "Restaurante", text: "reservas, cocina y comedor", icon: examples/flisk-restaurant-example, docker: true }
+  - { key: saas, name: "App de suscripción", text: "página del cliente y un botón de pago", icon: examples/flisk-saas-starter, docker: true }
+  - { key: ecommerce, name: "Tienda en línea", text: "escaparate con catálogo", icon: examples/flisk-ecommerce-example, docker: true }
+  - { key: super-agent, name: "Investigador de IA", text: "planifica, busca, escribe, comprueba", icon: products/flisk-agents, docker: false }
+  - { key: erp, name: "Oficina de administración de empresa", text: "100 servicios pequeños a la vez", icon: examples/flisk-erp-system, docker: true }
+  - { key: user-management, name: "Registro y acceso", text: "cuentas y quién puede hacer qué", icon: examples/flisk-user-management, docker: true }
+  - { key: swarm, name: "Equipo de IA", text: "uno divide un objetivo, tres lo hacen", icon: products/run-my-agents, docker: false }
+  - { key: next-postgres, name: "Next.js y Postgres", text: "web, API y una tabla con datos", icon: products/build-me-an-app, docker: true }
+  - { key: example, name: "Seguimiento de pedidos", text: "guarda pedidos, trabaja en segundo plano", icon: examples/flisk-example, docker: true }
+  - { key: portal, name: "Portal para desarrolladores", text: "Inicio de sesión con GitHub y claves de acceso", icon: products/flisk-tools, docker: true }
+starters_all: [demo, restaurant, saas, erp, user-management, ecommerce, example, agent-stack, swarm, security, super-agent, langgraph, tool-loop, next-postgres, launch, portal, fullstack]
+
+connect:
+  - { name: Claude Code, logo: claude, command: "flisk connect claude" }
+  - { name: Cursor, logo: cursor, command: "flisk connect cursor" }
+  - { name: Codex, command: "flisk connect codex" }

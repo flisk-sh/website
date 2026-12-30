@@ -1,0 +1,93 @@
+# Homepage "Start it. Check it. Fix it." section. Every command here exists in the CLI (cli/src/commands in flisk-sh/flisk-cli).
+# Keep the limits honest (POSITIONING.md, Known gaps): resource restart needs Docker and Tilt, and plain processes do not reload on save.
+# %COMPOSE_IMPORT_TIME% is filled from _data/flisk.yml, where the number and its source live.
+rows:
+  - id: start
+    verb: "Empezar"
+    title: "tu app completa a partir de lo que ya tienes."
+    proof: "Una app Compose sencilla respondió %COMPOSE_IMPORT_TIME% después de <code>flisk import</code> en un runner de CI limpio."
+    link_text: "Cómo se midió"
+    link_href: /docs/claims/#compose-import
+    features:
+      - id: compose
+        tab: "Importación de Compose"
+        text: "Flisk lee tu archivo Compose. Cada servicio conserva sus puertos, nombres y variables de entorno."
+        code: |-
+          $ flisk import .
+          $ flisk up --wait
+      - id: plain
+        tab: "Comandos simples"
+        text: "Un servicio que declara un comando se ejecuta como proceso local. El entorno de ejecución de tu app es lo único que necesita."
+        code: |-
+          {
+            "appName": "api",
+            "command": "node server.js",
+            "port": 4000,
+            "healthCheckPath": "/health"
+          }
+      - id: wait
+        tab: "Esperar a que esté sano"
+        text: "La opción de espera devuelve el control cuando la pila está sana, así el siguiente paso nunca se ejecuta contra una app a medio arrancar."
+        code: $ flisk up --wait
+      - id: connect
+        tab: "Configurar el agente"
+        text: "Un comando da a Claude Code, Cursor o Codex un servidor MCP, skills y un AGENTS.md."
+        code: $ flisk connect claude
+
+  - id: check
+    verb: "Comprobar"
+    title: "qué está en marcha, y por qué no lo está."
+    proof: "En una ejecución grabada con un agente, sobre una app de dos servicios, <code>status</code> mostró los dos servicios sin estar sanos y <code>logs</code> señaló la causa, <code>DATABASE_URL is not set</code>."
+    link_text: "Leer la ejecución"
+    link_href: /docs/claims/#agent-run
+    features:
+      - id: doctor
+        tab: "La máquina"
+        text: "Doctor comprueba primero tu máquina y ordena las comprobaciones fallidas según lo que más te bloquea."
+        code: $ flisk doctor
+      - id: status
+        tab: "Estado de los servicios"
+        text: "En un proyecto grande, ve solo los servicios que fallan o aún están arrancando."
+        code: $ flisk status --unhealthy
+      - id: logs
+        tab: "Logs"
+        text: "Lee los logs recientes de los servicios con problemas, y omite el resto."
+        code: $ flisk logs --unhealthy --tail 50
+      - id: verify
+        tab: "Archivos generados"
+        text: "Confirma que los archivos generados siguen coincidiendo con tus manifiestos."
+        code: $ flisk config verify --json
+
+  - id: fix
+    verb: "Arreglar"
+    title: "sin salir del bucle."
+    proof: "En esa misma ejecución, el agente corrigió el código, reinició la pila con <code>down</code> y <code>up</code>, y <code>status</code> mostró los dos servicios listos."
+    link_text: "Leer la ejecución"
+    link_href: /docs/claims/#agent-run
+    features:
+      - id: tools
+        tab: "Herramientas del agente"
+        text: "Tu agente las llama como herramientas MCP, así puede actuar sobre lo que lee sin que tú le transmitas los errores."
+        code: |-
+          doctor
+          up
+          status
+          logs
+          down
+      - id: restart
+        tab: "Reiniciar un servicio"
+        text: "En la ruta de Docker y Tilt, reinicia un solo servicio y deja los demás en marcha."
+        code: $ flisk restart api
+      - id: processes
+        tab: "Procesos simples"
+        text: "Los procesos locales no se recargan al guardar. Para y arranca la pila para recoger un cambio."
+        code: |-
+          $ flisk down
+          $ flisk up
+      - id: live
+        tab: "Actualizar al guardar"
+        text: "En la ruta de Docker y Tilt, los contenedores se actualizan al guardar un archivo."
+        code: |-
+          # edit api/server.js and save
+          $ curl localhost:4310
+          hello after save

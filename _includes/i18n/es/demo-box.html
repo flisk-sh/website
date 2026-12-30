@@ -1,0 +1,25 @@
+{%- comment -%}
+  The one action the homepage asks for: copy the demo command. Used by the first screen and the closing section.
+  include.source names where it sits, for the click events. include.compact is the first screen: the command and one quiet link.
+{%- endcomment -%}
+<div class="aw-install{% if include.compact %} aw-install-compact{% endif %}" aria-label="Ejecuta la demo de Flisk" data-copy-box>
+  {%- unless include.compact %}
+  <p class="aw-install-label">Pruébalo primero. Sin registro, sin instalación global.</p>
+  {%- endunless %}
+  <div class="aw-install-bar">
+    <code>{{ site.data.flisk.demo_command }}</code>
+    <button class="aw-install-copy" type="button" data-copy-text="{{ site.data.flisk.demo_command }}" data-cta="{{ include.source }}_copy_demo" aria-label="Copia el comando de la demo de Flisk">
+      <i class="bi bi-copy" aria-hidden="true"></i><span>Copiar</span>
+    </button>
+  </div>
+  {%- if include.compact %}
+  <p class="aw-install-alt"><span>Necesitas Node.js {{ site.data.flisk.prereq_node }}.</span> <a href="{{ '/sandbox/' | relative_url }}" data-cta="{{ include.source }}_sandbox">O pruébalo en tu navegador <span aria-hidden="true">→</span></a></p>
+  {%- else %}
+  <div class="aw-install-foot">
+    <span>Solo necesitas Node.js {{ site.data.flisk.prereq_node }}</span> <a href="{{ '/sandbox/' | relative_url }}" data-cta="{{ include.source }}_sandbox">¿Sin terminal? Haz el recorrido en el navegador <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="aw-install-proof">MIT. La telemetría está desactivada salvo que digas que sí. Las versiones se firman con Sigstore. <a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#releases" target="_blank" rel="noopener" data-cta="{{ include.source }}_verify">Compruébalo tú mismo <span aria-hidden="true">↗</span></a></p>
+  {%- endif %}
+  <p class="aw-install-next" data-copy-next hidden>Copiado. Pégalo en una terminal y luego <a href="#paths" data-cta="{{ include.source }}_next_paths">ejecuta tu propia app</a>.</p>
+  <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+</div>
