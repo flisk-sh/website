@@ -20,7 +20,12 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}" />
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48" />
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}" />
+  {% comment %} noindex: a page that says the same as many others stays readable but out of search until it is rewritten (flisk.si ADR 0013). {% endcomment %}
+  {% if page.noindex %}
+  <meta name="robots" content="noindex, follow" />
+  {% else %}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  {% endif %}
   <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ '/sitemap.xml' | absolute_url }}" />
   
   <!-- Bootstrap 5.3.2 CSS, trimmed to the classes the site uses and served from this origin. Regenerate with scripts/purge-bootstrap.sh after adding Bootstrap classes. -->
