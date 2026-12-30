@@ -1,0 +1,25 @@
+{%- comment -%}
+  The one action the homepage asks for: copy the demo command. Used by the first screen and the closing section.
+  include.source names where it sits, for the click events. include.compact is the first screen: the command and one quiet link.
+{%- endcomment -%}
+<div class="aw-install{% if include.compact %} aw-install-compact{% endif %}" aria-label="运行 Flisk 演示" data-copy-box>
+  {%- unless include.compact %}
+  <p class="aw-install-label">先试一试。无需注册，无需全局安装。</p>
+  {%- endunless %}
+  <div class="aw-install-bar">
+    <code>{{ site.data.flisk.demo_command }}</code>
+    <button class="aw-install-copy" type="button" data-copy-text="{{ site.data.flisk.demo_command }}" data-cta="{{ include.source }}_copy_demo" aria-label="复制 Flisk 演示命令">
+      <i class="bi bi-copy" aria-hidden="true"></i><span>复制</span>
+    </button>
+  </div>
+  {%- if include.compact %}
+  <p class="aw-install-alt"><span>需要 Node.js {{ site.data.flisk.prereq_node }}。</span><a href="{{ '/sandbox/' | relative_url }}" data-cta="{{ include.source }}_sandbox">或在浏览器里试用 <span aria-hidden="true">→</span></a></p>
+  {%- else %}
+  <div class="aw-install-foot">
+    <span>只需 Node.js {{ site.data.flisk.prereq_node }}</span> <a href="{{ '/sandbox/' | relative_url }}" data-cta="{{ include.source }}_sandbox">没有终端？在浏览器里逛一圈 <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="aw-install-proof">MIT 许可。除非你同意，遥测保持关闭。版本用 Sigstore 签名。<a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#releases" target="_blank" rel="noopener" data-cta="{{ include.source }}_verify">自己验证一个 <span aria-hidden="true">↗</span></a></p>
+  {%- endif %}
+  <p class="aw-install-next" data-copy-next hidden>已复制。粘贴到终端运行，然后<a href="#paths" data-cta="{{ include.source }}_next_paths">运行你自己的应用</a>。</p>
+  <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+</div>

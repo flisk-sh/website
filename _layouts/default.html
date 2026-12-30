@@ -35,8 +35,8 @@
   
   <!-- Custom CSS -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ site.time | date: '%s' }}" />
-  {% if page.url == '/' %}
-  <!-- The English home page has the look the Flisk sites share since December 2026: docs/adr/0002-the-home-page-in-the-shared-style.md -->
+  {% if page.url == '/' or page.home %}
+  <!-- The home page, and its translations, have the look the Flisk sites share since December 2026: docs/adr/0002-the-home-page-in-the-shared-style.md -->
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/front.css?v={{ site.time | date: '%s' }}" />
   {% else %}
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/aw-dark.css?v={{ site.time | date: '%s' }}" />
@@ -186,7 +186,7 @@
 </head>
 {%- comment -%} Inner pages get the Warp-style layer in aw-dark.css; --kicker feeds the "# page / 01" section labels. {%- endcomment -%}
 {%- assign kicker = page.title | default: site.title | split: ' - ' | first | split: ' | ' | first | downcase | replace: "'", "’" | replace: '"', '' %}
-<body{% if page.url != '/' %} class="aw-inner" style="--kicker: '{{ kicker | escape }}'"{% else %} class="front"{% endif %}>
+<body{% if page.url == '/' or page.home %} class="front"{% else %} class="aw-inner" style="--kicker: '{{ kicker | escape }}'"{% endif %}>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   {% include navigation.html %}

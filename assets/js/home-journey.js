@@ -1,5 +1,7 @@
 /* Homepage journey: the press-Enter terminal, the "your own app" path tabs, the collapsed license form. */
 (function () {
+  /* The translated home pages hand their words over in window.fliskWords (scripts/translate-home.mjs). */
+  const t = (s) => (window.fliskWords && window.fliskWords[s]) || s;
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* The transcript is in the HTML, so it reads without JavaScript or with reduced motion. This only replays it. */
@@ -44,7 +46,7 @@
     }
 
     function setRun(label, cta, next) {
-      runLabel.textContent = label;
+      runLabel.textContent = t(label);
       run.dataset.cta = cta;
       run.hidden = false;
       run.onclick = next;
@@ -101,7 +103,7 @@
         tab.setAttribute('aria-pressed', String(on));
       });
       clear();
-      title.textContent = TITLES[n];
+      title.textContent = t(TITLES[n]);
       if (n === 3) {
         await playStep(1, id);
         return;

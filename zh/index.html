@@ -1,57 +1,828 @@
 ---
 layout: default
 lang: zh-Hans
+home: true
 en_url: /
 de_url: /de/
 fr_url: /fr/
-title: "Flisk：一条命令在本机运行你的整个应用"
-description: 一条命令在本机运行整个多服务应用。通过 MCP 服务器，Claude Code、Cursor 和 Codex 可以启动它、读取日志并修复问题。免费，MIT 许可。
+title: "Flisk：一条命令在本地运行整个应用"
+description: "用一条命令在本地运行整个多服务应用。MCP 服务器让 Claude Code、Cursor 和 Codex 启动它、读取日志并修复问题。免费，MIT 许可。"
 image: /assets/images/flisk-social-card.png?v=2
 ---
+{% comment %} Written by scripts/translate-home.mjs from index.html. Do not edit. {% endcomment %}
+{%- assign home = site.data.i18n_home.zh.home -%}
+{%- assign tool_count = 0 %}{% for g in home.tools %}{% assign tool_count = tool_count | plus: g.items.size %}{% endfor -%}
+{%- assign block_count = home.types.size | plus: home.starters_all.size | plus: tool_count %}{% for g in home.blocks %}{% assign block_count = block_count | plus: g.items.size %}{% endfor -%}
 
-<div class="aw">
-  <section class="aw-section aw-docs-section">
-    <div class="aw-wrap aw-docs">
-      <div class="aw-docs-body aw-docs-body--tight">
-        <h1>一条命令，在你的笔记本上运行整个应用。</h1>
-        <p class="aw-lead">Flisk 根据你的 Compose 文件启动每一个服务和数据库。你的 AI 智能体可以读取日志，并修复出错的地方。</p>
-        <p>
-          <a class="aw-btn aw-btn-solid" href="{{ '/zh/docs/quickstart/' | relative_url }}" data-cta="zh_hero_quickstart">快速开始</a>
-          <a class="aw-btn" href="{{ '/sandbox/' | relative_url }}" data-cta="zh_hero_sandbox">无需安装，直接看它运行</a>
-        </p>
-        <p>免费，MIT 许可，不是部署工具。<a href="https://github.com/flisk-sh/flisk-cli" target="_blank" rel="noopener" data-cta="zh_hero_github">源代码</a></p>
-        <p class="aw-docs-foot">本页为机器翻译，欢迎母语读者指正。其余页面目前仅提供英文版。</p>
+<script>window.fliskWords = {"Run your whole app with {0}one command":"{0}一条命令，运行整个应用","Claude Code, Cursor or Codex can start it too, read its health and logs, and fix what breaks.":"Claude Code、Cursor 或 Codex 也能启动它、读取健康状态和日志，并修复出错的地方。","ready":"就绪","Run {0}your own app":"运行{0}你自己的应用","Pick where you are starting from. Each path is a few commands.":"选择你的起点。每条路径只需几条命令。","Where you are starting from":"你的起点","I have a":"我已经有","I am starting something new":"我要从头开始","I build with an AI coding agent":"我用 AI 编程智能体开发","Every service keeps its ports, names and env values. Nothing starts until you run":"每个服务保留原来的端口、名称和环境变量。在你运行以下命令之前，什么都不会启动：","How the import works":"导入是怎么工作的","Create the project, add services when you need them, and run them with one command.":"创建项目，需要时添加服务，然后用一条命令全部运行。","Read the quickstart":"阅读快速开始","Give Claude Code, Cursor or Codex the Flisk MCP server and skills, then describe the app you want.":"给 Claude Code、Cursor 或 Codex 装上 Flisk MCP 服务器和技能，然后描述你想要的应用。","Set up Cursor, Codex or another agent":"设置 Cursor、Codex 或其他智能体","Prefer pnpm, Bun or a prebuilt binary? See the {0}install options":"更喜欢 pnpm、Bun 或预编译二进制？查看{0}安装方式","Built in the open, {0}every day":"公开开发，{0}天天更新","Last 30 days":"最近 30 天","pull requests merged{0}across the Flisk projects":"个已合并的拉取请求{0}来自所有 Flisk 项目","releases shipped{0}signed, with notes":"个版本发布{0}带签名和说明","npm downloads{0}of the Flisk CLI":"次 npm 下载{0}Flisk CLI","Built in the open by our contributors":"由贡献者公开开发","Flisk contributors":"Flisk 贡献者","commit":"次提交","All contributors on GitHub":"GitHub 上的全部贡献者","Adopters":"使用者","Trusted by engineers from":"受到这些公司工程师的信任","building blocks, {0}one command":"个积木，{0}一条命令","Kinds of part":"部件类型","for flisk resource":"用于 flisk resource","Yours":"你写的","Written for you":"替你写好的","You keep in sync":"需要你手动同步的","Have a Compose file?":"已经有 Compose 文件？","What your agent does":"你的智能体做什么","FliskOS with a Claude Code thread open. Asked why the api service is not healthy, the agent calls the Flisk tools, finds that DATABASE_URL is not set, and names the one field to add in api/service.json":"FliskOS 中打开着一个 Claude Code 会话。被问到 api 服务为何不健康时，智能体调用 Flisk 工具，发现 DATABASE_URL 未设置，并指出要在 api/service.json 中添加的那一个字段","A real Claude Code run in FliskOS, the Flisk console, on sample data. {0}How it was captured":"在 Flisk 控制台 FliskOS 中一次真实的 Claude Code 运行，使用示例数据。{0}录制方法","Follow the bug {0}yourself":"{0}亲自追踪这个 bug","Open the failing app, read its logs and apply the fix, right here in your browser.":"打开出错的应用，查看日志，应用修复，就在浏览器里完成。","Ways to try Flisk here":"在此试用 Flisk 的方式","Guided steps":"引导步骤","Click around, or follow the bug:":"随意点击，或跟着这个 bug 走：","Open the failing app":"打开出错的应用","Read the api logs":"查看 api 日志","See the agent's answer":"看智能体的回答","Apply the fix":"应用修复","Start over":"重新开始","FliskOS, the desktop console for Flisk projects, with sample data":"FliskOS：Flisk 项目的桌面控制台，含示例数据","This is the real FliskOS interface with sample data. Nothing starts on your machine and nothing leaves your browser. {0}How it was made":"这是真实的 FliskOS 界面，使用示例数据。你的电脑上不会启动任何东西，数据也不会离开浏览器。{0}制作方法","Terminal replay of real Flisk output":"真实 Flisk 输出的终端回放","Choose a demo":"选择演示","Run the demo":"运行演示","Import Compose":"导入 Compose","Fix a bug":"修复 bug","The page the demo opens: a restaurant menu served by two services Flisk started as local processes":"演示打开的页面：一份餐厅菜单，由 Flisk 以本地进程启动的两个服务提供","Run this on your app":"在你的应用上运行","Replay":"重播","Real output, replayed faster than it ran. Without Docker you get this two-service app. {0}How these were captured":"真实输出，回放速度快于实际运行。没有 Docker 时，你会得到这个双服务应用。{0}录制方法","tools {0}for your agent":"个{0}给智能体的工具","One command connects it":"一条命令即可连接","Copy":"复制","They run on your machine. Many env values are masked before your agent sees a log. {0}More for agents":"它们在你的电脑上运行。许多环境变量值在智能体看到日志前会被遮盖。{0}智能体相关更多内容","Seconds until every {0}service is healthy":"所有{0}服务健康所需秒数","healthy{0}in the largest run":"健康{0}最大规模的一次运行","crashes{0}in every run":"次崩溃{0}每一次运行","Tiny health-check services, one run per size, on a 16 GB computer. The run with 80 was busier than the one with 100. Real services need more. {0}All numbers and how they were measured":"极小的健康检查服务，每种规模运行一次，16 GB 电脑。80 个服务那次运行时机器比 100 个那次更忙。真实服务需要更多资源。{0}全部数据与测量方法","apps {0}to start from":"个{0}可直接上手的应用","The two dark ones start without Docker. {0} shows all":"两个深色的无需 Docker 即可启动。{0} 可列出全部","What Flisk {0}does not do":"Flisk {0}不做什么","The limits first. Each line links to the file that says it.":"先讲限制。每一条都链接到说明它的文件。","Stability: 1.x local dev. Generated files are a contract; verify with flisk config verify. Core CLI is MIT and needs no key. Premium is optional.":"稳定性：1.x 用于本地开发。生成的文件是一种约定，可用 flisk config verify 校验。核心 CLI 采用 MIT 许可，无需密钥。Premium 为可选项。","Honest {0}answers":"坦诚的{0}回答","The same answers we give in engineering reviews.":"和我们在工程评审中给出的回答一样。","Why not Docker Compose Watch?":"为什么不用 Docker Compose Watch？","What does my AI agent see in the logs?":"我的 AI 智能体在日志里能看到什么？","The {0} tool returns recent log lines to your agent on your machine, and Flisk never sends them anywhere: its telemetry is off by default, and is only a weekly count if you say yes. Current releases mask many env values and common key formats, but this is not a full secret scanner. What your agent sends to its model provider is up to the agent.":"{0} 工具把最近的日志行返回给你电脑上的智能体，Flisk 从不把它们发往任何地方：遥测默认关闭，即使你同意，也只是每周一次计数。当前版本会遮盖许多环境变量值和常见密钥格式，但它不是完整的密钥扫描器。智能体向模型提供商发送什么，由智能体决定。","Can I run two projects at once?":"可以同时运行两个项目吗？","What if my Premium key expires?":"Premium 密钥过期了怎么办？","still runs the free stack. Premium extras can stop working or be replaced by their free versions when Flisk next regenerates your project.":"仍然会运行免费的栈。下次 Flisk 重新生成项目时，Premium 扩展可能停止工作或被免费版本替换。","We need Kubernetes for production":"我们生产环境需要 Kubernetes","Local dev doesn't need to match production. The 14 tiny services were healthy in 4.6s on a 16 GB M1 after images existed. Not a cold boot. Production stays on Helm. {0}Claim details":"本地开发不必与生产一致。在 16 GB 的 M1 上，镜像已存在时，14 个小服务 4.6 秒内全部健康。这不是冷启动。生产环境继续用 Helm。{0}声明详情","What about CI/CD?":"那 CI/CD 呢？","Flisk is completely decoupled from your CI. Use it for local development and whatever you want for CI/CD. Nothing to migrate away from later.":"Flisk 与你的 CI 完全解耦。本地开发用它，CI/CD 用你喜欢的任何工具。以后无需迁移。","Is {0} services locally realistic?":"本地运行 {0} 个服务现实吗？","Free. {0}Extras for a team":"免费。{0}团队可选扩展","Free":"免费版","/ MIT core":"/ MIT 核心","The full CLI, MIT-licensed, with no license key required.":"完整的 CLI，MIT 许可，无需许可证密钥。",", scaffold, Traefik, Postgres, Tilt live update, golden layers":"、脚手架、Traefik、Postgres、Tilt 实时更新、基础层","Playwright, C4 and AGENTS.md, if you generate them in your repo":"Playwright、C4 和 AGENTS.md（在你的仓库中生成时）","No key required to run the core CLI":"运行核心 CLI 无需密钥","Community support":"社区支持","Start free →":"免费开始 →","/ dev / month":"/ 开发者 / 月","Unlocks the paid extras.":"解锁付费扩展。","Everything in Free":"包含免费版全部内容","Verdaccio private npm registry, DDD scaffold and Sablier idle stop":"Verdaccio 私有 npm 仓库、DDD 脚手架和 Sablier 空闲停止","Ready-made Playwright, C4 and AGENTS.md implementations, downloaded with your key":"现成的 Playwright、C4 和 AGENTS.md 实现，凭密钥下载","Up to {0} project IDs per license key":"每个许可证密钥最多 {0} 个项目 ID","Onboarding session for your stack":"针对你的技术栈的上手指导","14 days free. No card. No automatic charge. Sign in with GitHub to get your key.":"免费试用 14 天。无需银行卡，不会自动扣费。用 GitHub 登录即可获取密钥。","Start 14-day Premium trial":"开始 14 天 Premium 试用","Your Premium key":"你的 Premium 密钥","Copy the export line":"复制 export 命令","Already know you want to pay? {0}Request a paid license":"已经决定付费？{0}申请付费许可证","How ${0} compares":"${0} 值在哪里","Free core vs Docker Compose":"免费核心与 Docker Compose","Both cost nothing. If Compose already does what you need, keep it. Flisk's MIT core can import your Compose file and adds scaffolding, Traefik routing, Postgres, Tilt live update and golden layers.":"两者都免费。如果 Compose 已经满足需要，继续用它。Flisk 的 MIT 核心可以导入你的 Compose 文件，并增加脚手架、Traefik 路由、Postgres、Tilt 实时更新和基础层。","What ${0} adds":"${0} 多给了什么","The extras on the Premium card, for up to {0} project IDs per key.":"Premium 卡片上的扩展，每个密钥最多 {0} 个项目 ID。","Flisk's core is free and MIT, and stays that way.{0} Sponsors pay for the work behind it: releases, the demo that must always run, and answers to your issues.":"Flisk 的核心免费且采用 MIT 许可，并将一直如此。{0}赞助者为背后的工作买单：版本发布、必须始终可用的演示，以及对你的 issue 的回复。","Sponsor Flisk on GitHub":"在 GitHub 上赞助 Flisk","Get your{0}Premium license.":"获取你的{0}Premium 许可证。","Core stays free. Premium is a separate key for the paid extras; no key required to run {0}flisk up":"核心永久免费。Premium 是付费扩展的单独密钥；无需密钥即可运行 {0}flisk up","Request a license":"申请许可证","Your email {0}(required: it's the only way we can send your key or reply)":"你的邮箱{0}（必填：这是我们发送密钥或回复你的唯一方式）","you@company.com":"you@company.com","Which license do you want?":"你想要哪种许可证？","Premium, ${0}/dev/mo":"Premium，${0}/开发者/月","Which features interest you?":"你对哪些功能感兴趣？","Local service development":"本地服务开发","services":"个服务","Request my license →":"提交许可证申请 →","Request received. We'll follow up by email. Thanks for your interest in Flisk!":"已收到申请。我们会通过邮件跟进。感谢关注 Flisk！","copy the message":"复制这段内容","Flisk CLI on PeerPush":"PeerPush 上的 Flisk CLI","Run the Flisk demo":"运行 Flisk 演示","Try it first. No signup, no global install.":"先试一试。无需注册，无需全局安装。","Copy the Flisk demo command":"复制 Flisk 演示命令","MIT. Telemetry is off unless you say yes. Releases are signed with Sigstore. {0}Check one yourself":"MIT 许可。除非你同意，遥测保持关闭。版本用 Sigstore 签名。{0}自己验证一个","Copied. Paste it in a terminal, then {0}run your own app":"已复制。粘贴到终端运行，然后{0}运行你自己的应用","Copy these commands":"复制这些命令","Website":"网站","AI agent":"AI 智能体","MCP server":"MCP 服务器","Database":"数据库","Queue":"队列","Storage":"存储","Local model":"本地模型","Worker":"后台任务","Websites":"网站","web frameworks":"个 Web 框架","API frameworks":"个 API 框架","Data and AI":"数据与 AI","Languages":"语言","languages":"种语言","Look":"查看","these only read":"只读","Run":"运行","start, stop, restart":"启动、停止、重启","Build":"构建","these write files in your project":"会向项目写入文件","Restaurant":"餐厅","bookings, kitchen and dining room":"订位、后厨和大堂","Subscription app":"订阅应用","customer page and a payment button":"客户页面和支付按钮","Online shop":"网店","shop front with a catalogue":"带商品目录的店面","AI researcher":"AI 研究员","plans, looks up, writes, checks":"规划、查资料、写作、核对","Company back office":"企业后台","100 small services at once":"一次运行 100 个小服务","Sign-up and log-in":"注册与登录","accounts and who may do what":"账户与权限","AI team":"AI 团队","one splits a goal, three do it":"一个拆分目标，三个执行","Next.js and Postgres":"Next.js 与 Postgres","website, API and a filled table":"网站、API 和一张有数据的表","Order tracker":"订单跟踪","saves orders, works in the background":"保存订单，后台处理","Developer portal":"开发者门户","GitHub sign-in and access keys":"GitHub 登录和访问密钥","Start":"启动","your whole app from what you already have.":"用你现有的东西启动整个应用。","How this was measured":"测量方法","Compose import":"导入 Compose","Flisk reads your Compose file. Every service keeps its ports, names and env values.":"Flisk 读取你的 Compose 文件。每个服务保留端口、名称和环境变量。","Plain commands":"普通命令","A service that declares a command runs as a local process. Your app's own runtime is all it needs.":"声明了命令的服务以本地进程运行，只需要应用自身的运行时。","Wait for healthy":"等待健康","The wait flag returns once the stack is healthy, so the next step never runs against a half-started app.":"加上 wait 参数后，栈健康了命令才返回，下一步不会打到启动了一半的应用上。","Agent setup":"配置智能体","One command gives Claude Code, Cursor or Codex an MCP server, skills and an AGENTS.md.":"一条命令为 Claude Code、Cursor 或 Codex 配好 MCP 服务器、技能和 AGENTS.md。","Check":"检查","what is running, and why it is not.":"什么在运行，什么没运行以及为什么。","Read the run":"查看运行记录","The machine":"本机","Doctor checks your machine first and ranks failing checks by what blocks you most.":"doctor 先检查你的电脑，并按阻碍程度排列失败项。","Service health":"服务健康","In a big project, see only the services that are failing or still starting.":"大项目中只看失败或仍在启动的服务。","Logs":"日志","Read the recent logs of the services in trouble, and skip the rest.":"只读有问题的服务的最新日志。","Generated files":"生成的文件","Confirm the generated files still match your manifests.":"确认生成的文件仍与清单一致。","Fix":"修复","it without leaving the loop.":"无需跳出循环。","Agent tools":"智能体工具","Your agent calls these as MCP tools, so it can act on what it reads without you relaying errors.":"智能体以 MCP 工具调用它们，直接根据读到的内容行动，不需要你转述错误。","Restart one service":"重启单个服务","On the Docker and Tilt path, restart a single service and leave the others running.":"使用 Docker 和 Tilt 时，只重启一个服务，其他继续运行。","Plain processes":"普通进程","Local processes do not reload on save. Stop and start the stack to pick up a change.":"本地进程保存后不会重载。停止再启动栈即可生效。","Update on save":"保存即更新","On the Docker and Tilt path, containers update when you save a file.":"使用 Docker 和 Tilt 时，保存文件即更新容器。","Booting 5 to 100 example services":"启动 5 到 100 个示例服务","stopped":"已停止","starting":"启动中","failing":"出错","You":"你","Your agent":"你的智能体","or your agent":"或你的智能体","starts every part":"启动所有部件","reads the log, fixes the cause and restarts":"读日志、修复原因并重启","in this example. Tap a part to break it.":"（示例）。点一个部件，让它出错。","of {0} ready":"/ {0} 已就绪","Copied":"已复制","Copied to clipboard.":"已复制到剪贴板。","Could not copy automatically. Select and copy the command above.":"无法自动复制。请选中上面的命令手动复制。","Now save one line":"现在保存一行","your compose app":"你的 Compose 应用","a broken app":"一个出错的应用","Check the machine":"检查电脑","Start the stack":"启动栈","Read the health":"查看健康状态","Read the logs":"查看日志","Fix it and restart":"修复并重启","Check it again":"再检查一次","Getting your key…":"正在获取密钥…","Could not issue a key right now. Request a paid license below, or try again shortly.":"暂时无法发放密钥。请在下方申请付费许可证，或稍后再试。","Could not reach the key service. Try again shortly.":"无法连接密钥服务。请稍后再试。","Please enter your email - we have no other way to send a key or a reply back to you.":"请输入邮箱：否则我们无法发送密钥或回复你。","Sending your request…":"正在提交申请…","Too many requests - try again shortly.":"请求过多，请稍后再试。","Request prepared ↓":"申请内容已备好 ↓","Copied!":"已复制！","Couldn't copy - select the message manually":"无法复制，请手动选中内容"};</script>
+<div class="aw aw-home">
 
-        <h2 id="how">它如何工作</h2>
-        <ol>
-          <li>你保存一个文件。</li>
-          <li>Flisk 更新对应的容器。</li>
-          <li>你在自己的笔记本上看到最新效果。</li>
-          <li>你的 AI 智能体可以读取错误并修复它们。</li>
-        </ol>
-
-        <h2 id="start">三步开始</h2>
-        <div class="aw-codeblock">
-          <div class="aw-codeblock-head"><i></i><i></i><i></i><span>terminal</span></div>
-          <pre>curl -fsSL https://flisk.sh/install.sh | sh
-flisk doctor
-git clone https://github.com/flisk-sh/flisk-example
-cd flisk-example
-flisk up</pre>
+  <!-- ================= FIRST SCREEN: one command starts nine parts, one breaks, the agent fixes it. assets/js/front.js moves it; without scripts it stands still. ================= -->
+  <section class="aw-lead fr-hero" id="top">
+    <div class="aw-wrap">
+      <div class="fr-stage" id="fr-stage">
+        <svg class="fr-wires" aria-hidden="true"></svg>
+        <div class="fr-copy">
+          <h1><span class="fr-px">一条命令，运行整个应用</span></h1>
+          <p class="aw-lead-sub">Claude Code、Cursor 或 Codex 也能启动它、读取健康状态和日志，并修复出错的地方。</p>
+          {% include i18n/zh/demo-box.html source="hero" compact=true %}
         </div>
-        <p>需要正在运行的 <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">Docker</a> 和已安装的 <a href="https://docs.tilt.dev/install.html" target="_blank" rel="noopener">Tilt</a>。支持 macOS、Linux 以及 WSL2 中的 Ubuntu。完整步骤见<a href="{{ '/zh/docs/quickstart/' | relative_url }}">快速开始</a>。</p>
-
-        <h2 id="agents">与你的 AI 智能体配合</h2>
-        <p>Flisk 提供 MCP 服务器，让 Claude Code、Cursor 和 Codex 等 AI 编程智能体可以检查本机状态、启动整个应用、查询日志、诊断运行时故障并修复出问题的服务。详见<a href="{{ '/agents/' | relative_url }}">智能体页面</a>（英文）。</p>
-
-        <h2 id="limits">Flisk 不做什么</h2>
-        <ul>
-          <li><strong>不是部署工具。</strong>它在你的机器上运行应用。生产环境仍然使用 Helm 或你现在使用的工具。</li>
-          <li>以本地进程方式运行的服务在保存后不会自动重载，需要停止再启动；容器栈支持实时更新。</li>
-          <li>没有外部安全审计，不提供支持合同，维护者为两人。</li>
+        <div class="fr-flow">
+          <div class="fr-node">
+            <span class="fr-ball" id="fr-who"><svg width="36" height="36" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l7 7-7 7M17 25h10"/></svg></span>
+            <b id="fr-name">你</b><span class="fr-cap" id="fr-role">或你的智能体</span>
+          </div>
+          <span class="fr-chip" id="fr-chip">flisk up</span>
+          <span class="fr-tile" id="fr-tile"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="190" height="190"></span>
+        </div>
+        <p class="fr-say" id="fr-say"><b>{{ home.parts.size }} / {{ home.parts.size }} 已就绪</b>（示例）。点一个部件，让它出错。</p>
+        <ul class="fr-parts" id="fr-parts" aria-label="一个包含 {{ home.parts.size }} 个部件的示例应用。按下某个部件让它出错，再看它被修好。">
+          {%- for p in home.parts %}
+          <li><button type="button" class="fr-part is-ok" style="--c: {{ p.color }}" data-id="{{ p.id }}" data-bad="{{ p.bad | escape }}" data-cta="hero_break_{{ p.id }}">
+            <span class="fr-led"></span><span class="fr-part-name">{{ p.name }}</span><span class="fr-state">就绪</span>
+            <span class="fr-drift" aria-hidden="true"><span style="--t: {{ p.logos.size | times: 5 | at_least: 24 }}s">
+              {%- comment %} The row is drawn twice so that it can move without a seam; a short list is repeated until it fills the row. {% endcomment -%}
+              {%- assign row = p.logos %}{% if p.logos.size < 3 %}{% assign row = p.logos | concat: p.logos | concat: p.logos %}{% endif %}{% if row.size < 5 %}{% assign row = row | concat: row %}{% endif -%}
+              {%- for pass in (1..2) %}{% for l in row %}{% include tool-logo.html logo=l %}{% endfor %}{% endfor -%}
+            </span></span>
+          </button></li>
+          {%- endfor %}
         </ul>
-        <p>完整、详细的说明见<a href="{{ '/' | relative_url }}">英文首页</a>。</p>
       </div>
     </div>
   </section>
+
+  <div class="aw-wrap"><p class="fr-note">本页为机器翻译，欢迎母语者指正。其他页面目前仅提供英文版。</p></div>
+
+  <!-- ================= PATHS: the visitor's own app, right below the first screen (docs/adr/0001) ================= -->
+  <section class="aw-section aw-paths is-alt" id="paths">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>运行<em>你自己的应用</em></h2>
+        <p>选择你的起点。每条路径只需几条命令。</p>
+      </div>
+
+      <div class="aw-paths-grid" data-paths>
+        <div class="aw-paths-list" role="tablist" aria-label="你的起点" aria-orientation="vertical">
+          <button type="button" role="tab" class="aw-paths-tab is-active" id="aw-path-tab-compose" aria-controls="aw-path-compose" aria-selected="true" data-cta="path_compose">我已经有 <code>docker-compose.yml</code></button>
+          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-new" aria-controls="aw-path-new" aria-selected="false" tabindex="-1" data-cta="path_new">我要从头开始</button>
+          <button type="button" role="tab" class="aw-paths-tab" id="aw-path-tab-agent" aria-controls="aw-path-agent" aria-selected="false" tabindex="-1" data-cta="path_agent">我用 AI 编程智能体开发</button>
+        </div>
+
+        <div class="aw-paths-panels">
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-compose" aria-labelledby="aw-path-tab-compose" tabindex="0">
+            <p>每个服务保留原来的端口、名称和环境变量。在你运行以下命令之前，什么都不会启动： <code>flisk up</code>.</p>
+            {% capture path_compose %}{{ site.data.flisk.install_npm }}
+cd your-project
+flisk import .
+flisk up{% endcapture %}
+            {% include i18n/zh/command-block.html text=path_compose cta="copy_path_compose" %}
+            <a class="aw-paths-more" href="{{ '/migrate/' | relative_url }}" data-cta="path_compose_more">导入是怎么工作的 <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-new" aria-labelledby="aw-path-tab-new" tabindex="0" hidden>
+            <p>创建项目，需要时添加服务，然后用一条命令全部运行。</p>
+            {% capture path_new %}{{ site.data.flisk.install_npm }}
+flisk project
+flisk up{% endcapture %}
+            {% include i18n/zh/command-block.html text=path_new cta="copy_path_new" %}
+            <a class="aw-paths-more" href="{{ '/zh/docs/quickstart/' | relative_url }}" data-cta="path_new_more">阅读快速开始 <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="aw-paths-panel" role="tabpanel" id="aw-path-agent" aria-labelledby="aw-path-tab-agent" tabindex="0" hidden>
+            <p>给 Claude Code、Cursor 或 Codex 装上 Flisk MCP 服务器和技能，然后描述你想要的应用。</p>
+            {% capture path_agent %}{{ site.data.flisk.install_npm }}
+flisk connect claude{% endcapture %}
+            {% include i18n/zh/command-block.html text=path_agent cta="copy_path_agent" %}
+            <a class="aw-paths-more" href="{{ '/agents/' | relative_url }}" data-cta="path_agent_more">设置 Cursor、Codex 或其他智能体 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="aw-paths-foot">更喜欢 pnpm、Bun 或预编译二进制？查看<a href="{{ '/docs/quickstart/' | relative_url }}#install-options">安装方式</a>。</p>
+    </div>
+  </section>
+
+  <!-- ================= PROOF: who builds it and who uses it ================= -->
+  <section class="aw-section aw-proof" id="adopters">
+    <div class="aw-wrap">
+      <h2>公开开发，<em>天天更新</em></h2>
+      <ul class="aw-proof-stats fr-strip" aria-label="最近 30 天">
+        <li><strong>{{ site.data.flisk.prs_merged_30d }}</strong><p>个已合并的拉取请求<span>来自所有 Flisk 项目</span></p></li>
+        <li><strong>{{ site.data.flisk.releases_30d }}</strong><p>个版本发布<span>带签名和说明</span></p></li>
+        <li><strong>{{ site.data.flisk.npm_downloads_30d }}</strong><p>次 npm 下载<span>Flisk CLI</span></p></li>
+      </ul>
+      <p class="fr-note">截至 2026 年 11 月 22 日的 30 天，全部公开于 <a href="https://github.com/flisk-sh" target="_blank" rel="noopener">GitHub</a> 和 <a href="https://www.npmjs.com/package/@flisk-sh/flisk" target="_blank" rel="noopener">npm</a>。</p>
+
+      <div class="aw-proof-grid">
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">由贡献者公开开发</p>
+          <ul class="aw-trust-faces" aria-label="Flisk 贡献者">
+            {%- for c in site.data.contributors limit: 10 %}
+            {%- capture av %}{% if c.avatar contains "http" %}{{ c.avatar }}{% elsif c.avatar %}{{ c.avatar | relative_url }}{% else %}https://avatars.githubusercontent.com/u/{{ c.id }}?s=96&amp;v=4{% endif %}{% endcapture %}
+            <li>
+              <a href="https://github.com/{{ c.login }}" target="_blank" rel="noopener" aria-label="{{ c.name }}, {{ c.commits }} commits">
+                <img src="{{ av }}" width="44" height="44" alt="" loading="lazy" decoding="async">
+              </a>
+              <span class="aw-trust-card" aria-hidden="true">
+                <img src="{{ av }}" width="40" height="40" alt="" loading="lazy">
+                <span><strong>{{ c.name }}</strong><small>{% if c.sub != "" %}{{ c.sub }}, {% endif %}{{ c.commits }} 次提交{% if c.commits != 1 %}s{% endif %}</small></span>
+              </span>
+            </li>
+            {%- endfor %}
+            <li class="aw-trust-more"><a href="https://github.com/flisk-sh/flisk-cli/graphs/contributors" target="_blank" rel="noopener" aria-label="GitHub 上的全部贡献者"><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="aw-proof-cell">
+          <p class="aw-proof-label">在自己代码上运行 <span class="aw-mono">flisk up</span> 的团队，<a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/project/ADOPTERS.md" target="_blank" rel="noopener">名单见 ADOPTERS.md</a></p>
+          <ul class="aw-proof-logos" aria-label="使用者">
+            <li style="--logo-bg: #152842"><a href="https://github.com/biolend83/tubehaus" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/tubehaus.png' | relative_url }}" alt="" width="28" height="28" loading="lazy"><span>TubeHaus</span></a></li>
+            <li style="--logo-bg: #fff"><a href="https://www.linkedin.com/company/lekast/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/lekast.png' | relative_url }}" alt="Lekast" width="110" height="28" loading="lazy"></a></li>
+            <li style="--logo-bg: #3d3d3d"><a href="https://medium.com/@mfin.services" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/mfin-services.png' | relative_url }}" alt="mfin.services" width="49" height="28" loading="lazy"></a></li>
+            <li style="--logo-bg: #8a4c7f"><a href="https://www.linkedin.com/company/makeofferio" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/makeoffer-mark.png' | relative_url }}" alt="" width="28" height="28" loading="lazy"><span>MakeOffer</span></a></li>
+            <li class="is-wide" style="--logo-bg: #331c1c"><a href="https://redmoon.digital/" target="_blank" rel="noopener"><img src="{{ '/assets/img/adopters/redmoon-digital.png' | relative_url }}" alt="Red Moon Digital" width="54" height="28" loading="lazy"></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aw-proof-row">
+        <p class="aw-proof-label">受到这些公司工程师的信任</p>
+        <ul class="aw-proof-brands">
+          <li><img src="{{ '/assets/img/employers/bloomberg.svg' | relative_url }}" alt="Bloomberg" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/employers/microsoft.svg' | relative_url }}" alt="Microsoft" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/employers/oracle.svg' | relative_url }}" alt="Oracle" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTS: everything Flisk can run ================= -->
+  <section class="aw-section is-alt" id="parts">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ block_count }}</span> 个积木，<em>一条命令</em></h2>
+      <div class="fr-dir">
+        {%- for g in home.blocks %}
+        <div>
+          <div><h3>{{ g.name }}</h3><p class="fr-cap">{{ g.items.size }} {{ g.what }}</p></div>
+          <ul>
+            {%- for i in g.items %}
+            <li>{% include tool-logo.html logo=i.logo name=i.name %}<b>{{ i.name }}</b></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+        <div>
+          <div><h3>部件类型</h3><p class="fr-cap">{{ home.types.size }} 用于 flisk resource</p></div>
+          <p class="fr-tags">{% for t in home.types %}<code>{{ t }}</code>{% endfor %}</p>
+        </div>
+      </div>
+      <p class="fr-note">另外 {{ tool_count | plus: home.starters_all.size }} 个积木是<a href="#tools">{{ tool_count }} 个给智能体的工具</a>和<a href="#starters">{{ home.starters_all.size }} 个入门模板</a>。其他任何东西都可以用自己的镜像或命令运行。</p>
+    </div>
+  </section>
+
+  <!-- ================= ONE FILE: what you write and what Flisk writes, both from flisk-restaurant-example ================= -->
+  {%- assign manifest = site.data.explorer.tabs | where: "id", "manifest" | first %}
+  {%- assign written = site.data.explorer.api_generated %}
+  <section class="aw-section" id="file">
+    <div class="aw-wrap">
+      <h2>你只写一个小文件<br><em>Flisk 写出</em> <span class="fr-px">{{ written.size }}</span></h2>
+      <div class="fr-duo">
+        <div>
+          <h3>你写的</h3>
+          <div class="fr-card fr-manifest"><p class="fr-cap">{{ manifest.file }}</p><div class="fr-code" tabindex="0" role="region" aria-label="service.json of the reservation service">{% for l in manifest.lines %}<code>{{ l | escape }}</code>{% endfor %}</div></div>
+        </div>
+        <span class="fr-arrow" aria-hidden="true">→</span>
+        <div class="fr-glow">
+          <h3>替你写好的</h3>
+          <div class="fr-paper">
+            <p class="fr-cap">flisk up</p>
+            <ul>{% for f in written %}<li style="--i: {{ forloop.index0 }}">{{ f }}<span>✓</span></li>{% endfor %}</ul>
+            <p class="fr-sum"><span class="fr-cap">需要你手动同步的</span><b>0</b></p>
+          </div>
+        </div>
+      </div>
+      <p class="fr-note">两边都是 <a href="{{ site.data.explorer.repo }}" target="_blank" rel="noopener">flisk-restaurant-example</a> 中的订位服务。小应用完全不需要这些：它以普通进程运行，无需 Docker。</p>
+      <div class="fr-fee">
+        <h3>已经有 Compose 文件？ <span>{{ site.data.flisk.compose_import_time }}.</span></h3>
+        <p class="fr-term"><i>$</i> flisk import . <i>&amp;&amp;</i> flisk up<u></u></p>
+        <p class="fr-note">从导入到首次响应用时 <code>flisk import</code>：一个 Node API 和 Postgres，全新的 CI 运行器，运行一次。<a href="{{ '/docs/claims/' | relative_url }}#compose-import">测量方法</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START, CHECK, FIX: _data/loop.yml ================= -->
+  <section class="aw-section aw-loop is-alt" id="agent-loop">
+    <div id="how-it-works" class="aw-anchor-target"></div>
+    <div class="aw-wrap">
+      <h2>智能体运行它<br><em>并看清出错原因</em></h2>
+      <div class="fr-board" data-tabs>
+        <div class="fr-jobs" role="tablist" aria-label="你的智能体做什么" aria-orientation="vertical">
+          {%- for row in site.data.i18n_home.zh.loop.rows %}
+          <button type="button" role="tab" id="fr-job-{{ row.id }}" aria-controls="fr-steps-{{ row.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-cta="loop_{{ row.id }}"><b>{{ row.verb }}</b><small>{{ row.title }}</small></button>
+          {%- endfor %}
+        </div>
+        <div class="fr-table">
+          {%- for row in site.data.i18n_home.zh.loop.rows %}
+          <div role="tabpanel" id="fr-steps-{{ row.id }}" aria-labelledby="fr-job-{{ row.id }}" tabindex="0"{% unless forloop.first %} hidden{% endunless %}>
+            {%- for f in row.features %}
+            <div class="fr-step"><div><b>{{ f.tab }}</b><p>{{ f.text }}</p></div><div class="fr-code">{% assign lines = f.code | newline_to_br | split: "<br />" %}{% for l in lines %}<code>{{ l | strip_newlines | escape }}</code>{% endfor %}</div></div>
+            {%- endfor %}
+            <p class="fr-note">{{ row.proof | replace: "%COMPOSE_IMPORT_TIME%", site.data.flisk.compose_import_time }} <a href="{{ row.link_href | relative_url }}">{{ row.link_text }}</a></p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+      <figure class="fr-shot">
+        <img src="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }}" srcset="{{ '/assets/img/home/fliskos-agent-1360.webp' | relative_url }} 1360w, {{ '/assets/img/home/fliskos-agent-2720.webp' | relative_url }} 2720w" sizes="(max-width: 1232px) calc(100vw - 2.5rem), 1160px" width="2720" height="1600" loading="lazy" decoding="async" alt="FliskOS 中打开着一个 Claude Code 会话。被问到 api 服务为何不健康时，智能体调用 Flisk 工具，发现 DATABASE_URL 未设置，并指出要在 api/service.json 中添加的那一个字段">
+        <figcaption>在 Flisk 控制台 FliskOS 中一次真实的 Claude Code 运行，使用示例数据。<a href="{{ '/docs/claims/' | relative_url }}#console">录制方法</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= PLAY: the same bug, clickable ================= -->
+  <section class="aw-section aw-play" id="play">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2><em>亲自追踪这个 bug</em></h2>
+        <p>打开出错的应用，查看日志，应用修复，就在浏览器里完成。</p>
+      </div>
+    <div class="aw-stage" data-tabs data-stage>
+      <div class="aw-stage-chrome">
+        <span class="aw-stage-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="aw-stage-address"><span data-stage-host>FliskOS</span><a href="https://os.flisk.si/" target="_blank" rel="noopener" data-stage-open data-cta="stage_open">打开 <span aria-hidden="true">↗</span></a></span>
+      </div>
+      <div class="aw-stage-bar">
+        <div class="aw-stage-tabs" role="tablist" aria-label="在此试用 Flisk 的方式">
+          <button type="button" role="tab" class="aw-stage-tab is-active" id="aw-stage-tab-console" aria-controls="aw-stage-console" aria-selected="true" data-stage-host-name="FliskOS" data-stage-url="https://os.flisk.si/" data-cta="stage_console"><img src="{{ '/assets/img/products/fliskos.svg' | relative_url }}" alt="" width="18" height="18">FliskOS</button>
+          <button type="button" role="tab" class="aw-stage-tab" id="aw-stage-tab-terminal" aria-controls="aw-stage-terminal" aria-selected="false" tabindex="-1" data-stage-host-name="Flisk CLI" data-stage-url="{{ '/zh/docs/quickstart/' | relative_url }}" data-cta="stage_terminal"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="18" height="18">Flisk CLI</button>
+        </div>
+      </div>
+
+      <!-- The real FliskOS frontend (console/, copied from flisk-sh/fliskos) answering from sample data; see /docs/claims/#console. -->
+      <div class="aw-stage-panel" role="tabpanel" id="aw-stage-console" aria-labelledby="aw-stage-tab-console">
+        <div class="aw-stage-guide" role="group" aria-label="引导步骤" data-stage-guide>
+          <span>随意点击，或跟着这个 bug 走：</span>
+          <button type="button" data-stage-step="project" data-cta="stage_step_project">打开出错的应用</button>
+          <button type="button" data-stage-step="logs" data-cta="stage_step_logs">查看 api 日志</button>
+          <button type="button" data-stage-step="agent" data-cta="stage_step_agent">看智能体的回答</button>
+          <button type="button" data-stage-step="fix" data-cta="stage_step_fix">应用修复</button>
+          <button type="button" class="aw-stage-reset" data-stage-step="reset" data-cta="stage_step_reset">重新开始</button>
+        </div>
+        <iframe class="aw-stage-frame" loading="lazy" src="{{ '/console/' | relative_url }}?v={{ site.time | date: '%s' }}" title="FliskOS：Flisk 项目的桌面控制台，含示例数据" data-stage-frame></iframe>
+        <p class="aw-try-note">这是真实的 FliskOS 界面，使用示例数据。你的电脑上不会启动任何东西，数据也不会离开浏览器。<a href="{{ '/docs/claims/' | relative_url }}#console">制作方法</a></p>
+      </div>
+
+      <div class="aw-stage-panel aw-stage-terminal" role="tabpanel" id="aw-stage-terminal" aria-labelledby="aw-stage-tab-terminal" hidden>
+      <!-- Real output, not a mock-up. Scene 1: the published CLI's local-process demo. Scene 2: flisk import on a one-service
+           Compose app, then one saved line. Both captured with CLI {{ site.data.flisk.terminal_capture_version }}; see _data/flisk.yml. -->
+      <aside class="aw-try" id="demo" aria-label="真实 Flisk 输出的终端回放" data-try>
+        <div class="aw-terminal">
+          <div class="aw-terminal-bar"><i></i><i></i><i></i><span data-try-title>try flisk</span></div>
+          <div class="aw-try-tabs" role="group" aria-label="选择演示" data-try-tabs hidden>
+            <button type="button" class="aw-try-tab" data-try-scene="1" aria-pressed="false" data-cta="try_tab_demo">运行演示</button>
+            <button type="button" class="aw-try-tab" data-try-scene="2" aria-pressed="false" data-cta="try_tab_compose">导入 Compose</button>
+            <button type="button" class="aw-try-tab" data-try-scene="3" aria-pressed="false" data-cta="try_tab_fix">修复 bug</button>
+          </div>
+          <div class="aw-try-stage">
+            <div class="aw-terminal-body aw-try-body" data-try-body>
+              <span class="aw-tline" data-scene="1" data-cmd><span class="p">$ </span><span data-text>npx @flisk-sh/flisk demo</span></span>
+              <span class="aw-tline" data-scene="1"><span class="dim">Flisk demo, without Docker</span></span>
+              <span class="aw-tline" data-scene="1"><span class="ok">✔</span>  Writing the demo app            <span class="dim">0.0s</span></span>
+              <span class="aw-tline" data-scene="1" data-wait="650"><span class="ok">✔</span>  Starting services (no Docker)   <span class="dim">0.8s</span></span>
+              <span class="aw-tline" data-scene="1">2 of 2 services ready</span>
+              <span class="aw-tline" data-scene="1"><span class="ok">✔</span>  Your stack is running           <span class="dim">0.8s</span></span>
+              <span class="aw-tline" data-scene="1">   <span class="hot">http://localhost:3001</span></span>
+              <span class="aw-tline" data-scene="1">   <span class="hot">http://localhost:4000/api/menu</span></span>
+
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>flisk import . --yes</span></span>
+              <span class="aw-tline" data-scene="2">Found 1 service(s) and 0 job(s)</span>
+              <span class="aw-tline" data-scene="2">  api  <span class="dim">port 4310 (from Compose), routed through Traefik</span></span>
+              <span class="aw-tline" data-scene="2"><span class="ok">Wrote 1 service.json file(s)</span></span>
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>flisk up --wait</span></span>
+              <span class="aw-tline" data-scene="2" data-wait="900"><span class="ok">Stack is healthy.</span></span>
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>curl localhost:4310</span></span>
+              <span class="aw-tline" data-scene="2">hello from compose</span>
+              <span class="aw-tline" data-scene="2" data-wait="500"><span class="dim"># edit api/server.js and save</span></span>
+              <span class="aw-tline" data-scene="2" data-cmd><span class="p">$ </span><span data-text>curl localhost:4310</span></span>
+              <span class="aw-tline" data-scene="2" data-wait="500"><span class="ok">hello after save</span> <span class="dim"># {{ site.data.flisk.save_update }} after the save</span></span>
+
+              <!-- Scene 3: one captured run of a two-service app with DATABASE_URL missing, shortened; see /docs/claims/#homepage-terminal. Each data-step is one click. -->
+              <span class="aw-tline" data-scene="3" data-step="1" data-step-label="Check the machine" data-cmd><span class="p">$ </span><span data-text>flisk doctor</span></span>
+              <span class="aw-tline" data-scene="3" data-step="1"><span class="ok">✓</span> Local processes: 2 services declare a command</span>
+              <span class="aw-tline" data-scene="3" data-step="1"><span class="ok">✓ Doctor passed.</span> <span class="dim">Next: flisk up</span></span>
+              <span class="aw-tline" data-scene="3" data-step="2" data-step-label="Start the stack" data-cmd><span class="p">$ </span><span data-text>flisk up --wait --wait-timeout 12</span></span>
+              <span class="aw-tline" data-scene="3" data-step="2" data-wait="900"><span class="bad">the stack was not healthy after 12 seconds</span></span>
+              <span class="aw-tline" data-scene="3" data-step="3" data-step-label="Read the health" data-cmd><span class="p">$ </span><span data-text>flisk status</span></span>
+              <span class="aw-tline" data-scene="3" data-step="3">Runtime: local processes (no Docker, no Tilt)</span>
+              <span class="aw-tline" data-scene="3" data-step="3">0/2 healthy</span>
+              <span class="aw-tline" data-scene="3" data-step="3">  … web  <span class="dim">pending (starting)</span></span>
+              <span class="aw-tline" data-scene="3" data-step="3">  … api  <span class="dim">pending (starting)</span></span>
+              <span class="aw-tline" data-scene="3" data-step="4" data-step-label="Read the logs" data-cmd><span class="p">$ </span><span data-text>flisk logs --unhealthy --tail 5</span></span>
+              <span class="aw-tline" data-scene="3" data-step="4"><span class="bad">api | api: DATABASE_URL is not set</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-step-label="Fix it and restart"><span class="dim"># give DATABASE_URL a default in api/server.mjs</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-cmd><span class="p">$ </span><span data-text>flisk down -y</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5">Stopped local processes: web, api</span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-cmd><span class="p">$ </span><span data-text>flisk up --wait --wait-timeout 12</span></span>
+              <span class="aw-tline" data-scene="3" data-step="5" data-wait="900"><span class="ok">Stack is healthy.</span></span>
+              <span class="aw-tline" data-scene="3" data-step="6" data-step-label="Check it again" data-cmd><span class="p">$ </span><span data-text>flisk status</span></span>
+              <span class="aw-tline" data-scene="3" data-step="6">2/2 healthy</span>
+              <span class="aw-tline" data-scene="3" data-step="6">  <span class="ok">✓</span> web  ready</span>
+              <span class="aw-tline" data-scene="3" data-step="6">  <span class="ok">✓</span> api  ready</span>
+            </div>
+            <figure class="aw-try-shot" data-try-shot>
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="
+                    {{ '/assets/images/demo-menu-page-640.webp' | relative_url }} 640w,
+                    {{ '/assets/images/demo-menu-page-1000.webp' | relative_url }} 1000w,
+                    {{ '/assets/images/demo-menu-page-1200.webp' | relative_url }} 1200w,
+                    {{ '/assets/images/demo-menu-page-2000.webp' | relative_url }} 2000w
+                  "
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                >
+                <source
+                  type="image/jpeg"
+                  srcset="
+                    {{ '/assets/images/demo-menu-page-640.jpg' | relative_url }} 640w,
+                    {{ '/assets/images/demo-menu-page-1000.jpg' | relative_url }} 1000w,
+                    {{ '/assets/images/demo-menu-page-1200.jpg' | relative_url }} 1200w,
+                    {{ '/assets/images/demo-menu-page-2000.jpg' | relative_url }} 2000w
+                  "
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                >
+                <img src="{{ '/assets/images/demo-menu-page.jpg' | relative_url }}" alt="演示打开的页面：一份餐厅菜单，由 Flisk 以本地进程启动的两个服务提供" width="2000" height="1250" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </div>
+          <div class="aw-try-controls" data-try-controls hidden>
+            <button type="button" class="aw-btn aw-btn-solid aw-try-run" data-try-run data-cta="try_run_demo"><kbd aria-hidden="true">回车</kbd><span data-try-run-label>运行</span></button>
+            <a class="aw-btn aw-btn-solid aw-try-run" href="#paths" data-try-own data-cta="try_own_app" hidden>在你的应用上运行</a>
+            <button type="button" class="aw-try-replay" data-try-replay hidden>重播</button>
+          </div>
+        </div>
+        <p class="aw-try-note" data-try-note>真实输出，回放速度快于实际运行。没有 Docker 时，你会得到这个双服务应用。<a href="{{ '/docs/claims/' | relative_url }}#homepage-terminal">录制方法</a></p>
+      </aside>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS: what `flisk connect` gives an agent ================= -->
+  <section class="aw-section is-alt" id="tools">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ tool_count }}</span> 个<em>给智能体的工具</em></h2>
+      <div class="fr-trio">
+        <div class="fr-three">
+          {%- for g in home.tools %}
+          <div><h3>{{ g.name }} <span>{{ g.items.size }}</span></h3><p class="fr-cap">{{ g.what }}</p><p class="fr-tags">{% for t in g.items %}<code>{{ t }}</code>{% endfor %}</p></div>
+          {%- endfor %}
+        </div>
+        <div class="fr-dark">
+          <p class="fr-cap">一条命令即可连接</p>
+          <ul>
+            {%- for c in home.connect %}
+            <li data-copy-box>{% include tool-logo.html logo=c.logo name=c.name %}<b>{{ c.name }}</b><code>{{ c.command }}</code><button class="aw-install-copy" type="button" data-copy-text="{{ c.command }}" data-cta="copy_{{ c.command | slugify }}" aria-label="复制 {{ c.name }} 的命令"><i class="bi bi-copy" aria-hidden="true"></i><span>复制</span></button><span class="visually-hidden" data-copy-status aria-live="polite"></span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      <p class="fr-note">它们在你的电脑上运行。许多环境变量值在智能体看到日志前会被遮盖。<a href="{{ '/agents/' | relative_url }}">智能体相关更多内容</a></p>
+    </div>
+  </section>
+
+  <!-- ================= SCALE: the "boot" and "memory" runs in _data/benchmarks.yml ================= -->
+  {%- assign boot = site.data.i18n_home.zh.benchmarks | where: "id", "boot" | first %}
+  {%- assign memory = site.data.i18n_home.zh.benchmarks | where: "id", "memory" | first %}
+  <section class="aw-section" id="scale">
+    <div class="aw-wrap">
+      <h2>{{ site.data.flisk.scale_plain }} 个服务<br><em>在一台电脑上</em></h2>
+      <p class="fr-aside">所有<br>服务健康所需秒数</p>
+      <div class="fr-chart" role="list" aria-label="{{ boot.title }}（秒）">
+        {%- for r in boot.rows %}
+        <div role="listitem" class="fr-col{% if r.key %} is-key{% endif %}" style="--h: {{ r.value | times: 100.0 | divided_by: boot.scale | round: 1 }}%; --i: {{ forloop.index0 }}"><i></i><b>{{ r.display }}</b><p>{{ r.label }}<span>{{ boot.row_suffix }}</span></p></div>
+        {%- endfor %}
+      </div>
+      <ul class="fr-strip">
+        <li><strong>{{ boot.stats[0].value | remove: " " }}</strong><p>健康<span>最大规模的一次运行</span></p></li>
+        <li><strong>{{ memory.stats[0].value }}</strong><p>内存<span>全部 {{ site.data.flisk.scale_plain }} 个服务合计</span></p></li>
+        <li><strong>{{ boot.stats[1].value }}</strong><p>次崩溃<span>每一次运行</span></p></li>
+      </ul>
+      <p class="fr-note">极小的健康检查服务，每种规模运行一次，16 GB 电脑。80 个服务那次运行时机器比 100 个那次更忙。真实服务需要更多资源。<a href="{{ '/docs/claims/' | relative_url }}#benchmark-panel">全部数据与测量方法</a></p>
+    </div>
+  </section>
+
+  <!-- ================= STARTERS ================= -->
+  <section class="aw-section is-alt" id="starters">
+    <div class="aw-wrap">
+      <h2><span class="fr-px" data-count>{{ home.starters_all.size }}</span> 个<em>可直接上手的应用</em></h2>
+      <ul class="fr-apps">
+        {%- for s in home.starters %}
+        <li><a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/starters.md" target="_blank" rel="noopener" data-cta="starter_{{ s.key }}">
+          <span class="fr-thumb{% unless s.docker %} is-dark{% endunless %}"><img src="{{ '/assets/img/' | append: s.icon | append: '.svg' | relative_url }}" alt="" width="58" height="58" loading="lazy"><code>flisk project {{ s.key }}</code></span>
+          <b>{{ s.name }}</b><span>{{ s.text }}</span></a></li>
+        {%- endfor %}
+      </ul>
+      <p class="fr-note">两个深色的无需 Docker 即可启动。<code>flisk project --list</code> 可列出全部 {{ home.starters_all.size }}.</p>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS: the bad news, stated where the decision is made. Every line points at the file that says it. ================= -->
+  <section class="aw-section aw-limits" id="limits">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>Flisk <em>不做什么</em></h2>
+        <p>先讲限制。每一条都链接到说明它的文件。</p>
+      </div>
+      <ul class="aw-limits-list">
+        <li><strong>不是部署工具。</strong>它在你的电脑上运行应用。生产环境继续用 Helm 或你现在用的工具。<a href="{{ '/docs/claims/' | relative_url }}">声明与证据</a></li>
+        <li><strong>普通进程保存后不会自动重载。</strong>以本地进程运行的服务需要停止再启动才能生效。容器栈会实时更新。<a href="{{ '/zh/docs/quickstart/' | relative_url }}">快速开始</a></li>
+        <li><strong>容器镜像按版本标签固定，而非摘要。</strong>拉取基础镜像时不校验签名。<a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#images" target="_blank" rel="noopener">安全说明</a></li>
+        <li><strong>签名覆盖的是校验和，而不是每个二进制文件。</strong>目前还没有 SBOM。<a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/security.md#releases" target="_blank" rel="noopener">如何验证版本</a></li>
+        <li><strong>没有外部安全审计。</strong>检查过什么、没检查什么，逐条列出。<a href="https://github.com/flisk-sh/flisk-cli/blob/main/docs/assurance-case.md" target="_blank" rel="noopener">保证案例</a></li>
+        <li><strong>两位维护者，没有支持合同。</strong>修复进入最新版本。我们力争在一个工作日内回复。<a href="https://github.com/flisk-sh/flisk-cli/blob/main/.github/SUPPORT.md" target="_blank" rel="noopener">可以期待什么</a></li>
+      </ul>
+      <p class="aw-limits-status">稳定性：1.x 用于本地开发。生成的文件是一种约定，可用 flisk config verify 校验。核心 CLI 采用 MIT 许可，无需密钥。Premium 为可选项。</p>
+      <p class="aw-bench-share">想知道有多快？<a href="{{ '/docs/claims/' | relative_url }}">查看实测数据</a>，或<a href="https://github.com/flisk-sh/flisk-cli/discussions/categories/show-and-tell" target="_blank" rel="noopener">分享你的结果 ↗</a></p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ: plain list with + and - toggles ================= -->
+  <section class="aw-section aw-faq is-alt" id="faq">
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>坦诚的<em>回答</em></h2>
+        <p>和我们在工程评审中给出的回答一样。</p>
+      </div>
+
+      <div class="aw-faq-list">
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>为什么不用 Docker Compose Watch？</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">Compose Watch 会在保存时同步、重建或重启（<a href="https://docs.docker.com/compose/how-tos/file-watch/" target="_blank" rel="noopener">Docker 文档</a>，2026 年 11 月核实）。如果这就够了，继续用它。智能体本来就能运行 <code>docker compose</code>；<code>flisk connect</code> 增加了用于机器检查、状态、日志和重启的 MCP 工具。Flisk 可以导入你的 Compose 文件。</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>我的 AI 智能体在日志里能看到什么？</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a"><code>logs</code> 工具把最近的日志行返回给你电脑上的智能体，Flisk 从不把它们发往任何地方：遥测默认关闭，即使你同意，也只是每周一次计数。当前版本会遮盖许多环境变量值和常见密钥格式，但它不是完整的密钥扫描器。智能体向模型提供商发送什么，由智能体决定。</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>可以同时运行两个项目吗？</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">对于项目名不同的容器栈，通常可以：端口被占用时，Flisk 会把 Traefik、Postgres 和 Tilt 界面移到空闲端口。你自己设定的端口（包括 <code>extraPorts</code>）不会移动。以本地进程运行的服务不会换端口，端口被占时 <code>flisk up</code> 会失败。</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>Premium 密钥过期了怎么办？</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a"><code>flisk up</code> 仍然会运行免费的栈。下次 Flisk 重新生成项目时，Premium 扩展可能停止工作或被免费版本替换。</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>我们生产环境需要 Kubernetes</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">本地开发不必与生产一致。在 16 GB 的 M1 上，镜像已存在时，14 个小服务 4.6 秒内全部健康。这不是冷启动。生产环境继续用 Helm。<a href="{{ '/docs/claims/' | relative_url }}">声明详情</a>。</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>那 CI/CD 呢？</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">Flisk 与你的 CI 完全解耦。本地开发用它，CI/CD 用你喜欢的任何工具。以后无需迁移。</div>
+        </details>
+        <details class="aw-faq-item">
+          <summary><span class="aw-faq-q"><span class="aw-faq-caret" aria-hidden="true">&gt;</span>本地运行 {{ site.data.flisk.scale_plain }} 个服务现实吗？</span><span class="aw-faq-sign" aria-hidden="true"></span></summary>
+          <div class="aw-faq-a">作为启动测试，是的：这个生成的 <code>/health</code> 测试项目包含 {{ site.data.flisk.scale_plain }} 个生成的小服务（每个约 20 行），在全新的 CI 运行器上从零构建镜像后，全部在 {{ site.data.flisk.erp_boot_seconds }} 秒内通过 Traefik 变为健康（<a href="https://github.com/flisk-sh/flisk-erp-system" target="_blank" rel="noopener">测试项目</a>）。它是规模测试样例，不是真正的 ERP 产品。依赖真实的服务会占用更多内存。选择性启动只运行你正在做的部分，重建时复用 L1 到 L4 基础层。发现守护进程只重新生成改动的部分。我们日常使用的是 {{ site.data.flisk.machine }} 上的 {{ site.data.flisk.demo_services }} 个服务的栈；同一套引擎每天运行着一个包含 {{ site.data.flisk.monorepo_services }} 个服务的单体仓库。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING (Action) ================= -->
+  <section class="aw-section aw-pricing-band" id="pricing">
+    <div id="replaces" class="aw-anchor-target"></div>
+    <div class="aw-wrap">
+      <div class="aw-head">
+        <h2>免费。<em>团队可选扩展</em></h2>
+        <p>核心永久免费，大多数团队用免费版就够了。Premium 是付费扩展的单独密钥；运行 <span class="aw-mono">flisk up</span> 无需任何密钥。<a href="{{ '/waiting/' | relative_url }}">看看等待的代价</a>。</p>
+      </div>
+
+      <div class="aw-pricing-grid">
+        <div class="aw-price-card">
+          <div class="aw-price-name">免费版</div>
+          <div class="aw-price-value">{{ site.data.flisk.community_price }} <small>/ MIT 核心</small></div>
+          <p class="aw-price-desc">完整的 CLI，MIT 许可，无需许可证密钥。</p>
+          <ul class="aw-price-list">
+            <li><code>flisk up</code>、脚手架、Traefik、Postgres、Tilt 实时更新、基础层</li>
+            <li>Playwright、C4 和 AGENTS.md（在你的仓库中生成时）</li>
+            <li>运行核心 CLI 无需密钥</li>
+            <li>社区支持</li>
+          </ul>
+          <a class="aw-price-cta" href="{{ '/zh/docs/quickstart/' | relative_url }}" data-cta="pricing_free">免费开始 →</a>
+        </div>
+
+        <div class="aw-price-card aw-price-featured">
+          <div class="aw-price-name">Premium</div>
+          <div class="aw-price-value">${{ site.data.flisk.team_price }} <small>/ 开发者 / 月</small></div>
+          <p class="aw-price-desc">解锁付费扩展。</p>
+          <ul class="aw-price-list">
+            <li>包含免费版全部内容</li>
+            <li>Verdaccio 私有 npm 仓库、DDD 脚手架和 Sablier 空闲停止</li>
+            <li>现成的 Playwright、C4 和 AGENTS.md 实现，凭密钥下载</li>
+            <li>每个许可证密钥最多 {{ site.data.flisk.premium_project_limit }} 个项目 ID</li>
+            <li>针对你的技术栈的上手指导</li>
+          </ul>
+          <p class="aw-price-footnote aw-trial-note">免费试用 14 天。无需银行卡，不会自动扣费。用 GitHub 登录即可获取密钥。</p>
+          <button type="button" class="aw-price-cta aw-trial-btn" id="trial-btn" data-cta="pricing_trial">开始 14 天 Premium 试用</button>
+          <p class="aw-trial-error" id="trial-error" role="alert" hidden></p>
+          <div class="aw-trial-key" id="trial-key-panel" hidden>
+            <p class="aw-trial-key-head">你的 Premium 密钥 <span id="trial-expires"></span></p>
+            <code class="aw-trial-key-value" id="trial-key"></code>
+            <button type="button" class="aw-trial-copy" id="trial-copy">复制 export 命令</button>
+            <p class="aw-price-footnote">在终端中运行一次，然后 <span class="aw-mono">flisk up</span>。请保管好密钥：它为你的团队解锁付费扩展。</p>
+          </div>
+          <p class="aw-price-footnote">已经决定付费？<a href="#waitlist" data-cta="pricing_premium">申请付费许可证</a>。</p>
+        </div>
+      </div>
+
+      <div class="aw-why">
+        <h3>${{ site.data.flisk.team_price }} 值在哪里</h3>
+        <div class="aw-why-grid">
+          <div class="aw-why-item">
+            <strong>免费核心与 Docker Compose</strong>
+            <p>两者都免费。如果 Compose 已经满足需要，继续用它。Flisk 的 MIT 核心可以导入你的 Compose 文件，并增加脚手架、Traefik 路由、Postgres、Tilt 实时更新和基础层。</p>
+          </div>
+          <div class="aw-why-item">
+            <strong>${{ site.data.flisk.team_price }} 多给了什么</strong>
+            <p>Premium 卡片上的扩展，每个密钥最多 {{ site.data.flisk.premium_project_limit }} 个项目 ID。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPONSOR ================= -->
+  <section class="aw-section aw-sponsor is-alt" id="sponsor">
+    <div class="aw-wrap">
+      <p class="aw-sponsor-text"><strong>Flisk 的核心免费且采用 MIT 许可，并将一直如此。</strong>赞助者为背后的工作买单：版本发布、必须始终可用的演示，以及对你的 issue 的回复。</p>
+      <a class="aw-btn aw-btn-solid" href="https://github.com/sponsors/flisk-sh" target="_blank" rel="noopener" data-cta="sponsor_section">在 GitHub 上赞助 Flisk</a>
+    </div>
+  </section>
+
+  <!-- ================= CTA / LICENSE REQUEST (Action) ================= -->
+  <section class="aw-section aw-cta aw-cta-quiet" id="waitlist">
+    <div class="aw-wrap">
+      <h2>获取你的<br />Premium 许可证。</h2>
+      <p class="aw-cta-sub">核心永久免费。Premium 是付费扩展的单独密钥；无需密钥即可运行 <span class="aw-mono">flisk up</span>.</p>
+
+      <details class="aw-license" data-license>
+        <summary class="aw-btn aw-btn-ghost" data-cta="license_open">申请许可证</summary>
+      <form class="aw-form" onsubmit="handleLicenseSubmit(event); return false;">
+        <label for="waitlist-email">你的邮箱<span class="aw-form-hint">（必填：这是我们发送密钥或回复你的唯一方式）</span></label>
+        <input type="email" id="waitlist-email" placeholder="you@company.com" required />
+
+        <label>你想要哪种许可证？</label>
+        <div class="aw-features">
+          <label><input type="radio" name="license-plan" class="plan-radio" value="Premium — ${{ site.data.flisk.team_price }}/dev/month, up to {{ site.data.flisk.premium_project_limit }} project IDs per key" checked /> Premium，${{ site.data.flisk.team_price }}/开发者/月</label>
+        </div>
+
+        <label>你对哪些功能感兴趣？</label>
+        <div class="aw-features">
+          <label><input type="checkbox" class="feature-checkbox" value="Local service development" /> 本地服务开发</label>
+          <label><input type="checkbox" class="feature-checkbox" value="{{ site.data.flisk.scale_services }} services scale" /> {{ site.data.flisk.scale_services }} 个服务</label>
+          {% for feature in site.data.flisk.waitlist_features %}
+          <label><input type="checkbox" class="feature-checkbox" value="{{ feature }}" /> {{ feature }}</label>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="aw-btn aw-btn-solid" id="waitlist-submit-btn">提交许可证申请 →</button>
+        <p class="aw-form-note">免费版无需许可证密钥：安装后运行 <span class="aw-mono">flisk up</span> 即可。Premium 申请直接提交，无需邮件客户端，没有垃圾邮件，可随时退订。</p>
+        <div class="aw-form-note aw-issued-key" id="waitlist-request-received" style="display:none;">
+          已收到申请。我们会通过邮件跟进。感谢关注 Flisk！
+        </div>
+        <p class="aw-form-note aw-inline-error" id="waitlist-inline-error" style="display:none;"></p>
+        <p class="aw-form-note aw-mailto-fallback" id="waitlist-mailto-fallback" style="display:none;">
+          无法连接服务器。<a id="waitlist-mailto-link" href="#">点此给我们发邮件</a>，或
+          <button type="button" id="waitlist-copy-btn" class="aw-btn-link">复制这段内容</button>.
+        </p>
+      </form>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= CLOSE: back to the one action ================= -->
+  <section class="aw-section aw-final" id="try">
+    <div class="aw-wrap">
+      <div>
+        <h2>一条命令。<br><em>整个应用。</em></h2>
+        {% include i18n/zh/demo-box.html source="final" %}
+        <a class="fr-listed" href="https://peerpush.com/p/flisk-cli" target="_blank" rel="noopener"><img src="https://peerpush.com/p/flisk-cli/badge.png" alt="PeerPush 上的 Flisk CLI" width="230" height="65" loading="lazy"></a>
+      </div>
+      <span class="fr-badge" aria-hidden="true"><img src="{{ '/assets/img/products/flisk-cli.svg' | relative_url }}" alt="" width="118" height="118" loading="lazy"></span>
+    </div>
+  </section>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Premium requests are filed via the worker for manual follow-up.
+   Free needs no license key; the quickstart is the path for free users.
+   mailto is only a last-resort fallback if the worker itself is unreachable. */
+var REQUEST_LICENSE_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/request-license';
+
+/* Premium trial key. The button sends the visitor to login.flisk.si (GitHub sign-in). They come back with a
+   60-second signed ?flisk_token=. We strip it from the address at once, post it to the worker, and show the key.
+   One trial per GitHub account; asking again while it runs shows the same key. */
+var TRIAL_KEY_URL = 'https://tdk-extension-dist.oranguman.workers.dev/v1/trial-key';
+var LOGIN_START_URL = 'https://login.flisk.si/start?return=';
+
+function trialEls() {
+  return {
+    btn: document.getElementById('trial-btn'), err: document.getElementById('trial-error'),
+    panel: document.getElementById('trial-key-panel'), key: document.getElementById('trial-key'),
+    expires: document.getElementById('trial-expires'), copy: document.getElementById('trial-copy')
+  };
+}
+
+function trialFail(message) {
+  var el = trialEls();
+  el.err.textContent = message;
+  el.err.hidden = false;
+  el.btn.disabled = false;
+  el.btn.textContent = '开始 14 天 Premium 试用';
+}
+
+async function redeemTrialToken(token) {
+  var el = trialEls();
+  el.btn.disabled = true;
+  el.btn.textContent = '正在获取密钥…';
+  try {
+    var res = await fetch(TRIAL_KEY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    });
+    var body = await res.json().catch(function () { return {}; });
+    if (!res.ok || !body.key) {
+      trialFail(body.error || '暂时无法发放密钥。请在下方申请付费许可证，或稍后再试。');
+      return;
+    }
+    el.key.textContent = body.key;
+    el.expires.textContent = body.expires ? '(works until ' + body.expires + ')' : '';
+    el.panel.hidden = false;
+    el.btn.hidden = true;
+    el.copy.onclick = function () {
+      var line = 'export FLISK_LICENSE_KEY=' + body.key;
+      if (navigator.clipboard) navigator.clipboard.writeText(line).then(function () { el.copy.textContent = '已复制'; });
+    };
+  } catch (err) {
+    trialFail('无法连接密钥服务。请稍后再试。');
+  }
+}
+
+(function initTrial() {
+  var el = trialEls();
+  if (!el.btn) return;
+  el.btn.addEventListener('click', function () {
+    window.location.href = LOGIN_START_URL + encodeURIComponent(window.location.origin + window.location.pathname + '#pricing');
+  });
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('flisk_token');
+  if (!token) return;
+  params.delete('flisk_token');
+  var rest = params.toString();
+  history.replaceState(null, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+  redeemTrialToken(token);
+})();
+
+async function handleLicenseSubmit(event) {
+  event.preventDefault();
+  // Disable immediately, before any awaiting, so a slow network request
+  // can't be mistaken for a dead button and mashed repeatedly.
+  var btn = document.getElementById('waitlist-submit-btn');
+  var originalLabel = btn.textContent;
+  btn.disabled = true;
+  hideInlineError();
+
+  var emailInput = document.getElementById('waitlist-email').value.trim();
+  var planRadio = document.querySelector('.plan-radio:checked');
+  var plan = planRadio ? planRadio.value : 'Premium — ${{ site.data.flisk.team_price }}/dev/month';
+
+  // Belt-and-braces on top of the input's `required` attribute: without an
+  // email there is no way left to send a key or follow up on a
+  // request (mailto no longer runs on the happy path), so a submission
+  // with no email is never useful - refuse it outright instead of filing
+  // a request nobody can act on.
+  if (!emailInput) {
+    showInlineError('请输入邮箱：否则我们无法发送密钥或回复你。');
+    btn.disabled = false;
+    btn.textContent = originalLabel;
+    return;
+  }
+
+  btn.textContent = '正在提交申请…';
+  var checkboxes = document.querySelectorAll('.feature-checkbox:checked');
+  var requestedFeatures = [];
+  checkboxes.forEach(function (cb) { requestedFeatures.push(cb.value); });
+
+  try {
+    var reqRes = await fetch(REQUEST_LICENSE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan: plan, email: emailInput, requestedFeatures: requestedFeatures })
+    });
+    if (reqRes.status === 429) {
+      var reqLimitBody = await reqRes.json().catch(function () { return {}; });
+      showInlineError(reqLimitBody.error || '请求过多，请稍后再试。');
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+      return;
+    }
+    if (!reqRes.ok) throw new Error('request failed: HTTP ' + reqRes.status);
+    showRequestReceived();
+    // Request is filed - remove the button so it can't be resubmitted.
+    btn.style.display = 'none';
+  } catch (err) {
+    console.warn('License request submission failed, falling back to email:', err);
+    sendWaitlistEmail(btn, originalLabel);
+  }
+}
+
+function showRequestReceived() {
+  var box = document.getElementById('waitlist-request-received');
+  if (!box) return;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function showInlineError(message) {
+  var box = document.getElementById('waitlist-inline-error');
+  if (!box) return;
+  box.textContent = message;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function hideInlineError() {
+  var box = document.getElementById('waitlist-inline-error');
+  if (box) box.style.display = 'none';
+}
+
+/* License request mailto */
+function sendWaitlistEmail(btn, originalLabel) {
+  var emailInput = document.getElementById('waitlist-email').value.trim();
+  var email = emailInput || '(see From: in your email app)';
+  var planRadio = document.querySelector('.plan-radio:checked');
+  var plan = planRadio ? planRadio.value : 'Premium — ${{ site.data.flisk.team_price }}/dev/month';
+  var checkboxes = document.querySelectorAll('.feature-checkbox:checked');
+  var features = [];
+  checkboxes.forEach(function (cb) { features.push(cb.value); });
+  var featuresList = features.length > 0
+    ? features.map(function (f) { return '[x] ' + f; }).join('\n')
+    : '(no features selected)';
+  var subject = 'Flisk License Request - ' + plan.split(' — ')[0];
+  var body = 'Hi Flisk team!\n\n' +
+    "I'd like to request a Flisk license.\n\n" +
+    'Plan: ' + plan + '\n' +
+    'My email: ' + email + '\n\n' +
+    "I'm interested in these features:\n" + featuresList + '\n\n' +
+    "What I'm building: (tell us about your project)\n\nThanks!\n---\nSent from https://flisk.sh/";
+  var mailtoUrl = 'mailto:hello@flisk.sh?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+  // A real anchor click hands off to the OS mail-client protocol handler more
+  // reliably across browsers/macOS versions than a script-set location.href.
+  var link = document.createElement('a');
+  link.href = mailtoUrl;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  // There is no reliable "mailto succeeded" signal across browsers/OSes, so
+  // rather than guess (and risk the click looking dead when no mail client
+  // is configured), always reveal the manual fallback right away.
+  var fallback = document.getElementById('waitlist-mailto-fallback');
+  var fallbackLink = document.getElementById('waitlist-mailto-link');
+  var copyBtn = document.getElementById('waitlist-copy-btn');
+  fallbackLink.href = mailtoUrl;
+  fallback.style.display = 'block';
+  fallback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  // Confirm the click registered even when the OS has no default mail
+  // client to actually open — otherwise the button looks unchanged and
+  // invites repeat clicks.
+  if (btn) {
+    btn.textContent = '申请内容已备好 ↓';
+    window.setTimeout(function () {
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }, 1800);
+  }
+
+  copyBtn.onclick = function () {
+    var fullMessage = 'To: hello@flisk.sh\nSubject: ' + subject + '\n\n' + body;
+    navigator.clipboard.writeText(fullMessage).then(function () {
+      copyBtn.textContent = '已复制！';
+      window.setTimeout(function () { copyBtn.textContent = '复制这段内容'; }, 2000);
+    }, function () {
+      copyBtn.textContent = '无法复制，请手动选中内容';
+      window.setTimeout(function () { copyBtn.textContent = '复制这段内容'; }, 2500);
+    });
+  };
+}
+
+window.handleLicenseSubmit = handleLicenseSubmit;
+});
+</script>
+<script src="{{ site.baseurl }}/assets/js/home-journey.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ site.baseurl }}/assets/js/front.js?v={{ site.time | date: '%s' }}" data-three="{{ '/assets/vendor/three-0.128.0.min.js' | relative_url }}" data-mark="{{ site.baseurl }}/assets/js/front-mark.js?v={{ site.time | date: '%s' }}" defer></script>
