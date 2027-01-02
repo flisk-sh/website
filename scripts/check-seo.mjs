@@ -100,6 +100,8 @@ export function checkBuiltSite(siteDir) {
     }
 
     const html = readFileSync(htmlPath, 'utf8');
+    // A page that asks search engines to leave it out does not belong in the list of pages to read.
+    if (metaContent(html, 'robots').toLowerCase().includes('noindex')) problems.push(`${pageUrl}: says noindex, so leave it out of the sitemap`);
     for (const problem of seoMetadataProblems(html, pageUrl)) {
       problems.push(`${pageUrl}: ${problem}`);
     }

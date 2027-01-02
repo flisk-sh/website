@@ -58,6 +58,11 @@ defaults:
       path: "assets/social"
     values:
       sitemap: false
+  # The FliskOS demo says noindex (scripts/console-seo.mjs), so the sitemap does not list it.
+  - scope:
+      path: "console"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
